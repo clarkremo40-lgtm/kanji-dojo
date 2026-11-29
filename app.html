@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=52,KD_VER="5.2",KD_NATIVE=14;
+var KD_BUILD=53,KD_VER="5.3",KD_NATIVE=14;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -722,6 +722,10 @@ ruby.fu{ruby-position:over}ruby.fu rt{font-size:.5em;font-weight:700;color:#8a6f
 .plQW{text-align:center;background:#fff;border-radius:22px;padding:16px;margin-bottom:10px;box-shadow:0 6px 18px rgba(123,92,255,.12)}
 .plDone{text-align:center;padding:18px}.plDone b{display:block;font-size:20px;margin-top:6px}.plDone span{font-size:13px;opacity:.7}
 .t9{background:linear-gradient(135deg,#ff8a5c,#ffcf5c)}
+.spk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f1ebff;font-size:14px;vertical-align:middle;margin-left:8px;cursor:pointer;flex:none;box-shadow:0 2px 0 #e2d8ff;user-select:none;-webkit-user-select:none;line-height:1}
+.spk.go{animation:spkGo .5s}@keyframes spkGo{0%{transform:scale(1)}40%{transform:scale(1.35);background:#ffd6e7}100%{transform:scale(1)}}
+.opt,.jOpt,.lxOpt{position:relative}.opt>.spk,.jOpt>.spk{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;width:28px;height:28px;font-size:13px}.opt>.spk.go,.jOpt>.spk.go{animation:none;background:#ffd6e7}
+.qprompt>.spk{font-size:15px}.face.back>.spk{position:absolute;top:12px;right:12px;margin:0}
 /* ===== GORGEOUS LOCK SCREEN ===== */
 #lock{background:#120b2e!important}
 #lock .aur{position:absolute;inset:-20%;pointer-events:none;filter:blur(55px) saturate(1.3);opacity:.85}
@@ -3540,8 +3544,8 @@ function kanjiQ(level,force){const k=pickItem(level);const pool=k.v?V[level]:K[l
 function renderQ(el,q,cb,opts={}){
  el.dataset.qwait="1";el.innerHTML=`<div class="qprompt ${q.sent?"sent":q.txt?"txt":""}${q.pcls||""}">${q.sent?jlink(q.prompt).replace("___",'<span class="blank">？</span>'):q.txt?esc(q.prompt):jlink(q.prompt)}</div><div class="qhint">${q.hint||""}</div><div class="opts"></div><div class="expl"></div>`;
  const box=el.querySelector(".opts");let done=false;
- q.opts.forEach(o=>{const b=document.createElement("button");b.className="opt"+(q.kj?" kj":"");b.textContent=o;b.onclick=()=>{if(done)return;const ok=o===q.ans;
-  if(ok){done=true;b.classList.add("ok");sfx.ok();buzz(20)}else{b.classList.add("no");sfx.no();buzz([60,40,60]);if(!opts.retry){done=true;[...box.children].find(x=>x.textContent===q.ans).classList.add("ok")}}
+ q.opts.forEach(o=>{const b=document.createElement("button");b.className="opt"+(q.kj?" kj":"");b.textContent=o;b.dataset.v=o;b.onclick=()=>{if(done)return;const ok=o===q.ans;
+  if(ok){done=true;b.classList.add("ok");sfx.ok();buzz(20)}else{b.classList.add("no");sfx.no();buzz([60,40,60]);if(!opts.retry){done=true;{const c=[...box.children].find(x=>x.dataset.v===q.ans);if(c)c.classList.add("ok")}}}
   if(q.k){const was=isM(q.k);markK(q.k.id,ok);if(ok&&!was&&isM(q.k)&&!GATE&&!STUDY)toast(`⭐ ${q.k.c} mastered! (3× correct)`)}
   if(done){el.dataset.qwait="0";if(q.expl)el.querySelector(".expl").innerHTML=jlink(q.expl);else if(q.k&&!opts.noTip)el.querySelector(".expl").innerHTML=tipHTML(q.k)}
   cb(ok,b)};box.appendChild(b)})}
@@ -4437,7 +4441,7 @@ function trick(it){if(!it)return"";if(!it.v)return MN[it.c]||"";if(STORY[it.c])r
  const b=breakdown(it.c).filter(x=>x.m);return b.length>1?b.map(x=>`${x.c} (${x.m.split(",")[0]})`).join(" + ")+` → ${it.m}`:b.length?`${b[0].c} means "${b[0].m.split(",")[0]}" → ${it.m}`:""}
 let peekStack=[];
 function canSay(){return(IS_APK&&nativeBuild()>=11)||!!window.speechSynthesis}
-function say(t){try{if(IS_APK&&nativeBuild()>=11){native("speak?t="+encodeURIComponent(t));return}if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function speakJP(t){try{if(IS_APK&&nativeBuild()>=11){native("speak?t="+encodeURIComponent(t));return}if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 function openPeek(w,push){let it=ALLV[w]||ALLK[w];if(!it&&!EXK[w]&&w.length>1&&[...w].every(c=>isKj(c)||c==="々")){const fz=FUSE.find(f=>f.w===w);it={c:w,r:fz?fz.r:furiRead(w,"",""),m:fz?fz.m:breakdown(w).map(x=>x.c+" "+(x.m||"").split(",")[0]).join(" + "),v:true,l:"compound",id:"cmp:"+w}}const ex=!it&&EXK[w];if(!it&&!ex)return;if(!push)peekStack=[];peekStack.push(w);sfx.pop();
  const p=$("#peek");const tr=it?trick(it):"";const cnt=it?Math.min(MASTER_N,(S.ks[it.id]||{}).c||0):-1;
  const used=!it||!it.v?Object.values(ALLV).filter(v=>v.c.includes(w)).slice(0,8):[];
@@ -4452,7 +4456,7 @@ function openPeek(w,push){let it=ALLV[w]||ALLK[w];if(!it&&!EXK[w]&&w.length>1&&[
   ${parts.length>1||(parts.length===1&&it.c.length>1)?`<div class="pkSub">Made of · tap a kanji</div><div class="pkParts">${parts.map(x=>`<button class="pkPart" data-w="${x.c}"><b>${x.c}</b><span>${esc((x.m||"?").split(",")[0])}</span></button>`).join(`<i>+</i>`)}</div>`:""}
   ${used.length?`<div class="pkSub">Used in words</div><div class="pkUsed">${used.map(v=>`<button class="pkPart" data-w="${esc(v.c)}"><b>${esc(v.c)}</b><span>${esc(v.m.split(",")[0])}</span></button>`).join("")}</div>`:""}`;
  p.classList.add("on");$("#pkX").onclick=closePeek;const bb=$("#pkB");if(bb)bb.onclick=()=>{peekStack.pop();const prev=peekStack.pop();openPeek(prev,true)};
- const sb=$("#pkSay");if(sb){if(!canSay())sb.remove();else sb.onclick=()=>say(it.c)}
+ const sb=$("#pkSay");if(sb){if(!canSay())sb.remove();else sb.onclick=()=>speakJP(it.c)}
  p.querySelectorAll(".pkPart").forEach(b=>b.onclick=()=>openPeek(b.dataset.w,true))}
 function closePeek(){$("#peek").classList.remove("on");peekStack=[]}
 document.addEventListener("click",e=>{const j=e.target.closest&&e.target.closest(".jw");if(!j)return;const q=j.closest("[data-qwait]");e.stopPropagation();e.preventDefault();if(q&&q.dataset.qwait==="1"){toast("💡 Answer first, then tap to learn it");return}openPeek(j.dataset.w)},true);
@@ -4508,7 +4512,7 @@ function openLessonClassic(l,i){const L=GLES[l],x=L[i];if(!x)return;const b=BELT
   <div class="lsCard"><div class="lsH">💬 Examples <small>tap any word · 🔊 listen</small></div>${x.x.map((e,k)=>`<div class="lsEx ${k%2?"r":""}"><div class="lsAv">${k%2?"🧑":CATSVG}</div><div class="lsB"><div class="lsJ">${jlink(e[0])}</div><div class="lsEn">${esc(e[1])}</div>${canSay()?`<button class="lsSay" data-s="${esc(e[0])}">🔊</button>`:""}</div></div>`).join("")}</div>
   <div class="lsCard lsQ"><div class="lsH">✅ Check yourself</div><div id="lsQ" class="qwrap"></div></div>
   <div class="row" style="gap:10px;margin-top:6px">${i>0?'<button class="btn" id="lsPrev" style="flex:none">←</button>':""}<button class="btn shu grow" id="lsNext">${i+1<L.length?"Next lesson →":"🏯 Boss test"}</button></div></div>`);
- $$(".lsSay").forEach(s=>s.onclick=()=>say(s.dataset.s));
+ $$(".lsSay").forEach(s=>s.onclick=()=>speakJP(s.dataset.s));
  const q=x.q;renderQ($("#lsQ"),{sent:true,prompt:q[0],hint:"Choose the right piece for the blank"+(QEN[x.id]?`<br><button class="enBtn" id="enBtn">🇬🇧 Show English</button><div class="enHint" id="enHint">${esc(QEN[x.id])}</div>`:""),ans:q[1],opts:shuffle(q.slice(1))},ok=>{if(!ok)return;const first=!glDone(x.id);S.gl=S.gl||{};S.gl[x.id]=1;save();
    if(first){addXP(10);stamp("習得");confetti(60);toast(`🎉 Lesson learned! ${glCount(l)}/${L.length} in ${l}`);if(glCount(l)===L.length)setTimeout(()=>{stamp(BELT[l].jp);sfx.win();toast(`🥋 ${BELT[l].n} earned! All ${l} grammar learned!`)},1400)}
    const dn=document.querySelector(".lsHero");if(dn&&!dn.querySelector(".lsDone"))dn.insertAdjacentHTML("beforeend",'<div class="lsDone">★ Learned</div>');try{renderGram()}catch(e){}},{retry:true,noTip:true});
@@ -4568,8 +4572,8 @@ function openLesson(l,i){const L=GLES[l],x=L[i];if(!x)return;const b=BELT[l];sfx
    $$(".lxTr").forEach(t=>t.onclick=e=>{if(e.target.closest(".jw")&&t.classList.contains("hid2"))return;rev(t)});$("#lxAll").onclick=()=>$$(".lxTr").forEach((t,k)=>setTimeout(()=>rev(t),k*120))}
   else if(s==="examples"){stage.innerHTML=`<div class="lsCard"><div class="lsH">💬 Examples <small>tap a bubble to translate · 🔊 listen</small></div>${ex.map((e,k)=>`<div class="lsEx ${k%2?"r":""}"><div class="lsAv">${k%2?"🧑":CATSVG}</div><div class="lsB lxB" data-k="${k}"><div class="lsJ">${jlink(e.j)}</div><div class="lsEn lxEn">${esc(e.en)}</div><div class="lxTap">👆 tap to translate</div>${canSay()?`<button class="lsSay" data-s="${esc(e.j)}">🔊</button>`:""}</div></div>`).join("")}</div>`;
    let seen=0;catSay("What do they mean? Guess, then tap the bubbles! 🫧");lock(true);
-   $$(".lsSay").forEach(s=>s.onclick=e=>{e.stopPropagation();say(s.dataset.s)});
-   $$(".lxB").forEach(bb=>bb.onclick=e=>{if(e.target.closest(".jw")||bb.classList.contains("open"))return;bb.classList.add("open");seen++;sfx.ok();if(canSay())say(ex[+bb.dataset.k].j);if(seen>=ex.length){lock(false);catSay(rnd(CAT_YAY),"yay")}else catSay(`${seen}/${ex.length} · one more! 🫧`)})}
+   $$(".lsSay").forEach(s=>s.onclick=e=>{e.stopPropagation();speakJP(s.dataset.s)});
+   $$(".lxB").forEach(bb=>bb.onclick=e=>{if(e.target.closest(".jw")||bb.classList.contains("open"))return;bb.classList.add("open");seen++;sfx.ok();if(canSay())speakJP(ex[+bb.dataset.k].j);if(seen>=ex.length){lock(false);catSay(rnd(CAT_YAY),"yay")}else catSay(`${seen}/${ex.length} · one more! 🫧`)})}
   else if(s==="build"){const tgt=bx.t,pool=shuffle(tgt.map((w,k)=>({w,k})));let ans=[];let tries=0;
    stage.innerHTML=`<div class="lsCard lxBuild"><div class="lsH">🧱 Build the sentence</div><div class="lxEnQ">“${esc(bx.en)}”</div><div class="lxAns" id="lxAns"><span class="lxPh">tap the blocks in order ⬇️</span></div><div class="lxPool" id="lxPool"></div><div class="row" style="gap:8px;margin-top:12px"><button class="lxAll" id="lxHint">💡 Hint</button><button class="lxAll" id="lxClr">↺ Clear</button></div></div>`;
    catSay("Put the blocks in the right order! 🧱");lock(true);
@@ -4578,7 +4582,7 @@ function openLesson(l,i){const L=GLES[l],x=L[i];if(!x)return;const b=BELT[l];sfx
     $$("#lxPool .lxTile").forEach(t=>t.onclick=()=>{const p=pool[+t.dataset.p];if(ans.includes(p))return;ans.push(p);sfx.pop();draw();chk()});
     $$("#lxAns .lxTile").forEach(t=>t.onclick=()=>{ans.splice(+t.dataset.a,1);draw()})};
    const chk=()=>{if(ans.length<tgt.length)return;const ok=ans.map(p=>p.w).join("")===tgt.join("");
-    if(ok){$$("#lxAns .lxTile").forEach((t,k)=>{t.classList.add("good");t.style.animationDelay=(k*.07)+"s"});sfx.ok(true);buzz(25);confetti(40);catSay(rnd(CAT_YAY),"yay");if(canSay())setTimeout(()=>say(bx.j),500);lock(false,"Continue →");$("#lxPool").innerHTML=`<div class="lxDoneTxt">${jlink(bx.j)}</div>`}
+    if(ok){$$("#lxAns .lxTile").forEach((t,k)=>{t.classList.add("good");t.style.animationDelay=(k*.07)+"s"});sfx.ok(true);buzz(25);confetti(40);catSay(rnd(CAT_YAY),"yay");if(canSay())setTimeout(()=>speakJP(bx.j),500);lock(false,"Continue →");$("#lxPool").innerHTML=`<div class="lxDoneTxt">${jlink(bx.j)}</div>`}
     else{tries++;if(!lostB){lostB=true;stars=Math.max(1,stars-1);setStars()}const a=$("#lxAns");a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake");sfx.no();buzz([40,30,40]);catSay(rnd(CAT_OOPS),"oops");
      setTimeout(()=>{let k=0;while(k<ans.length&&ans[k].w===tgt[k])k++;ans=ans.slice(0,k);draw()},700)}};
    $("#lxClr").onclick=()=>{ans=[];draw()};
@@ -4586,7 +4590,7 @@ function openLesson(l,i){const L=GLES[l],x=L[i];if(!x)return;const b=BELT[l];sfx
    draw()}
   else if(s==="match"){const e=ex[0];const others=shuffle(Object.values(GLES).flat().filter(y=>y.id!==x.id).map(y=>y.x[0][1])).slice(0,2);const opts=shuffle([e.en,...others]);
    stage.innerHTML=`<div class="lsCard"><div class="lsH">🎯 What does it mean?</div><div class="lxBig">${jlink(e.j)}</div>${canSay()?`<button class="lxAll" id="lxSay">🔊 Listen</button>`:""}<div class="lxOpts">${opts.map(o=>`<button class="opt lxOpt">${esc(o)}</button>`).join("")}</div></div>`;
-   catSay("Pick the right meaning! 🎯");lock(true);const sy=$("#lxSay");if(sy)sy.onclick=()=>say(e.j);
+   catSay("Pick the right meaning! 🎯");lock(true);const sy=$("#lxSay");if(sy)sy.onclick=()=>speakJP(e.j);
    $$(".lxOpt").forEach(o=>o.onclick=()=>{if(!go.disabled)return;if(o.textContent===e.en){o.classList.add("ok");sfx.ok();confetti(30);catSay(rnd(CAT_YAY),"yay");lock(false)}else{o.classList.add("no");sfx.no();buzz([40,30,40]);if(!lostB){lostB=true;stars=Math.max(1,stars-1);setStars()}catSay(rnd(CAT_OOPS),"oops")}})}
   else if(s==="check"){const q=x.q,en=QEN[x.id]||"";
    stage.innerHTML=`<div class="lsCard lsQ"><div class="lsH">✅ Final check</div><div id="lsQ" class="qwrap"></div></div>`;catSay("Last one! Show me what you learned 🥋");lock(true);
@@ -4622,7 +4626,7 @@ function openRescue(ctx){const st=ctx==="ring"?rState:ctx==="sl"?slState:LKS;if(
     <div class="pkR">${esc(k.r)} ${canSay()?'<button class="pkSay" id="srSay">🔊</button>':""}</div><div class="pkM">${esc(k.m)}</div>
     ${t?`<div class="pkTrick"><b>💡 MEMORY TRICK</b><div>${jlink(t)}</div></div>`:""}</div>
    <button class="btn shu full srNext" id="srNext" disabled><span class="srRing"></span><span id="srNT">Read it… 3</span></button>`;
-  if(canSay()){say(k.c);$("#srSay").onclick=()=>say(k.c)}
+  if(canSay()){speakJP(k.c);$("#srSay").onclick=()=>speakJP(k.c)}
   let n=3;const tick=setInterval(()=>{n--;const nt=$("#srNT");if(!nt){clearInterval(tick);return}if(n>0)nt.textContent="Read it… "+n;else{clearInterval(tick);const b=$("#srNext");b.disabled=false;nt.textContent=last?"✅ I studied! Back to the quiz":"Got it! Next →";sfx.pop()}},1000);
   $("#srNext").onclick=()=>{if($("#srNext").disabled)return;if(!last){i++;sfx.ok();draw();return}
    $("#srs").classList.remove("on");stamp("復習");sfx.win();st.sm=0;QFORCE=shuffle(list.slice());
@@ -4830,7 +4834,7 @@ function aiRenderChat(){const h=aiHist(),box=$("#aiMsgs");
  box.innerHTML=(h.length?"":`<div class="aiWelcome"><div class="aiAvBig">${CATSVG}</div><b>こんにちは！ I'm Hana-sensei 🌸</b><span>Your personal Japanese tutor. I know your level (${S.lv}) and the kanji you find hard. Ask me anything, or tap a suggestion!</span>${savage()?`<span class="savNote">😈 Savage mode: may konting asar at mura, sakto lang. Ready ka na ba? 😂</span>`:""}</div>`)+
   h.map((m,i)=>`<div class="aiM ${m.r==="u"?"u":"a"}">${m.r==="a"?`<div class="aiAv">${CATSVG}</div>`:""}<div class="aiBub">${m.v?'<i class="aiVTag">🎙️ voice</i>':""}${m.r==="u"?esc(m.t):mdLite(m.t)}${m.r==="a"?`<button class="aiSay" data-i="${i}">🔊</button>`:""}</div></div>`).join("");
  $$("#aiMsgs .aiSay").forEach(b=>b.onclick=()=>aiSayMsg(b,aiHist()[+b.dataset.i].t));box.scrollTop=box.scrollHeight}
-async function aiSayMsg(b,t){b.textContent="⏳";try{await aiTTS(t);b.textContent="🔊"}catch(e){b.textContent="🔊";if(canSay())say(t);else toast("Couldn't play audio 😿")}}
+async function aiSayMsg(b,t){b.textContent="⏳";try{await aiTTS(t);b.textContent="🔊"}catch(e){b.textContent="🔊";if(canSay())speakJP(t);else toast("Couldn't play audio 😿")}}
 let aiBusy=false;
 async function aiSend(text){text=(text||"").trim();if(!text||aiBusy)return;const c=aiCfg();if(!aiReady()){aiShow("setup");return}if(aiOffline()){const box=$("#aiMsgs");const d=document.createElement("div");d.className="aiM a";d.innerHTML=`<div class="aiAv">${CATSVG}</div><div class="aiBub">${aiOffHTML()}</div>`;box.appendChild(d);aiOffWire(d);box.scrollTop=box.scrollHeight;sfx.no();return}aiBusy=true;$("#aiIn").value="";
  const h=aiHist();h.push({r:"u",t:text});aiHistSave(h);aiRenderChat();const box=$("#aiMsgs");
@@ -5573,7 +5577,7 @@ function fuseLab(){const L=FZ.list;if(!L.length){$("#fzB").innerHTML='<p class="
   <div class="fzBtns"><button class="btn sm" id="fzSay">🔊 Listen</button><button class="btn sm" id="fzWrite">✍️ Write it</button></div></div>
  <div class="fzNav"><button class="btn" id="fzPrev">←</button><button class="btn shu" id="fzNext">Next fusion →</button></div>`;
  $("#fzGo").onclick=()=>{sfx.swoop&&sfx.swoop();$("#fzEq").classList.add("smash");setTimeout(()=>{$("#fzGo").style.display="none";$("#fzEq").style.display="none";$("#fzRes").classList.add("on");sfx.ok&&sfx.ok();buzz&&buzz(30);addXP(2);S.fz=S.fz||{};S.fz[f.w]=1;save()},520)};
- $("#fzSay").onclick=()=>{try{say(f.r)}catch(e){}};
+ $("#fzSay").onclick=()=>{try{speakJP(f.r)}catch(e){}};
  $("#fzWrite").onclick=()=>{closeSheet();go("write");toast("Try writing "+f.ks.join(" + "))};
  $("#fzPrev").onclick=()=>{FZ.i=(FZ.i-1+L.length)%L.length;fuseLab()};$("#fzNext").onclick=()=>{FZ.i=(FZ.i+1)%L.length;fuseLab()}}
 function fuseQuiz(){const L=FZ.list.length>=4?FZ.list:FUSE;const f=L[Math.floor(Math.random()*L.length)];const opts=shuffle([f].concat(shuffle(FUSE.filter(x=>x!==f&&x.m!==f.m)).slice(0,3)));FZ.qn=(FZ.qn||0);
@@ -5596,7 +5600,7 @@ function openPlaces(){const tot=PLACES.reduce((a,p)=>a+p.w.length,0),got=PLACES.
  <p class="tiny muted" style="text-align:center;margin:0 0 10px">Words, phrases and roleplays for everyday places in Japan · <b>${got}/${tot}</b> words learned</p>
  <div class="plGrid">${PLACES.map(p=>{const l=plLearned(p),pc=Math.round(l/p.w.length*100);return`<button class="plCard" data-id="${p.id}"><div class="plE">${p.e}</div><b>${esc(p.n)}</b><span>${esc(p.j)}</span><i><em style="width:${pc}%"></em></i><small>${l}/${p.w.length}</small></button>`}).join("")}</div></div>`);
  $$("#sheetBody .plCard").forEach(b=>b.onclick=()=>{sfx.pop();PLC.id=b.dataset.id;PLC.tab="w";openPlace()})}
-function plSay(t){try{say(t)}catch(e){}}
+function plSay(t){try{speakJP(t)}catch(e){}}
 function openPlace(){const p=PLACES.find(x=>x.id===PLC.id);if(!p)return openPlaces();const l=plLearned(p);
  openSheet(`<div class="plx"><button class="subBack" id="plBack">← All places</button>
  <div class="plHead"><div class="plE big">${p.e}</div><div><small>${esc(p.j)}</small><b>${esc(p.n)}</b><span>${l}/${p.w.length} words learned · ${p.p.length} phrases · ${p.r.length} roleplays</span></div></div>
@@ -5628,6 +5632,25 @@ function plQuiz(p){const pool=p.w.slice().sort((a,b)=>plCnt(p.id,a[0])-plCnt(p.i
   $$("#plB .plO").forEach(b=>b.onclick=()=>{if(b.parentNode.dataset.done)return;b.parentNode.dataset.done=1;const o=opts[+b.dataset.k],good=o===w;$$("#plB .plO").forEach((x,k)=>{if(opts[k]===w)x.classList.add("ok");else if(x===b)x.classList.add("no")});
    const st=plSt();st[p.id]=st[p.id]||{};if(good){ok++;st[p.id][w[0]]=(st[p.id][w[0]]||0)+1;sfx.ok&&sfx.ok()}else{st[p.id][w[0]]=Math.max(0,(st[p.id][w[0]]||0)-1);sfx.no&&sfx.no()}save();
    $("#plFb").innerHTML=`<div class="plW fb"><div class="grow"><div class="plJ">${esc(w[0])}</div><div class="plR">${esc(w[1])} · <em>${esc(kana2r(w[1]))}</em></div><div class="plM">${esc(w[2])}</div><div class="plH">💡 ${esc(w[3])}</div></div></div><button class="btn shu full" id="plNx" style="margin-top:10px">Next →</button>`;if(dir)plSay(w[1]);$("#plNx").onclick=()=>{i++;run()}})};run()}
+
+
+/* ================= 🔊 SPEAKERS on questions & answers: tap to hear how it's read ================= */
+const SPK_SEL=".qprompt,.opt,.lxQ,.jQ,.jOpt,.jRevQ,.gQ,.gJa,.face.back";
+function spkText(el){if(el.matches(".face.back")){const f=el.parentNode.querySelector(".face.front");if(f)el=f}const c=el.cloneNode(true);c.querySelectorAll(".spk,rt,.rmj,.qhint,.blank,.jNo").forEach(x=>x.remove());let t=(c.textContent||"").replace(/_{2,}|＿+|（\s*）|\(\s*\)/g,"、").replace(/\s+/g," ").trim();
+ if(!/[぀-ヿ一-鿿]/.test(t))return"";t=t.replace(/[A-Za-z][A-Za-z ,.'!?()\/-]*$/,"").trim();return furiSegs(t).map(x=>x.r!==undefined&&x.r?x.r:x.t).join("")}
+function spkHidden(el){/* don't give away the answer to "how is this read?" questions until answered */
+ const q=el.closest("[data-qwait]")||el.parentNode;const hint=((q&&q.querySelector(".qhint"))||{}).textContent||"";
+ if(el.classList.contains("qprompt")&&/read|reading|basa/i.test(hint)&&q&&q.dataset&&q.dataset.qwait!=="0")return true;
+ if(el.closest("#jtB")&&!el.closest(".jRevQ")){let cq=null;try{cq=JT.Q[JT.idx[JT.qi]]}catch(e){}if(cq&&/^(kr|or)$/.test(cq.t))return true}
+ return false}
+function spkScan(){document.querySelectorAll(SPK_SEL).forEach(el=>{const has=el.querySelector(":scope>.spk");const hide=spkHidden(el);
+  if(hide){if(has)has.remove();return}if(has)return;const t=spkText(el);if(!t)return;
+  const b=document.createElement("span");b.className="spk nofuri";b.setAttribute("role","button");b.textContent="🔊";
+  b.addEventListener("click",e=>{e.stopPropagation();e.preventDefault();const tt=spkText(el);if(tt){speakJP(tt);b.classList.remove("go");void b.offsetWidth;b.classList.add("go")}},true);
+  b.addEventListener("pointerdown",e=>e.stopPropagation(),true);el.appendChild(b)})}
+let SPK_RAF=0;const SPK_OBS=new MutationObserver(()=>{if(!SPK_RAF)SPK_RAF=requestAnimationFrame(()=>{SPK_RAF=0;SPK_OBS.disconnect();try{spkScan()}catch(e){}spkWatch()})});
+function spkWatch(){SPK_OBS.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","data-qwait"]})}
+spkWatch();
 
 /* ================= STUDY REMINDERS + SESSIONS ================= */
 function remCfg(){S.rem=S.rem||{on:false,t:"20:00",dur:60,pre:[60,15],fired:{}};S.rem.fired=S.rem.fired||{};return S.rem}

@@ -1,14 +1,13 @@
 {
-  "build": 52,
-  "version": "5.2",
+  "build": 53,
+  "version": "5.3",
   "file": "app.html",
-  "size": 837900,
+  "size": 840790,
   "minNative": 6,
   "notes": [
-    "🍜 NEW Real-life Japanese: 21 places (restaurant, konbini, supermarket, hospital, body & symptoms, pharmacy, train, bus & taxi, airport, hotel, shopping, bank, post office, city hall, apartment, office, school, directions, emergency, hair salon, phone)",
-    "📖 300 words with memory hooks, 💬 98 phrases (what you say / what you'll hear), 🎭 44 roleplays and a 🎯 quiz for every place",
-    "🧪 Guess the Fusion now shows English-only choices (no more giveaways)",
-    "あ Better rōmaji spacing"
+    "🔊 NEW speaker buttons on questions and answers everywhere: quizzes, lock screen, alarm, grammar test, lessons, JLPT and flashcards. Tap to hear how it's read",
+    "🤫 On \"how do you read this?\" questions the speaker appears after you answer, so it doesn't give away the answer",
+    "🎮 Fixed Kanji Rush game messages (they were being read out loud instead of shown)"
   ],
   "native": {
     "build": 14,
