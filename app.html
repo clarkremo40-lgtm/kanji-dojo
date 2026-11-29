@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=56,KD_VER="6.0",KD_NATIVE=14;
+var KD_BUILD=57,KD_VER="6.1",KD_NATIVE=14;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -5152,7 +5152,9 @@ function qSTAR(lv,used){const src=shuffle(GLES[lv].flatMap(x=>x.x).concat(GRAM[l
   return{t:"star",prompt:`${esc(pre)} <span class="jb">＿＿</span> <span class="jb">＿＿</span> <span class="jb st">★</span> <span class="jb">＿＿</span> ${esc(suf)}`,opts:shuffle(win),ans:win[2],expl:"Correct order: "+win.join(" → "),en:e[1],full:e[0]}}return null}
 function qREAD(lv){return JCONT[lv].read.flatMap((p,pi)=>p.q.map(q=>({t:"read",passage:p.t,pen:p.en,prompt:esc(q[0]),opts:shuffle(q.slice(1)),ans:q[1],expl:"Passage: "+p.en})))}
 function qLISTEN(lv){return JCONT[lv].listen.map((x,i)=>({t:"listen",id:lv+"_"+i,roles:(JROLES[lv]||[])[i],lines:x.s,prompt:esc(x.q[0]),opts:shuffle(x.q.slice(1)),ans:x.q[1],expl:x.en,script:x.s}))}
-function buildMock(lv){const u=new Set(),Q=[];const rep=(n,f)=>{for(let i=0;i<n;i++){const q=f();if(q)Q.push(q)}};
+function jqKey(q){return (q.k&&q.k.c)||String(q.prompt||"").replace(/<[^>]+>/g,"")}
+function jUniq(n,f,used,Q){for(let i=0;i<n;i++){let q=null;for(let a=0;a<30;a++){const c=f();if(!c)continue;const k=jqKey(c),sk="S:"+String(c.prompt||"").replace(/<[^>]+>/g,"");if(!used.has(k)&&!used.has(sk)){q=c;used.add(k);used.add(sk);break}}if(q)Q.push(q)}}
+function buildMock(lv){const u=new Set(),Q=[],used=new Set();const rep=(n,f)=>jUniq(n,f,used,Q);
  rep(lv==="N1"||lv==="N2"?4:5,()=>qKR(lv));if(lv!=="N1")rep(3,()=>qOR(lv));rep(3,()=>qCTX(lv));rep(6,()=>qGF(lv,u));rep(2,()=>qSTAR(lv,u));Q.push(...qREAD(lv),...qLISTEN(lv));
  Q.forEach(q=>q.sec=JTYPE_SEC[q.t]);return Q}
 /* audio for listening: native TTS (app) → browser voice → Gemini voice → transcript */
@@ -5170,11 +5172,11 @@ const IDB={db:null,open(){return this.db?Promise.resolve(this.db):new Promise((r
  async get(k){return withTO(this._get(k),2000,null)},async _get(k){try{const db=await this.open();return await new Promise(r=>{const q=db.transaction("a").objectStore("a").get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})}catch(e){return null}},
  async set(k,v){return withTO(this._set(k,v),3000)},async _set(k,v){try{const db=await this.open();await new Promise(r=>{const t=db.transaction("a","readwrite");t.objectStore("a").put(v,k);t.oncomplete=r;t.onerror=r})}catch(e){}}};
 function lsSegments(item){const roles=item.roles||item.lines.map(()=>"n");const segs=[];item.lines.forEach((t,i)=>{const r=roles[i]||"n";const kind=r==="n"?"n":"d";const last=segs[segs.length-1];if(last&&last.kind===kind&&kind==="d")last.lines.push([r,t]);else segs.push({kind,lines:[[r,t]]})});return segs}
-async function lsGenSeg(seg){const style="Read this as a real JLPT listening exam recording by native Japanese voice actors: natural Tokyo-standard pronunciation, natural speed and intonation, clear and warm, like real people talking.";
- let body;if(seg.kind==="n"){body={contents:[{parts:[{text:style+" Narrator, calm and clear:\n"+seg.lines.map(x=>x[1]).join("\n")}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE.n}}}}}}
+async function lsGenSeg(seg){/* only the Japanese lines go to the voice model: any English instruction could be read out loud */
+ let body;if(seg.kind==="n"){body={contents:[{parts:[{text:seg.lines.map(x=>x[1]).join("\n")}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE.n}}}}}}
  else{const sp=r=>r==="m"?"Takeshi":"Yumi";const used=[...new Set(seg.lines.map(x=>x[0]))];
-  if(used.length<2){body={contents:[{parts:[{text:style+"\n"+seg.lines.map(x=>x[1]).join("\n")}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE[used[0]]}}}}}}
-  else body={contents:[{parts:[{text:style+" A conversation between Takeshi (man) and Yumi (woman):\n"+seg.lines.map(x=>sp(x[0])+": "+x[1]).join("\n")}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[{speaker:"Takeshi",voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE.m}}},{speaker:"Yumi",voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE.f}}}]}}}}}
+  if(used.length<2){body={contents:[{parts:[{text:seg.lines.map(x=>x[1]).join("\n")}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE[used[0]]}}}}}}
+  else body={contents:[{parts:[{text:seg.lines.map(x=>sp(x[0])+": "+x[1]).join("\n")}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[{speaker:"Takeshi",voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE.m}}},{speaker:"Yumi",voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE.f}}}]}}}}}
  const {r}=await aiPost(AI_TTS_MODELS,"generateContent",body);const j=await r.json();const p=((((j.candidates||[])[0]||{}).content||{}).parts||[]).filter(x=>x.inlineData).map(x=>x.inlineData.data);if(!p.length)throw new Error("no audio");return p}
 /* fast audio: parallel generation (max 4 at a time, retry on rate limit), play as soon as the first piece is ready, cache everything */
 let TTS_ACTIVE=0;const TTS_WAIT=[];
@@ -5186,7 +5188,7 @@ function ttsWhy(){const e=TTS_ERR||"";if(/QUOTA/.test(e)||ttsCool())return"Googl
 const LSP={};/* in-flight audio by key */
 function cachedAudio(key,gen){if(LSP[key])return LSP[key];
  LSP[key]=(async()=>{const c=await IDB.get(key);if(c)return c;if(!(typeof aiReady==="function"&&aiReady())||navigator.onLine===false||ttsCool())return null;const out=await ttsGen(gen);if(out)IDB.set(key,out);return out})().catch(e=>{delete LSP[key];return null});return LSP[key]}
-function lsParts(item){return lsSegments(item).map((sg,k)=>cachedAudio("ls3_"+item.id+"_"+k,()=>lsGenSeg(sg)))}
+function lsParts(item){return lsSegments(item).map((sg,k)=>cachedAudio("ls4_"+item.id+"_"+k,()=>lsGenSeg(sg)))}
 function lsAudio(item){return Promise.all(lsParts(item)).then(a=>a.every(Boolean)?a:null)}
 function jPrefetch(items){items.forEach(it=>{if(it&&it.t==="listen"&&typeof aiReady==="function"&&aiReady())lsParts(it)})}
 /* stream player: plays promised chunks in order as soon as each arrives */
@@ -5203,7 +5205,7 @@ function jStopAudio(){clearInterval(LS.timer);LS.timer=0;streamStop();try{speech
 function jPlayItem(item,ui){jStopAudio();ui("prep");
  return new Promise(async res=>{const done=stopped=>{clearInterval(LS.timer);LS.timer=0;LS.mode=null;LS.onEnd=null;ui(stopped?"stopped":"done");res()};LS.onEnd=done;
   const natural=typeof aiReady==="function"&&aiReady()&&navigator.onLine!==false;const parts=lsParts(item);const first=await parts[0];if(LS.onEnd!==done)return;
-  if(first||((await IDB.get("ls3_"+item.id+"_0"))&&natural)){LS.mode="ai";const n=parts.length;let segNow=0;
+  if(first||((await IDB.get("ls4_"+item.id+"_0"))&&natural)){LS.mode="ai";const n=parts.length;let segNow=0;
    streamPlay(parts,{seg:k=>{segNow=k;ui("play",(k+.5)/n,"natural")},end:()=>{if(LS.onEnd===done)done(false)},fail:()=>{if(LS.onEnd===done){LS.onEnd=null;jPhone(item,ui,done,res)}}});ui("play",.02,"natural");return}
   jPhone(item,ui,done,res)})}
 function jPhone(item,ui,done,res){LS.onEnd=done;const txt=item.lines.join("。\n");const est=Math.max(2.5,[...txt].length*.17+item.lines.length*.7);
@@ -5319,7 +5321,7 @@ function jReviewHome(lv){const types=[["kr","🈁"],["or","✍️"],["ctx","🧩
  $("#jtB").innerHTML=`<h2><small>JLPT REVIEW · ${lv}</small>Practice by question type</h2><p class="tiny muted">Untimed. You see the answer and an explanation right after each question.</p>
   <div class="jRevG">${types.map(([t,e])=>`<button class="jRevT" data-t="${t}"><span>${e}</span><b>${JMON[t][0]}</b><i>${JMON[t][2].split(":")[0]}</i></button>`).join("")}</div><button class="btn full" id="jHomeB" style="margin-top:14px">← Back</button>`;
  $$("#jtB .jRevT").forEach(b=>b.onclick=()=>jReviewRun(lv,b.dataset.t));$("#jHomeB").onclick=()=>jExit(lv)}
-function jReviewRun(lv,t){const u=new Set();let Q=[];if(t==="read")Q=qREAD(lv);else if(t==="listen")Q=qLISTEN(lv);else for(let i=0;i<10;i++){const q=t==="kr"?qKR(lv):t==="or"?qOR(lv):t==="ctx"?qCTX(lv):t==="gf"?qGF(lv,u):qSTAR(lv,u);if(q)Q.push(q)}
+function jReviewRun(lv,t){const u=new Set();let Q=[];if(t==="read")Q=qREAD(lv);else if(t==="listen")Q=qLISTEN(lv);else jUniq(10,()=>t==="kr"?qKR(lv):t==="or"?qOR(lv):t==="ctx"?qCTX(lv):t==="gf"?qGF(lv,u):qSTAR(lv,u),new Set(),Q)
  if(!Q.length){toast("No questions for this type yet");return}let i=0,ok=0;JT={lv,Q,ans:{},mode:"review"};
  const show=()=>{if(i>=Q.length){$("#jtB").innerHTML=`<div class="jRes pass"><div class="jStamp">${ok>=Q.length*.8?"優秀":"練習"}</div><small>REVIEW DONE</small><div class="jTot">${ok}<span>/${Q.length}</span></div></div><button class="btn shu full" id="jAgain">🔁 Again</button><button class="btn full" id="jHomeB" style="margin-top:10px">← Review menu</button>`;addXP(ok*3);if(ok>=Q.length*.8)confetti(60);$("#jAgain").onclick=()=>jReviewRun(lv,t);$("#jHomeB").onclick=()=>jReviewHome(lv);return}
   jStopAudio();if(i===0)jPrefetch(Q);const q=Q[i],m=JMON[q.t];$("#jtB").innerHTML=`<div class="jTop"><span class="jSecT">Review · ${m[0]}</span><b>${i+1}/${Q.length}</b></div><div class="jMon"><b>${m[0]}</b><span>${m[1]}</span><i>${m[2]}</i></div>
@@ -5356,11 +5358,11 @@ const POD_EXT={N5:[["Nihongo con Teppei for Beginners","Short, slow talks on eve
  N1:[["NHK News","Native-level news","https://www3.nhk.or.jp/news/"],["Haru no Nihongo","N3–N1 podcast","https://www.youtube.com/results?search_query=Haru+no+Nihongo+podcast"],["COTEN RADIO","Popular all-Japanese history podcast","https://www.youtube.com/results?search_query=COTEN+RADIO"]]};
 const POD_STYLE="This is a friendly Japanese podcast. Two native Japanese hosts chat naturally and warmly, like real friends on a radio show: natural Tokyo Japanese, relaxed real conversation pace, natural laughs and reactions, clear pronunciation.";
 async function podGen(lines,lv){const slow=lv==="N5"||lv==="N4"?" Speak a little slower and very clearly for learners.":"";
- const body={contents:[{parts:[{text:POD_STYLE+slow+"\n"+lines.map(x=>(x[0]==="m"?"Takeshi":"Yumi")+": "+x[1]).join("\n")}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[{speaker:"Takeshi",voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE.m}}},{speaker:"Yumi",voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE.f}}}]}}}};
- if(new Set(lines.map(x=>x[0])).size<2){delete body.generationConfig.speechConfig.multiSpeakerVoiceConfig;body.generationConfig.speechConfig.voiceConfig={prebuiltVoiceConfig:{voiceName:JVOICE[lines[0][0]]}};body.contents[0].parts[0].text=POD_STYLE+slow+"\n"+lines.map(x=>x[1]).join("\n")}
+ const body={contents:[{parts:[{text:lines.map(x=>(x[0]==="m"?"Takeshi":"Yumi")+": "+x[1]).join("\n")}]}],generationConfig:{responseModalities:["AUDIO"],speechConfig:{multiSpeakerVoiceConfig:{speakerVoiceConfigs:[{speaker:"Takeshi",voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE.m}}},{speaker:"Yumi",voiceConfig:{prebuiltVoiceConfig:{voiceName:JVOICE.f}}}]}}}};
+ if(new Set(lines.map(x=>x[0])).size<2){delete body.generationConfig.speechConfig.multiSpeakerVoiceConfig;body.generationConfig.speechConfig.voiceConfig={prebuiltVoiceConfig:{voiceName:JVOICE[lines[0][0]]}};body.contents[0].parts[0].text=lines.map(x=>x[1]).join("\n")}
  const {r}=await aiPost(AI_TTS_MODELS,"generateContent",body);const j=await r.json();const p=((((j.candidates||[])[0]||{}).content||{}).parts||[]).filter(x=>x.inlineData).map(x=>x.inlineData.data);if(!p.length)throw new Error("no audio");return p}
 function podChunks(ep){const a=Math.min(4,ep.l.length);const out=[{from:0,lines:ep.l.slice(0,a)}];if(ep.l.length>a)out.push({from:a,lines:ep.l.slice(a)});return out}
-function podParts(ep){return podChunks(ep).map((c,k)=>cachedAudio("pod2_"+ep.id+"_"+k,()=>podGen(c.lines,ep.lv)))}
+function podParts(ep){return podChunks(ep).map((c,k)=>cachedAudio("pod3_"+ep.id+"_"+k,()=>podGen(c.lines,ep.lv)))}
 let podLv=null,PODP={ep:null,playing:false,paused:false};
 function podOpen(){go("pod")}
 function podClose(){podStop();go("home")}
@@ -5397,7 +5399,7 @@ function podPlayer(ep){podStop();PODP={ep,playing:false,paused:false,en:false,cu
  const start=()=>{podStop();PODP.ptok=(PODP.ptok||0)+1;
   const natural=typeof aiReady==="function"&&aiReady()&&navigator.onLine!==false&&!ttsCool();
   playing(true);setSt(natural?"⏳ Starting…":"");
-  if(!natural){Promise.all(podChunks(ep).map((c,k)=>IDB.get("pod2_"+ep.id+"_"+k))).then(a=>{if(!PODP.playing)return;if(a.every(Boolean)){PODP.mode="ai";streamPlay(a.map(x=>Promise.resolve(x)),cbs)}else phone(0,ttsWhy())});return}
+  if(!natural){Promise.all(podChunks(ep).map((c,k)=>IDB.get("pod3_"+ep.id+"_"+k))).then(a=>{if(!PODP.playing)return;if(a.every(Boolean)){PODP.mode="ai";streamPlay(a.map(x=>Promise.resolve(x)),cbs)}else phone(0,ttsWhy())});return}
   PODP.mode="ai";streamPlay(podParts(ep),cbs)};
  const cbs={seg:k=>{hi(k);setSt("🔊 Playing · natural voices")},end:()=>{if(PODP.mode==="ai")finish()},
   fail:k=>{if(!PODP.playing||PODP.mode!=="ai")return;streamStop();phone(ch[k]?ch[k].from:0,ttsWhy())}};
