@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=55,KD_VER="5.5",KD_NATIVE=14;
+var KD_BUILD=56,KD_VER="6.0",KD_NATIVE=14;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -863,6 +863,63 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
 .heat div{background:#f1ebfb}
 #lock .opt{color:#fff}
 .lockq .opt{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.2);box-shadow:none;color:#fff}
+
+/* ===================== v6 LOOK: clean, friendly, organized ===================== */
+:root{--pk:#ff5c9a;--vi:#7b5cff;--ink9:#231a3d;--mut:#7a6fa0;--soft:#f5f1ff}
+.view{padding-bottom:110px}
+.card{border-radius:24px;box-shadow:0 1px 0 rgba(35,26,61,.04),0 10px 28px rgba(91,63,180,.10)!important;margin:14px 0}
+.secH{margin:26px 4px 10px}.secH small{display:block;font-size:10.5px;letter-spacing:2.2px;font-weight:900;color:var(--pk)}.secH b{font-size:21px;color:var(--ink9);letter-spacing:-.2px}
+/* hello / daily dashboard */
+.hello{position:relative;overflow:hidden;border-radius:28px;padding:16px 16px 12px;margin:6px 0 14px;color:#fff;background:radial-gradient(120% 90% at 100% 0%,#ff7ab0 0%,rgba(255,122,176,0) 55%),linear-gradient(150deg,#2b1f5c 0%,#5b3fd6 55%,#8a5cff 100%);box-shadow:0 16px 36px rgba(91,63,214,.35)}
+.hello::after{content:"道";position:absolute;right:-14px;bottom:-46px;font-family:"Shippori Mincho B1",serif;font-size:170px;opacity:.07;pointer-events:none}
+.helloTop{display:flex;gap:10px;align-items:flex-start;position:relative;z-index:1}
+.helloCat{width:56px;height:56px;flex:none;border-radius:18px;background:rgba(255,255,255,.16);display:grid;place-items:center}.helloCat svg{width:48px;height:48px}
+.helloTop small{display:block;font-size:12px;font-weight:800;opacity:.85}.helloTop>.grow>b{display:block;font-size:20px;line-height:1.15;margin-bottom:6px}
+.hello .sensei{margin:0}.hello .sensei .bub{background:rgba(255,255,255,.16);color:#fff;box-shadow:none;font-size:12.5px;padding:7px 11px;border-radius:4px 14px 14px 14px;font-weight:700}.hello .sensei .bub::before{display:none}
+.goalRing{--p:0;width:68px;height:68px;flex:none;border-radius:50%;display:grid;place-content:center;text-align:center;background:radial-gradient(closest-side,#3b2a85 78%,transparent 80%),conic-gradient(#ffd45c calc(var(--p)*1%),rgba(255,255,255,.18) 0);transition:.4s}
+.goalRing b{font-size:18px;line-height:1}.goalRing span{font-size:9px;font-weight:800;opacity:.85}.goalRing.done{background:radial-gradient(closest-side,#3b2a85 78%,transparent 80%),conic-gradient(#5cf0b0 100%,transparent 0);animation:pulse 2s infinite}
+.helloStats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0 10px;position:relative;z-index:1}.helloStats div{background:rgba(255,255,255,.12);border-radius:16px;padding:8px 6px;text-align:center}.helloStats b{display:block;font-size:19px;line-height:1.1}.helloStats span{font-size:10.5px;font-weight:700;opacity:.85}
+.upNext{position:relative;z-index:1}.upH{font-size:11px;font-weight:900;letter-spacing:1px;opacity:.85;margin:0 2px 6px}
+.upRow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:none;font:inherit;color:var(--ink9);background:#fff;border-radius:16px;padding:9px 12px;margin:6px 0;box-shadow:0 3px 0 rgba(35,26,61,.12);transition:transform .15s}.upRow:active{transform:scale(.97)}
+.upI{width:34px;height:34px;flex:none;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-size:17px}.upRow b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.upRow span{display:block;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.upRow i{font-style:normal;font-size:20px;color:var(--vi);font-weight:900}.upRow .grow{min-width:0}
+/* tiles */
+.tlGrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tlGrid.three{grid-template-columns:repeat(3,1fr)}
+.tile.tl{background:#fff!important;color:var(--ink9)!important;border:none;border-radius:22px;min-height:118px;padding:14px;justify-content:flex-start;gap:2px;box-shadow:0 1px 0 rgba(35,26,61,.04),0 8px 22px rgba(91,63,180,.10)!important;font-family:inherit}
+.tile.tl:active{transform:scale(.96);box-shadow:0 2px 8px rgba(91,63,180,.12)!important}
+.tlI{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:22px;margin-bottom:8px;background:var(--tc,#f1ebff)}
+.tile.tl b{font-size:15px;font-weight:900;line-height:1.2}.tile.tl .tlS{font-size:11.5px;color:var(--mut);opacity:1;line-height:1.3}
+.tile.tl .k{font-style:normal;right:-4px;bottom:-26px;font-size:78px;opacity:1!important;color:var(--tw,#f3efff)}
+.tlGrid.three .tile.tl{min-height:112px;padding:12px 10px}.tlGrid.three .tlI{width:38px;height:38px;font-size:20px}.tlGrid.three .tile.tl b{font-size:13.5px}.tlGrid.three .tile.tl .k{font-size:62px}
+.tl>*:not(.k){position:relative;z-index:1}
+.c1{--tc:#ffe6ef;--tw:#fff2f6}.c2{--tc:#fff1d6;--tw:#fff8ea}.c3{--tc:#ece6ff;--tw:#f6f2ff}.c4{--tc:#dff6ff;--tw:#eefaff}.c5{--tc:#ffe9dc;--tw:#fff4ee}.c6{--tc:#e3f9ee;--tw:#f1fcf6}.c7{--tc:#fff6c9;--tw:#fffbe6}
+/* feature cards */
+.tile.feat{display:flex;flex-direction:row;align-items:center;justify-content:space-between;width:100%;min-height:96px;border:none;border-radius:24px;padding:16px;margin:0 0 10px;color:#fff;font-family:inherit;background:linear-gradient(135deg,#ff8a5c,#ff5c9a 60%,#c25cff)!important;box-shadow:0 12px 28px rgba(255,92,154,.3)!important}
+.tile.feat.pod{background:linear-gradient(135deg,#2b1f5c,#5b3fd6 60%,#2fb8ff)!important;box-shadow:0 12px 28px rgba(91,63,214,.3)!important}
+.featTxt{text-align:left;min-width:0}.featTxt small{display:block;font-size:10px;letter-spacing:1.6px;font-weight:900;opacity:.9}.featTxt b{display:block;font-size:19px;margin:2px 0}.featTxt span{font-size:12.5px;opacity:.92;line-height:1.35}
+.featArt{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:none;margin-left:8px}.featArt span{width:34px;height:34px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-size:18px}
+.tile.feat.pod .featArt{grid-template-columns:1fr}
+/* kanji of the day, compact */
+.kotdCard{display:grid!important;grid-template-columns:96px 1fr!important;gap:14px!important;align-items:center;padding:14px!important;min-height:0!important}
+.kotdCard .big{font-size:58px!important}.kotdCard>div:first-child{max-width:96px!important}
+/* tool rows */
+.lrows{padding:6px 8px!important}.lrow{display:flex!important;flex-direction:row!important;align-items:center;gap:12px;width:100%;min-height:0!important;text-align:left;border:none;font:inherit;color:var(--ink9)!important;background:transparent!important;box-shadow:none!important;border-radius:16px!important;padding:10px 8px!important;justify-content:flex-start!important}
+.lrow+.lrow{border-top:1px solid #f1ecfb!important;border-radius:0!important}.lrow:active{background:var(--soft)!important;transform:none!important}
+.lrI{width:40px;height:40px;flex:none;border-radius:13px;display:grid;place-items:center;font-size:20px}.lrow b{display:block;font-size:14.5px}.lrow span{display:block;font-size:12px;color:var(--mut);opacity:1}.lrow i{font-style:normal;font-size:20px;color:var(--vi);font-weight:900}
+.sesCard{margin-top:0!important}
+#pStats{grid-template-columns:repeat(3,1fr)!important;gap:8px!important}#pStats>*{margin:0!important;padding:12px 8px!important;text-align:center;border-radius:18px!important;min-height:0!important}#pStats b,#pStats .num{font-size:22px!important}#pStats .tiny,#pStats span{font-size:10.5px!important}
+.profCard{background:linear-gradient(150deg,#2b1f5c,#5b3fd6 70%,#ff5c9a)!important;color:#fff!important}.profCard .tiny{color:rgba(255,255,255,.85)!important}
+.segTabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(255,255,255,.7);padding:4px;border-radius:18px;margin:6px 0 12px;box-shadow:0 4px 14px rgba(91,63,180,.08);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px)}
+.segTabs button{border:none;font:inherit;font-size:11.5px;font-weight:900;color:#6b5f94;background:transparent;border-radius:14px;padding:9px 2px;white-space:nowrap}.segTabs button.on{background:#fff;color:var(--ink9);box-shadow:0 3px 10px rgba(91,63,180,.15)}
+#v-alarm[data-tab] [data-g]{display:none!important}
+#v-alarm[data-tab="rt"] [data-g="rt"],#v-alarm[data-tab="al"] [data-g="al"],#v-alarm[data-tab="rem"] [data-g="rem"],#v-alarm[data-tab="sl"] [data-g="sl"]{display:block!important}
+#v-alarm[data-tab="al"] button[data-g="al"]{display:flex!important}
+.lrow .lrI,.tile .tlI,.upRow .upI{font-size:20px!important;display:grid!important;opacity:1!important;font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.tile .tlI{font-size:22px!important}
+.jtMore{display:block;margin:6px auto 0;border:none;background:none;font:inherit;font-size:12.5px;font-weight:900;color:#7b5cff}
+@keyframes riseIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.view.on>*{animation:riseIn .45s cubic-bezier(.2,.8,.2,1) both}
+.view.on>*:nth-child(2){animation-delay:.04s}.view.on>*:nth-child(3){animation-delay:.08s}.view.on>*:nth-child(4){animation-delay:.12s}.view.on>*:nth-child(5){animation-delay:.16s}.view.on>*:nth-child(6){animation-delay:.2s}.view.on>*:nth-child(n+7){animation-delay:.24s}
+@media (prefers-reduced-motion:reduce){.view.on>*{animation:none}}
 </style>
 </head>
 <body>
@@ -878,8 +935,38 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
   <main id="main">
     <!-- HOME -->
     <section class="view on" id="v-home">
+      <div class="hello" id="hello">
+        <div class="helloTop"><div class="helloCat"><svg viewBox="0 0 64 64" class="catBob"><ellipse cx="32" cy="60" rx="18" ry="3" fill="rgba(120,90,180,.18)"/>
+<path d="M14 22 L18 4 L28 16 Z M50 22 L46 4 L36 16 Z" fill="#2b59c3"/><path d="M17 18 L19 9 L25 16 Z M47 18 L45 9 L39 16 Z" fill="#ff9eb5"/>
+<circle cx="32" cy="32" r="22" fill="#2b59c3"/><ellipse cx="32" cy="37" rx="16" ry="13" fill="#ffe3c7"/>
+<rect x="10" y="20" width="44" height="7" rx="3" fill="#ff4d6d"/><path d="M52 23 q8 -2 10 4 q-6 0 -10 -1z" fill="#ff4d6d"/>
+<ellipse class="catEye" cx="25" cy="35" rx="3" ry="3.6" fill="#2d2147"/><ellipse class="catEye" cx="39" cy="35" rx="3" ry="3.6" fill="#2d2147"/>
+<circle cx="26" cy="33.8" r="1" fill="#fff"/><circle cx="40" cy="33.8" r="1" fill="#fff"/>
+<ellipse cx="20" cy="41" rx="3" ry="1.8" fill="#ffb3c6"/><ellipse cx="44" cy="41" rx="3" ry="1.8" fill="#ffb3c6"/>
+<path d="M29 41 q3 3 6 0" stroke="#2d2147" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M31 39 l1 1 l1 -1z" fill="#ff6f91"/>
+<g class="catPaw"><ellipse cx="55" cy="44" rx="5" ry="6" fill="#2b59c3"/><ellipse cx="55" cy="45" rx="3" ry="3.2" fill="#ffe3c7"/></g></svg></div><div class="grow"><small id="helloJp">おかえり！</small><b id="helloT">Welcome back</b><div class="sensei"><div class="bub" id="senseiTalk">Okaeri! Ready to train?</div></div></div>
+          <div class="goalRing" id="goalRing" style="--p:0"><b id="goalX">0</b><span>/ 50 XP</span></div></div>
+        <div class="helloStats"><div><b id="hsStreak">0</b><span>🔥 day streak</span></div><div><b id="hsLearned">0</b><span>⭐ learned</span></div><div><b id="hsLv">N5</b><span>🎌 level</span></div></div>
+        <div class="upNext"><div class="upH">✨ Up next for you</div><div id="upList"></div></div>
+      </div>
       <div class="card mastC" id="mastC"></div>
-      <div class="card hero">
+      <div class="secH"><small>STUDY · 勉強</small><b>Learn</b></div>
+      <div class="tlGrid">
+        <button class="tile tl c1" data-act="flash"><span class="tlI">🃏</span><b>Flashcards</b><span class="tlS">Flip &amp; memorize</span><i class="k">札</i></button>
+        <button class="tile tl c2" data-act="quiz"><span class="tlI">⚡</span><b>Quick Quiz</b><span class="tlS">10 questions · +XP</span><i class="k">試</i></button>
+        <button class="tile tl c3" data-act="gram"><span class="tlI">📜</span><b>Grammar Dojo</b><span class="tlS">145 lessons · N5→N1</span><i class="k">文</i></button>
+        <button class="tile tl c4" data-act="write"><span class="tlI">✍️</span><b>Writing</b><span class="tlS">Draw kanji</span><i class="k">書</i></button>
+      </div>
+      <div class="secH"><small>PLAY &amp; REMEMBER · 遊び</small><b>Make it stick</b></div>
+      <div class="tlGrid three">
+        <button class="tile tl c5" data-act="fuse"><span class="tlI">🧪</span><b>Kanji Fusion</b><span class="tlS">A + B = word</span><i class="k">合</i></button>
+        <button class="tile tl c6" data-act="game"><span class="tlI">🏃</span><b>Kanji Rush</b><span class="tlS">Runner game</span><i class="k">走</i></button>
+        <button class="tile tl c7" data-act="dict"><span class="tlI">💡</span><b>Tricks</b><span class="tlS">Memory hooks</span><i class="k">覚</i></button>
+      </div>
+      <div class="secH"><small>REAL LIFE · 生活</small><b>Use it in Japan</b></div>
+      <button class="tile feat" data-act="places"><div class="featTxt"><small>21 PLACES · ROLEPLAYS</small><b>Real-life Japanese</b><span>Restaurant, konbini, hospital, train, city hall…</span></div><div class="featArt"><span>🍜</span><span>🏥</span><span>🚃</span><span>🏪</span></div></button>
+      <button class="tile feat pod" data-act="pod"><div class="featTxt"><small>LEVEL-BASED PODCAST</small><b>Japanese Podcast</b><span>Yumi &amp; Takeshi chat at your level</span></div><div class="featArt"><span>🎙️</span><span>🎧</span></div></button>
+      <div class="card hero kotdCard">
         <div style="position:relative;width:100%;aspect-ratio:1;display:grid;place-items:center;max-width:140px"><div class="ring"></div><div class="big" id="kotd">日</div></div>
         <div style="min-width:0;overflow-wrap:anywhere">
           <span class="tag">今日の漢字</span>
@@ -888,27 +975,15 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
           <div class="tiny muted" style="margin-top:10px" id="kotdL">JLPT N5</div>
         </div>
       </div>
-      <div class="sensei"><div class="face"><svg viewBox="0 0 64 64" class="catBob"><ellipse cx="32" cy="60" rx="18" ry="3" fill="rgba(120,90,180,.18)"/>
-<path d="M14 22 L18 4 L28 16 Z M50 22 L46 4 L36 16 Z" fill="#2b59c3"/><path d="M17 18 L19 9 L25 16 Z M47 18 L45 9 L39 16 Z" fill="#ff9eb5"/>
-<circle cx="32" cy="32" r="22" fill="#2b59c3"/><ellipse cx="32" cy="37" rx="16" ry="13" fill="#ffe3c7"/>
-<rect x="10" y="20" width="44" height="7" rx="3" fill="#ff4d6d"/><path d="M52 23 q8 -2 10 4 q-6 0 -10 -1z" fill="#ff4d6d"/>
-<ellipse class="catEye" cx="25" cy="35" rx="3" ry="3.6" fill="#2d2147"/><ellipse class="catEye" cx="39" cy="35" rx="3" ry="3.6" fill="#2d2147"/>
-<circle cx="26" cy="33.8" r="1" fill="#fff"/><circle cx="40" cy="33.8" r="1" fill="#fff"/>
-<ellipse cx="20" cy="41" rx="3" ry="1.8" fill="#ffb3c6"/><ellipse cx="44" cy="41" rx="3" ry="1.8" fill="#ffb3c6"/>
-<path d="M29 41 q3 3 6 0" stroke="#2d2147" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M31 39 l1 1 l1 -1z" fill="#ff6f91"/>
-<g class="catPaw"><ellipse cx="55" cy="44" rx="5" ry="6" fill="#2b59c3"/><ellipse cx="55" cy="45" rx="3" ry="3.2" fill="#ffe3c7"/></g></svg></div><div class="bub" id="senseiTalk">Okaeri! Ready to train?</div></div>
-      <h2><small>CHOOSE YOUR LEVEL</small>レベル</h2>
-      <div class="levels" id="levels"></div>
-      <div class="grid2">
-        <button class="tile t1" data-act="flash"><b>Flashcards</b><span>Flip &amp; memorize</span><div class="k">札</div></button>
-        <button class="tile t2" data-act="quiz"><b>Quick Quiz</b><span>10 questions · +XP</span><div class="k">試</div></button>
-        <button class="tile t3" data-act="lock"><b>Lock Screen</b><span>Answer to unlock</span><div class="k">鍵</div></button>
-        <button class="tile t4" data-act="game"><b>Kanji Rush</b><span>Runner game</span><div class="k">走</div></button>
-        <button class="tile t5" data-act="gram"><b>Grammar Dojo</b><span>145 lessons · N5→N1</span><div class="k">文</div></button>
-        <button class="tile t6" data-act="write"><b>Writing</b><span>Draw kanji</span><div class="k">書</div></button>
-        <button class="tile t9" data-act="places"><b>Real-life Japanese</b><span>Restaurant, hospital, train…</span><div class="k">場</div></button>
-        <button class="tile t7" data-act="fuse"><b>Kanji Fusion</b><span>A + B = word 😂</span><div class="k">合</div></button>
-        <button class="tile t8" data-act="backup"><b>Backup</b><span>Keep progress safe</span><div class="k">保</div></button>
+      <div class="secH"><small>TOOLS · 道具</small><b>Stay on track</b></div>
+      <div class="card sesCard" id="sesHome">
+        <div class="row"><div class="sesIco">📅</div><div class="grow"><b id="sesHT">Study time</b><div class="tiny" id="sesHS" style="opacity:.9"></div></div></div>
+        <div class="row" style="margin-top:12px;gap:10px"><button class="btn shu grow" id="sesStartH">▶ Start session</button><button class="btn" id="sesSetH" style="flex:none">⚙︎</button></div>
+      </div>
+      <div class="lrows card">
+        <button class="lrow tile" data-act="lock"><span class="lrI" style="background:#e7fbf2">🔐</span><div class="grow"><b>Lock screen quiz</b><span>Answer kanji to unlock</span></div><i>›</i></button>
+        <button class="lrow tile" data-act="backup"><span class="lrI" style="background:#eef3ff">💾</span><div class="grow"><b>Backup &amp; restore</b><span>Keep your progress safe</span></div><i>›</i></button>
+        <button class="lrow" id="jlptHome"><span class="lrI" style="background:#ffeef3">🎌</span><div class="grow"><b>JLPT mock test</b><span>Real format · certificate</span></div><i>›</i></button>
       </div>
       <div class="card" id="plCard" style="display:none;background:linear-gradient(135deg,#3a1f5c,#5a1e3a);border:1px solid rgba(232,69,44,.45)">
         <div class="row"><div style="font-size:34px">📱</div><div class="grow"><b style="font-size:16px">Phone lock screen quiz</b><div class="tiny" style="opacity:.85;line-height:1.45">Answer 3 kanji before your phone's passcode, every time you turn the screen on</div></div><button class="switch" id="plSwitch"></button></div>
@@ -920,17 +995,8 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
           <span style="opacity:.75">After a full restart, Android asks for your passcode once first. After that, every screen-on shows the quiz.</span>
         </div>
       </div>
-      <button class="card podCard" id="podHome"><div class="pIco">🎙️</div><div class="grow" style="text-align:left"><b>Japanese Podcast</b><div class="tiny">Natural conversations for your level (N5→N1) + free shows</div></div><div style="font-size:22px">›</div></button>
-      <button class="card jlptCard" id="jlptHome"><div class="jIco">🎌</div><div class="grow" style="text-align:left"><b>JLPT Mock Test &amp; Review</b><div class="tiny">Real JLPT format and scoring · earn your 合格 certificate 🏅</div></div><div style="font-size:22px">›</div></button>
-      <button class="card dictCard" id="dictHome"><div class="dIco">💡</div><div class="grow" style="text-align:left"><b>Kanji &amp; Word Tricks</b><div class="tiny">Easy ways to remember: 口 is a square mouth, 花 + 火 = 花火 fireworks 🎆</div></div><div style="font-size:22px">›</div></button>
-      <div class="card sesCard" id="sesHome">
-        <div class="row"><div class="sesIco">📅</div><div class="grow"><b id="sesHT">Study time</b><div class="tiny" id="sesHS" style="opacity:.9"></div></div></div>
-        <div class="row" style="margin-top:12px;gap:10px"><button class="btn shu grow" id="sesStartH">▶ Start session</button><button class="btn" id="sesSetH" style="flex:none">⚙︎</button></div>
-      </div>
-      <div class="card">
-        <div class="row"><div class="grow"><b>Level mastery</b><div class="tiny muted" id="homeMastTxt"></div></div><div class="wbig" id="homeMastPct" style="font-family:Zen Maru Gothic;font-weight:900;font-size:28px">0%</div></div>
-        <div class="bar" style="margin-top:10px"><div id="homeMastBar" style="width:0"></div></div>
-      </div>
+      <div class="levels" id="levels" style="display:none"></div>
+      <div style="display:none"><span id="homeMastTxt"></span><span id="homeMastPct"></span><div id="homeMastBar"></div><button id="podHome"></button><button id="dictHome"></button></div>
     </section>
 
     <!-- WRITE -->
@@ -989,25 +1055,26 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
     <!-- ALARM -->
     <section class="view" id="v-jlpt"><div class="card" id="jTrack"></div><div id="jHub"></div></section>
     <section class="view" id="v-pod"><div id="podB"></div></section>
-    <section class="view" id="v-alarm">
+    <section class="view" id="v-alarm" data-tab="rt">
       <h2><small>ROUTINE &amp; ALARM</small>一日の計画</h2>
-      <div class="card" id="rtCard"><div class="row" style="margin-bottom:10px"><div class="grow"><b>🗓️ Routine Checker</b><div class="tiny muted">Organize your day so study time actually happens</div></div></div><div id="rtBox"></div></div>
-      <h3 style="margin:18px 4px 8px">⏰ Kanji alarm</h3>
-      <div class="card" style="text-align:center">
+      <div class="segTabs" id="rtTabs"><button data-t="rt" class="on">🗓️ Routine</button><button data-t="al">⏰ Alarm</button><button data-t="rem">🔔 Reminders</button><button data-t="sl">🔒 Study Lock</button></div>
+      <div data-g="rt" class="card" id="rtCard"><div class="row" style="margin-bottom:10px"><div class="grow"><b>🗓️ Routine Checker</b><div class="tiny muted">Organize your day so study time actually happens</div></div></div><div id="rtBox"></div></div>
+      <h3 data-g="al" style="margin:4px 4px 8px">⏰ Kanji alarm</h3>
+      <div data-g="al" class="card" style="text-align:center">
         <div class="clock" id="aClock">00:00<small>:00</small></div>
         <div class="muted tiny" style="margin-top:6px">To turn it off you must answer <b>10 questions</b> correctly</div>
       </div>
-      <div class="card">
+      <div data-g="al" class="card">
         <div class="row" style="margin-bottom:12px"><div class="grow"><b>Wake-up time</b><div class="tiny muted" id="aStatus">Off</div></div><button class="switch" id="aSwitch"></button></div>
         <input type="time" id="aTime" value="06:30">
       </div>
-      <div class="card">
+      <div data-g="al" class="card">
         <b>Alarm level path</b>
         <div class="tiny muted">Starts at N5. Finish 3 alarms with 1 or fewer mistakes to move up a level, all the way to N1.</div>
         <div class="path" id="aPath"></div>
         <div class="tiny" id="aClears" style="text-align:center;margin-top:8px"></div>
       </div>
-      <div class="card" id="remCard" style="border-color:rgba(255,111,168,.4)">
+      <div data-g="rem" class="card" id="remCard" style="border-color:rgba(255,111,168,.4)">
         <div class="row"><div class="grow"><b>📅 Study reminders</b><div class="tiny muted" id="remStatus">Off</div></div><button class="switch" id="remSwitch"></button></div>
         <div class="tiny muted" style="margin:12px 0 6px;font-weight:800">Study starts at</div><input type="time" id="remTime" value="20:00">
         <div class="row" style="margin-top:10px"><span class="tiny muted grow">Study for</span><select id="remDur"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></div>
@@ -1016,24 +1083,21 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
         <div class="tiny" id="remNote" style="margin-top:10px;line-height:1.5;opacity:.85"></div>
         <button class="btn full" id="remTest" style="margin-top:12px">🔔 Send a test reminder</button>
       </div>
-      <div class="card" id="slCard" style="border-color:rgba(122,168,255,.35)">
+      <div data-g="sl" class="card" id="slCard" style="border-color:rgba(122,168,255,.35)">
         <div class="row"><div class="grow"><b>📵 Study Lock</b><div class="tiny muted" id="slStatus">Every hour, 5 kanji questions pop up over any app. Other apps stay blocked until you finish.</div></div><button class="switch" id="slSwitch"></button></div>
         <div class="row" style="margin-top:12px"><span class="tiny muted grow">Pop up every</span><select id="slInterval"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></div>
         <div class="tiny muted" style="margin-top:10px">Questions use your current level: <b id="slLv">N5</b> (change it on the Learn tab)</div>
         <div id="slPerms" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div>
         <button class="btn full" id="slTest" style="margin-top:12px">Try Study Lock now</button>
       </div>
-      <button class="btn shu full" id="aTest">🔔 Test the alarm now</button>
-      <p class="tiny muted" style="margin:12px 4px;line-height:1.6">The alarm rings only while this app is open. Before sleeping, leave it open on the Alarm tab with the screen on and the phone charging. Tap anywhere once so sound is allowed.</p>
+      <button data-g="al" class="btn shu full" id="aTest">🔔 Test the alarm now</button>
+      <p data-g="al" class="tiny muted" style="margin:12px 4px;line-height:1.6">📱 In the Android app the alarm is set in your phone's alarm system, so it rings even when the app is closed. If it doesn't pop up, allow <b>Display over other apps</b> in the 🔒 Study Lock tab.</p>
     </section>
 
     <!-- PROGRESS -->
     <section class="view" id="v-prog">
       <h2><small>YOUR JOURNEY</small>進歩</h2>
-      <button class="card" id="pHelp" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;border:none"><div style="font-size:30px">❓</div><div class="grow"><b>Help guide &amp; app tour</b><div class="tiny muted">Everything the app can do, step by step</div></div><div style="font-size:22px">›</div></button>
-      <div class="card" id="acCard"></div>
-      <button class="card" id="bkCard" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;border:none"><div style="font-size:30px">💾</div><div class="grow"><b>Backup &amp; restore</b><div class="tiny muted">Your progress stays through updates. Save a backup code too.</div></div><div style="font-size:22px">›</div></button>
-      <div class="card" style="display:flex;align-items:center;gap:16px">
+      <div class="card profCard" style="display:flex;align-items:center;gap:16px">
         <svg width="96" height="96" class="ringsvg"><circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/><circle id="pRing" cx="48" cy="48" r="40" stroke="url(#gr)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#ffb7c5"/><stop offset="1" stop-color="#e8452c"/></linearGradient></defs></svg>
         <div class="grow"><div class="tag" id="pRank">見習い</div><div style="font-size:24px;font-weight:900;margin-top:6px" id="pXp">0 XP</div><div class="tiny muted" id="pNext"></div></div>
       </div>
@@ -1041,6 +1105,12 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
       <div class="card"><b>Last 14 days</b><div class="heat" id="pHeat"></div></div>
       <div class="card"><b>Mastered by level</b><div class="tiny muted">Kanji + vocabulary. Each one counts as mastered (★★★) after you get it right 3 times</div><div id="pLevels"></div></div>
       <div class="card"><b>Best grammar scores</b><div id="pGram" style="margin-top:8px"></div></div>
+      <div class="secH"><small>ACCOUNT &amp; DATA</small><b>Keep it safe</b></div>
+      <div class="card" id="acCard"></div>
+      <div class="lrows card">
+        <button class="lrow" id="bkCard"><span class="lrI" style="background:#eef3ff">💾</span><div class="grow"><b>Backup &amp; restore</b><span>Save a backup code for a new phone</span></div><i>›</i></button>
+        <button class="lrow" id="pHelp"><span class="lrI" style="background:#fff6c9">❓</span><div class="grow"><b>Help guide &amp; app tour</b><span>Everything the app can do</span></div><i>›</i></button>
+      </div>
       <div class="card">
         <b>Settings</b>
         
@@ -3494,7 +3564,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth
 function activity(n=1){const t=today();if(S.lastDay!==t){const y=new Date();y.setDate(y.getDate()-1);const ys=y.getFullYear()+"-"+String(y.getMonth()+1).padStart(2,"0")+"-"+String(y.getDate()).padStart(2,"0");S.streak=S.lastDay===ys?S.streak+1:1;S.lastDay=t}S.days[t]=(S.days[t]||0)+n}
 const RANKS=[[0,"見習い Apprentice"],[200,"白帯 White Belt"],[600,"黄帯 Yellow Belt"],[1200,"緑帯 Green Belt"],[2500,"青帯 Blue Belt"],[4500,"茶帯 Brown Belt"],[7500,"黒帯 Black Belt"],[12000,"先生 Sensei"],[20000,"名人 Grandmaster"]];
 function rankOf(x){let r=0;RANKS.forEach((k,i)=>{if(x>=k[0])r=i});return r}
-function addXP(n){const before=rankOf(S.xp);S.xp+=n;activity(1);save();renderHeader();if(rankOf(S.xp)>before){setTimeout(()=>{toast("🎉 Rank up! "+RANKS[rankOf(S.xp)][1]);confetti()},600)}}
+function addXP(n){const before=rankOf(S.xp);S.xp+=n;if(!S.dx||S.dx.d!==today())S.dx={d:today(),x:0};S.dx.x+=n;try{renderHello()}catch(e){}activity(1);save();renderHeader();if(rankOf(S.xp)>before){setTimeout(()=>{toast("🎉 Rank up! "+RANKS[rankOf(S.xp)][1]);confetti()},600)}}
 function markK(c,ok){const s=S.ks[c]||(S.ks[c]={c:0,w:0});ok?s.c++:s.w++;save();try{checkLevelUp()}catch(e){}}
 const LV_UP=0.8;let PENDING=null;
 function checkLevelUp(){if(PENDING||(typeof GATE!=="undefined"&&(GATE||STUDY)))return;const i=LEVELS.indexOf(S.lv);if(i<0||i>=LEVELS.length-1)return;const l=S.lv;if((S.autoLv||{})[l])return;if(mastered(l)/ITEMS(l).length>=LV_UP)PENDING={from:l,to:LEVELS[i+1]}}
@@ -3623,11 +3693,26 @@ function renderMastery(){const el=$("#mastC");if(!el)return;const l=mastLv||S.lv
  $$("#mastC .mLv").forEach(b=>b.onclick=()=>{sfx.pop();mastLv=b.dataset.l;renderMastery()});
  const ms=$("#mSet");if(ms)ms.onclick=()=>{S.lv=l;S.wIdx=0;save();mastLv=null;renderHome();renderHeader();try{renderWrite()}catch(e){}toast("📚 Now studying "+l)}}
 function renderHome(){renderMastery();levelChips($("#levels"),S.lv,l=>{S.lv=l;S.wIdx=0;save();renderHome();renderHeader();renderWrite()});
- const all=LEVELS.flatMap(l=>K[l]);const d=new Date();const k=all[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%all.length];
+ const all=K[S.lv].filter(x=>!isM(x)).length?K[S.lv].filter(x=>!isM(x)):K[S.lv];const d=new Date();const k=all[(d.getFullYear()*372+d.getMonth()*31+d.getDate())%all.length];
  $("#kotd").textContent=k.c;$("#kotdM").textContent=k.m;$("#kotdR").textContent=k.r;$("#kotdL").textContent="JLPT "+k.l;
  const m=mastered(S.lv),t=ITEMS(S.lv).length;{const i=LEVELS.indexOf(S.lv),need=Math.ceil(t*LV_UP);$("#homeMastTxt").textContent=i<LEVELS.length-1?`${S.lv}: ${m}/${t} mastered (kanji + words) · ${need} needed for ${LEVELS[i+1]} · 3× correct = ★★★`:`${S.lv}: ${m} of ${t} kanji mastered · top level!`}$("#homeMastPct").textContent=Math.round(m/t*100)+"%";$("#homeMastBar").style.width=(m/t*100)+"%";
- $("#senseiTalk").textContent=rnd(SENSEI)}
-$$(".tile").forEach(t=>t.onclick=()=>{sfx.pop();const a=t.dataset.act;if(a==="flash")openFlash();if(a==="quiz")openQuiz();if(a==="lock")showLock();if(a==="game")go("game");if(a==="gram")go("gram");if(a==="write")go("write");if(a==="fuse")openFusion();if(a==="places")openPlaces();if(a==="backup")openBackup()});
+ $("#senseiTalk").textContent=rnd(SENSEI);try{renderHello()}catch(e){}}
+const DAY_GOAL=50;
+function renderHello(){const el=$("#hello");if(!el)return;const h=new Date().getHours();const g=h<5?["こんばんは","Still up? Night owl mode 🦉"]:h<11?["おはよう！","Good morning"]:h<18?["こんにちは！","Good afternoon"]:["こんばんは！","Good evening"];
+ $("#helloJp").textContent=g[0];$("#helloT").textContent=g[1];const x=(S.dx&&S.dx.d===today())?S.dx.x:0;const p=Math.min(100,Math.round(x/DAY_GOAL*100));
+ $("#goalRing").style.setProperty("--p",p);$("#goalRing").classList.toggle("done",p>=100);if(p>=100&&S.dx&&!S.dx.c){S.dx.c=1;setTimeout(()=>{toast("🎯 Daily goal done! お疲れさま 🎉");try{confetti(70)}catch(e){}},300)}$("#goalX").textContent=p>=100?"🎉":x;
+ $("#hsStreak").textContent=S.streak||0;$("#hsLearned").textContent=LEVELS.reduce((a,l)=>a+mastered(l),0);$("#hsLv").textContent=S.lv;
+ const steps=[];try{const d=gapData(S.lv);
+  if(d.near.length)steps.push(["⭐","Finish "+d.near.length+" almost-learned","1 more correct answer each",()=>gapPractice(S.lv,d.near)]);
+  else if(d.started.length)steps.push(["🌱","Review "+d.started.length+" started items","Get them to ★★★",()=>gapPractice(S.lv,d.started)]);
+  else if(d.fresh.length)steps.push(["🃏","Meet new kanji & words",d.fresh.length+" left in "+S.lv,()=>openFlash()]);
+  if(d.gm.length){const o=d.gm[0];steps.push(["📜","Lesson "+(o.i+1)+": "+o.x.t,"Grammar Dojo · "+S.lv+" · "+d.gm.length+" lessons left",()=>openLesson(S.lv,o.i)])}
+  const fl=fzPool().filter(f=>f.lv===S.lv);const fi=fl.findIndex(f=>!fzDone(f));if(fi>=0)steps.push(["🧪","Fuse a new word",(fl.length-fl.filter(fzDone).length)+" fusions left in "+S.lv,()=>{FZ.lv=S.lv;FZ.mode="lab";FZ.i=fi;openFusion()}]);
+  if(steps.length<3)steps.push(["🎙️","Listen to a podcast","Natural Japanese at your level",()=>podOpen()]);
+ }catch(e){}
+ $("#upList").innerHTML=steps.slice(0,3).map((s,i)=>`<button class="upRow" data-i="${i}"><span class="upI">${s[0]}</span><div class="grow"><b>${esc(s[1])}</b><span>${esc(s[2])}</span></div><i>›</i></button>`).join("");
+ $$("#upList .upRow").forEach(b=>b.onclick=()=>{sfx.pop();steps[+b.dataset.i][3]()})}
+$$(".tile").forEach(t=>t.onclick=()=>{sfx.pop();const a=t.dataset.act;if(a==="flash")openFlash();if(a==="quiz")openQuiz();if(a==="lock")showLock();if(a==="game")go("game");if(a==="gram")go("gram");if(a==="write")go("write");if(a==="fuse")openFusion();if(a==="pod")podOpen();if(a==="dict")openDict();if(a==="places")openPlaces();if(a==="backup")openBackup()});
 
 /* sheet */
 let SHEET=0;function openSheet(html){SHEET++;$("#sheetBody").innerHTML=html;$("#sheet").classList.add("on")}
@@ -5172,11 +5257,12 @@ function renderJTrack(){const el=$("#jTrack");if(!el)return;const P=jtrPlan(),L=
  <div class="jtHero"><div class="jtCount"><b>${dl<=0?"🎌":dl}</b><span>${dl===0?"TODAY!":dl<0?"done":dl===1?"day left":"days left"}</span></div><div class="grow"><div class="jtNm">${goal?"🎯 Your exam":"Next JLPT"}: ${tgt.m===7?"July":"December"} ${tgt.y}${tgt.conf?"":" <em>(expected)</em>"}</div><div class="jtDt">${jtrFmt(tgt.test)}</div>
   <div class="jtSub">Target <b>${P.lv}</b> · mastery <b>${mast}%</b>${dl>0?` · ~${Math.max(1,Math.round(dl/7))} week${Math.round(dl/7)===1?"":"s"} to study`:""}</div></div></div>
  ${regOpen?`<div class="jtAlert open">📝 <b>Registration is OPEN</b> in ${L.n} until <b>${regOpen.rc.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</b>${regOpen.rConf?"":" (estimate, confirm with your test center)"} for the ${regOpen.m===7?"July":"December"} ${regOpen.y} test!</div>`:nextReg?`<div class="jtAlert">⏳ Next registration in ${L.n}: <b>${nextReg.rTxt}</b>${nextReg.rConf?"":" (expected)"} for the ${nextReg.m===7?"July":"December"} ${nextReg.y} test · in ~${jtrDays(nextReg.ro)} days</div>`:""}
- <div class="jtTl">${ev.slice(0,6).map(e=>{const live=e.e&&now>=e.d&&now<=e.e;const dd=jtrDays(e.d);return`<div class="jtEv ${e.k} ${live?"live":""}"><div class="jtI">${e.ic}</div><div class="grow"><b>${e.t}</b><span>${e.s}</span></div><i>${live?"OPEN":dd===0?"today":dd>0?"in "+dd+"d":""}</i></div>`}).join("")}</div>
+ <div class="jtTl">${ev.slice(0,renderJTrack.all?8:3).map(e=>{const live=e.e&&now>=e.d&&now<=e.e;const dd=jtrDays(e.d);return`<div class="jtEv ${e.k} ${live?"live":""}"><div class="jtI">${e.ic}</div><div class="grow"><b>${e.t}</b><span>${e.s}</span></div><i>${live?"OPEN":dd===0?"today":dd>0?"in "+dd+"d":""}</i></div>`}).join("")}</div>${ev.length>3?`<button class="jtMore" id="jtMore">${renderJTrack.all?"Show less ▲":"Show all dates ("+Math.min(8,ev.length)+") ▼"}</button>`:""}
  <div class="jtPlan"><b>🎯 My exam plan</b><div class="jtRow"><select id="jtLv">${LEVELS.map(l=>`<option ${l===P.lv?"selected":""}>${l}</option>`).join("")}</select><select id="jtGoal"><option value="">Next available test</option>${ses.filter(s=>s.test>now).map(s=>`<option value="${s.y}-${s.m}" ${P.goal===s.y+"-"+s.m?"selected":""}>${s.m===7?"July":"December"} ${s.y}${s.conf?"":" (expected)"}</option>`).join("")}</select></div></div>
  <details class="jtHow"><summary>ℹ️ How to apply in ${L.f} ${L.n}</summary><p>${L.how}</p><p>The JLPT is held on the <b>first Sunday of July and December</b>. Online results come out around late August (July test) and late January (December test). Fees, sites and exact dates differ by place, so always confirm with the official site.</p>
   <div class="jtLinks"><button data-u="${L.link[1]}">${L.link[0]} ↗</button><button data-u="https://www.jlpt.jp/e/">Official JLPT site ↗</button></div><p class="tiny muted">Dates marked "expected" follow the first-Sunday rule and aren't announced yet.</p></details>`;
  $$("#jTrack .jtLoc").forEach(b=>b.onclick=()=>{sfx.pop();P.loc=b.dataset.k;save();renderJTrack()});
+ {const m=$("#jtMore");if(m)m.onclick=()=>{renderJTrack.all=!renderJTrack.all;renderJTrack()}}
  $("#jtLv").onchange=e=>{P.lv=e.target.value;save();renderJTrack()};$("#jtGoal").onchange=e=>{P.goal=e.target.value;save();renderJTrack();toast("🎯 Exam goal saved")};
  $$("#jTrack .jtLinks button").forEach(b=>b.onclick=()=>{const u=b.dataset.u;if(IS_APK)native("open/"+u);else window.open(u,"_blank")})}
 
@@ -5397,9 +5483,10 @@ setTimeout(()=>{try{rtSync()}catch(e){}},2500);
 /* ================= FIRST-TIME TOUR + HELP GUIDE ================= */
 const TOUR=[
  {t:"ようこそ！ Welcome to Kanji Dojo 漢字道場",b:"Your pocket dojo for Japanese: kanji, vocab, grammar, JLPT practice, podcasts, games and a study routine. Let me show you around. It takes 1 minute! 🐱",v:"home"},
+ {s:"#hello",v:"home",t:"✨ Your daily dashboard",b:"Your daily XP goal, streak, and smart \"Up next\" steps picked for you. Not sure what to do? Just tap the first one!"},
  {s:"#mastC",v:"home",t:"📊 Level of Mastery",b:"Your progress at a glance. Tap N5–N1 to check each level, or 全部 to see everything you've learned. Answer an item right 3 times (★★★) and it counts as learned."},
- {s:"#levels",v:"home",t:"🎌 Choose your level",b:"Start at N5 if you're new. When you master 80% of a level, the app moves you up automatically."},
- {s:"#v-home .grid2",v:"home",t:"📚 Ways to learn",b:"Flashcards, Quick Quiz, Grammar Dojo (145 lessons), Writing practice, the Lock Screen quiz and Kanji Rush. Tip: tap any underlined word to see its meaning and a memory trick."},
+ 
+ {s:"#v-home .tlGrid",v:"home",t:"📚 Ways to learn",b:"Flashcards, Quick Quiz, Grammar Dojo (145 lessons), Writing practice, the Lock Screen quiz and Kanji Rush. Tip: tap any underlined word to see its meaning and a memory trick."},
  {s:'nav button[data-v="jlpt"]',t:"験 JLPT",b:"Real-format JLPT mock tests from N5 to N1 with a timer, listening, scoring like the real exam, a review mode for your mistakes and a certificate when you pass."},
  {s:'nav button[data-v="pod"]',t:"聴 Podcast",b:"Natural Japanese conversations for your level with a live transcript, tap-to-translate and English. It keeps playing in the background, plus links to great free podcasts."},
  {s:'nav button[data-v="game"]',t:"遊 Game",b:"Kanji Rush: a runner game where you answer kanji to keep going. Learning that feels like playing!"},
@@ -5746,6 +5833,10 @@ let SPK_RAF=0;const SPK_OBS=new MutationObserver(()=>{if(!SPK_RAF)SPK_RAF=reques
 function spkWatch(){SPK_OBS.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:["class","data-qwait"]})}
 spkWatch();
 
+
+/* Routine tab sections */
+function rtTab(t){const v=$("#v-alarm");if(!v)return;v.dataset.tab=t;$$("#rtTabs button").forEach(b=>b.classList.toggle("on",b.dataset.t===t));S.rtTab=t;try{save()}catch(e){}}
+$$("#rtTabs button").forEach(b=>b.onclick=()=>{sfx.pop();rtTab(b.dataset.t)});setTimeout(()=>{if(S.rtTab)rtTab(S.rtTab)},0);
 /* ================= STUDY REMINDERS + SESSIONS ================= */
 function remCfg(){S.rem=S.rem||{on:false,t:"20:00",dur:60,pre:[60,15],fired:{}};S.rem.fired=S.rem.fired||{};return S.rem}
 function sesCfg(){S.ses=S.ses||{start:0,dur:0,done:{},count:0,mins:0};S.ses.done=S.ses.done||{};return S.ses}
@@ -5786,7 +5877,7 @@ function finishSession(){const s=sesCfg();s.mins+=s.dur;s.count++;s.done[today()
 function renderSesHome(){const r=remCfg(),s=sesCfg(),el=$("#sesHome");if(!el)return;
  if(s.start){$("#sesHT").textContent="📚 Studying now";$("#sesHS").textContent=fmtL(sesLeft())+" left · tap to open";$("#sesStartH").textContent="Open session";return}
  $("#sesHT").textContent=r.on?`Today's study: ${r.t}`:"Study session";
- $("#sesHS").textContent=r.on?(s.done[today()]?`✅ Done today! Next: tomorrow ${r.t} · ${durTxt(r.dur)}`:`${durTxt(r.dur)} straight · reminders ${r.pre.length?r.pre.slice().sort((a,b)=>b-a).map(p=>p>=60?p/60+"h":p+"m").join(", ")+" before":"at start"}`):"Set a daily study time with reminders (Alarm tab)";
+ $("#sesHS").textContent=r.on?(s.done[today()]?`✅ Done today! Next: tomorrow ${r.t} · ${durTxt(r.dur)}`:`${durTxt(r.dur)} straight · reminders ${r.pre.length?r.pre.slice().sort((a,b)=>b-a).map(p=>p>=60?p/60+"h":p+"m").join(", ")+" before":"at start"}`):"Set a daily study time with reminders (Routine tab)";
  $("#sesStartH").textContent=`▶ Start ${durTxt(r.dur||60)} now`}
 $("#sesStartH").onclick=()=>{sesCfg().start?openSession():startSession()};$("#sesSetH").onclick=()=>{go("alarm");setTimeout(()=>{const c=$("#remCard");c&&c.scrollIntoView({behavior:"smooth",block:"center"})},200)};
 $("#sesPill").onclick=()=>openSession();

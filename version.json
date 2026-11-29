@@ -1,13 +1,16 @@
 {
-  "build": 55,
-  "version": "5.5",
+  "build": 56,
+  "version": "6.0",
   "file": "app.html",
-  "size": 855873,
+  "size": 869059,
   "minNative": 6,
   "notes": [
-    "🧭 NEW \"What's missing for 100%\" guide in Level of Mastery: see exactly which kanji, words and grammar lessons you still need, for every level",
-    "⭐ Grouped by Almost learned (★★☆) / Started / Not studied yet, with how many % each group is worth",
-    "🎯 One-tap Practice for the missing items, and Next lesson for grammar you haven't finished"
+    "✨ NEW LOOK! Cleaner, friendlier design across the app",
+    "🏠 Learn now starts with your daily dashboard: greeting, daily XP goal ring, streak, and smart \"Up next\" steps picked for you",
+    "📚 Everything grouped: Learn · Make it stick · Use it in Japan · Stay on track (no more duplicate cards)",
+    "🗓️ Routine tab split into Routine / Alarm / Reminders / Study Lock tabs",
+    "📈 Progress page reorganized with a profile card and Account & data section",
+    "🎌 JLPT tracker shows the next 3 dates (tap to see all)"
   ],
   "native": {
     "build": 14,
