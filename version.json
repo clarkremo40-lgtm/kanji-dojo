@@ -1,17 +1,17 @@
 {
-  "build": 57,
-  "version": "6.1",
+  "build": 58,
+  "version": "6.2",
   "file": "app.html",
-  "size": 869105,
+  "size": 878722,
   "minNative": 6,
   "notes": [
-    "🎌 JLPT mock tests and reviews no longer repeat questions (no same word or same sentence twice), on every level N5–N1",
-    "🎧 Listening audio goes straight to the Japanese: removed the English \"this is a recording…\" talk at the start (also in the podcast)",
-    "🔄 Old saved audio is replaced automatically with the new clean version"
+    "📞 NEW Call reminders for your Routine: a full-screen \"incoming call\" when each block starts, ringing with your phone's own ringtone, even when the app is closed",
+    "✅ Answer with On it! / Start, ⏰ snooze 5 minutes, or dismiss",
+    "🔔 Tap the reminders button in Routine to switch: Call → Notification → Off, and preview the call"
   ],
   "native": {
-    "build": 14,
-    "version": "4.5",
+    "build": 15,
+    "version": "6.2",
     "url": "https://github.com/clarkremo40-lgtm/kanji-dojo/raw/main/KanjiDojo.apk",
     "direct": "https://raw.githubusercontent.com/clarkremo40-lgtm/kanji-dojo/main/KanjiDojo.apk"
   }
