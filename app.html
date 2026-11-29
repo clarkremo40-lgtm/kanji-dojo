@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=49,KD_VER="4.9",KD_NATIVE=14;
+var KD_BUILD=50,KD_VER="5.0",KD_NATIVE=14;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -684,6 +684,27 @@ header .logo{white-space:nowrap;flex:none}header{gap:6px!important}header .xpchi
 .jtPlan{margin-top:12px;background:#faf7ff;border-radius:16px;padding:10px 12px}.jtPlan>b{font-size:13.5px}.jtRow{display:flex;gap:8px;margin-top:8px}.jtRow select{flex:1;min-width:0;border:2px solid #e2d8ff;border-radius:12px;padding:9px 10px;font:inherit;font-size:13.5px;background:#fff;color:#2d2147}.jtRow select:first-child{flex:0 0 72px}
 .jtHow{margin-top:10px;font-size:13px;line-height:1.55;color:#4b3c8f}.jtHow summary{font-weight:800;cursor:pointer;padding:4px 0}.jtHow p{margin:6px 0}
 .jtLinks{display:flex;flex-wrap:wrap;gap:6px}.jtLinks button{border:none;font:inherit;font-size:12.5px;font-weight:800;border-radius:99px;padding:8px 12px;background:#f1ebff;color:#6b4fd8}
+ruby.fu{ruby-position:over}ruby.fu rt{font-size:.5em;font-weight:700;color:#8a6fe8;letter-spacing:0;user-select:none}
+.rmj{display:block;font-size:12px;font-weight:600;color:#9a8fc0;font-style:italic;margin-top:3px;line-height:1.35;letter-spacing:.2px;text-transform:none}
+.furiBtn{display:inline-flex;align-items:center;gap:5px;border:none;border-radius:99px;padding:5px 10px 5px 5px;background:#f1ebff;color:#6b4fd8;font:inherit;font-size:11.5px;font-weight:900;margin-left:8px;vertical-align:middle;cursor:pointer}.furiBtn i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#7b5cff;color:#fff;font-size:12px}
+.bkTa{width:100%;box-sizing:border-box;height:84px;border:2px solid #e2d8ff;border-radius:14px;padding:10px;font:12px/1.4 ui-monospace,monospace;color:#4b3c8f;background:#faf7ff;resize:none;margin:10px 0;word-break:break-all}
+.bkStat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.bkStat div{text-align:center;background:#f6f2ff;border-radius:14px;padding:8px}.bkStat b{display:block;font-size:18px}.bkStat span{font-size:10.5px;opacity:.65;font-weight:700}
+.bkOr{text-align:center;font-size:12px;font-weight:800;opacity:.6;margin:18px 0 0}
+.fzTabs{display:flex;gap:6px;margin:10px 0 8px}.fzTabs button{flex:1;border:none;font:inherit;font-weight:900;font-size:13px;border-radius:14px;padding:10px;background:#f4f0ff;color:#6b4fd8}.fzTabs button.on{background:linear-gradient(135deg,#ff6fa8,#7b5cff);color:#fff}
+.fzLv{display:flex;gap:5px;justify-content:center;margin-bottom:10px}.fzLv button{border:1.5px solid #e2d8ff;background:#fff;border-radius:99px;padding:5px 11px;font:inherit;font-size:12px;font-weight:800;color:#4b3c8f}.fzLv button.on{background:#2d2147;color:#fff;border-color:#2d2147}
+.fzCount{text-align:center;font-size:12px;font-weight:800;opacity:.6}
+.fzEq{display:flex;align-items:center;justify-content:center;gap:8px;margin:14px 0;transition:.5s}
+.fzK{width:96px;padding:10px 4px;border-radius:22px;background:#fff;box-shadow:0 6px 0 #eee6ff,0 10px 24px rgba(123,92,255,.15);text-align:center;transition:transform .5s cubic-bezier(.5,-0.5,.5,1.5)}.fzK b{display:block;font-size:44px;line-height:1.1}.fzK span{display:block;font-size:12px;font-weight:800;color:#6b4fd8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 4px}.fzK i{font-style:normal;font-size:11px;opacity:.55}
+.fzPlus{font-size:26px;font-weight:900;color:#ff6fa8}
+.fzEq.smash .fzK:first-child{transform:translateX(60px) rotate(15deg) scale(.6);opacity:.3}.fzEq.smash .fzK:last-child{transform:translateX(-60px) rotate(-15deg) scale(.6);opacity:.3}.fzEq.smash .fzPlus{transform:scale(2);opacity:0;transition:.4s}
+.fzGo{display:block;margin:6px auto;border:none;font:inherit;font-size:18px;font-weight:900;color:#fff;border-radius:99px;padding:14px 30px;background:linear-gradient(135deg,#ffb347,#ff6fa8,#7b5cff);box-shadow:0 6px 0 #c9417f;animation:pulse 1.6s infinite}
+.fzRes{display:none;text-align:center;background:linear-gradient(160deg,#fff,#f8f3ff);border-radius:24px;padding:16px;margin-top:6px;box-shadow:0 10px 30px rgba(123,92,255,.18);position:relative}.fzRes.on{display:block;animation:qIn .45s both}
+.fzBoom{position:absolute;top:-22px;left:50%;transform:translateX(-50%);font-size:40px;animation:qIn .4s both}
+.fzW{font-size:54px;font-weight:900;letter-spacing:4px;background:linear-gradient(135deg,#ff4f8b,#7b5cff);-webkit-background-clip:text;background-clip:text;color:transparent;line-height:1.2}.fzW.sm{font-size:38px}
+.fzR{font-size:16px;font-weight:800;color:#4b3c8f}.fzR em{font-weight:600;opacity:.65}.fzM{font-size:18px;font-weight:900;margin:4px 0 8px}.fzSt{font-size:14px;line-height:1.55;background:#fff7e6;border-radius:16px;padding:10px 12px;color:#5b4300;text-align:left}
+.fzBtns{display:flex;gap:8px;justify-content:center;margin-top:10px}.fzNav{display:flex;gap:8px;margin-top:12px}.fzNav .btn:first-child{flex:0 0 56px}.fzNav .btn:last-child{flex:1}
+.fzQ{text-align:center;font-weight:900;margin:4px 0 10px}.fzOpts{display:grid;grid-template-columns:1fr 1fr;gap:8px}.fzO{border:none;font:inherit;border-radius:18px;padding:12px 8px;background:#fff;box-shadow:0 4px 0 #eee6ff;color:#2d2147}.fzO b{display:block;font-size:22px}.fzO span{font-size:12px;color:#6b5f94}.fzO.ok{background:#e7fbf2;box-shadow:0 4px 0 #21b889}.fzO.no{background:#ffe8ee;box-shadow:0 4px 0 #ff4f8b;animation:shake .4s}
+.t7{background:linear-gradient(135deg,#ffb347,#ff6fa8)}.t8{background:linear-gradient(135deg,#21b889,#4fd1ff)}
 /* ===== GORGEOUS LOCK SCREEN ===== */
 #lock{background:#120b2e!important}
 #lock .aur{position:absolute;inset:-20%;pointer-events:none;filter:blur(55px) saturate(1.3);opacity:.85}
@@ -849,6 +870,8 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
         <button class="tile t4" data-act="game"><b>Kanji Rush</b><span>Runner game</span><div class="k">走</div></button>
         <button class="tile t5" data-act="gram"><b>Grammar Dojo</b><span>145 lessons · N5→N1</span><div class="k">文</div></button>
         <button class="tile t6" data-act="write"><b>Writing</b><span>Draw kanji</span><div class="k">書</div></button>
+        <button class="tile t7" data-act="fuse"><b>Kanji Fusion</b><span>A + B = word 😂</span><div class="k">合</div></button>
+        <button class="tile t8" data-act="backup"><b>Backup</b><span>Keep progress safe</span><div class="k">保</div></button>
       </div>
       <div class="card" id="plCard" style="display:none;background:linear-gradient(135deg,#3a1f5c,#5a1e3a);border:1px solid rgba(232,69,44,.45)">
         <div class="row"><div style="font-size:34px">📱</div><div class="grow"><b style="font-size:16px">Phone lock screen quiz</b><div class="tiny" style="opacity:.85;line-height:1.45">Answer 3 kanji before your phone's passcode, every time you turn the screen on</div></div><button class="switch" id="plSwitch"></button></div>
@@ -972,6 +995,7 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
       <h2><small>YOUR JOURNEY</small>進歩</h2>
       <button class="card" id="pHelp" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;border:none"><div style="font-size:30px">❓</div><div class="grow"><b>Help guide &amp; app tour</b><div class="tiny muted">Everything the app can do, step by step</div></div><div style="font-size:22px">›</div></button>
       <div class="card" id="acCard"></div>
+      <button class="card" id="bkCard" style="display:flex;align-items:center;gap:12px;width:100%;text-align:left;font:inherit;color:inherit;border:none"><div style="font-size:30px">💾</div><div class="grow"><b>Backup &amp; restore</b><div class="tiny muted">Your progress stays through updates. Save a backup code too.</div></div><div style="font-size:22px">›</div></button>
       <div class="card" style="display:flex;align-items:center;gap:16px">
         <svg width="96" height="96" class="ringsvg"><circle cx="48" cy="48" r="40" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/><circle id="pRing" cx="48" cy="48" r="40" stroke="url(#gr)" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1s"/><defs><linearGradient id="gr"><stop offset="0" stop-color="#ffb7c5"/><stop offset="1" stop-color="#e8452c"/></linearGradient></defs></svg>
         <div class="grow"><div class="tag" id="pRank">見習い</div><div style="font-size:24px;font-weight:900;margin-top:6px" id="pXp">0 XP</div><div class="tiny muted" id="pNext"></div></div>
@@ -3399,9 +3423,33 @@ const SENSEI=["Ganbatte! Every kanji you learn is a key to a new door 🔑","Tip
 /* ================= STATE ================= */
 const DEF={xp:0,streak:0,lastDay:"",days:{},ks:{},gBest:{},hi:0,alarm:{t:"06:30",on:false,lv:0,clears:0,fired:""},lockOpen:false,sound:true,lv:"N5",wIdx:0,alarmsDone:0,writes:0,quizzes:0,unlocks:0};
 let S;
-try{S=Object.assign({},DEF,JSON.parse(localStorage.getItem("kanjiDojo")||"{}"));S.alarm=Object.assign({},DEF.alarm,S.alarm||{})}catch(e){S=JSON.parse(JSON.stringify(DEF))}
+/* progress safety: every save also writes a backup copy + a daily snapshot; on start, if the main save is missing/broken/suspiciously empty, restore the best backup */
+function kdScore(o){try{return (o.xp||0)+Object.keys(o.ks||{}).length*5+Object.keys(o.gl||{}).length*10}catch(e){return 0}}
+function kdParse(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+let KD_RESTORED=0;
+(function(){const main=kdParse("kanjiDojo"),bak=kdParse("kanjiDojo_bak"),day=kdParse("kanjiDojo_day");const snap=day&&day.s?day.s:null;
+ let best=main;[bak,snap].forEach(c=>{if(c&&kdScore(c)>(best?kdScore(best):-1)+20&&(!best||kdScore(best)<kdScore(c)*.6))best=c});
+ if(best&&best!==main){KD_RESTORED=1;try{localStorage.setItem("kanjiDojo",JSON.stringify(best))}catch(e){}}
+ try{S=Object.assign({},DEF,best||{});S.alarm=Object.assign({},DEF.alarm,S.alarm||{})}catch(e){S=JSON.parse(JSON.stringify(DEF))}})();
 function loadS(){try{const n=Object.assign({},DEF,JSON.parse(localStorage.getItem("kanjiDojo")||"{}"));n.alarm=Object.assign({},DEF.alarm,n.alarm||{});return n}catch(e){return null}}
-function save(){if(window.__KD_ASLEEP)return;S.updatedAt=Date.now();try{localStorage.setItem("kanjiDojo",JSON.stringify(S))}catch(e){}try{cloudSoon()}catch(e){}}
+function save(){if(window.__KD_ASLEEP)return;S.updatedAt=Date.now();let j="";try{j=JSON.stringify(S);localStorage.setItem("kanjiDojo",j)}catch(e){}
+ try{if(kdScore(S)>=kdScore(kdParse("kanjiDojo_bak")||{})*.6)localStorage.setItem("kanjiDojo_bak",j);const d=today(),day=kdParse("kanjiDojo_day");if(!day||day.d!==d){if(day&&day.s)localStorage.setItem("kanjiDojo_prev",JSON.stringify(day));localStorage.setItem("kanjiDojo_day",JSON.stringify({d,s:S}))}}catch(e){}try{cloudSoon()}catch(e){}}
+function kdCode(){const j=JSON.stringify(S);return "KD1:"+btoa(unescape(encodeURIComponent(j)))}
+function kdFromCode(c){c=(c||"").trim().replace(/\s+/g,"");if(!c.startsWith("KD1:"))throw new Error("bad");return JSON.parse(decodeURIComponent(escape(atob(c.slice(4)))))}
+function openBackup(){const code=kdCode();openSheet(`<h2 style="text-align:center"><small>BACKUP &amp; RESTORE</small>💾 Keep your progress safe</h2>
+ <p class="tiny muted" style="text-align:center;line-height:1.5">Your progress is saved on this phone and kept through app updates, with automatic backup copies. Save this code somewhere (Notes, Messenger, email) in case you change phones or reinstall.</p>
+ <div class="bkStat"><div><b>${S.xp}</b><span>XP</span></div><div><b>${Object.keys(S.ks||{}).length}</b><span>items studied</span></div><div><b>${S.streak||0}</b><span>streak</span></div></div>
+ <textarea id="bkCode" readonly class="bkTa">${code}</textarea>
+ <button class="btn shu full" id="bkCopy">📋 Copy backup code</button>
+ <button class="btn full" id="bkShare" style="margin-top:8px">📤 Share / save it</button>
+ <div class="bkOr">Restore from a code</div>
+ <textarea id="bkIn" class="bkTa" placeholder="Paste your KD1:… code here"></textarea>
+ <button class="btn full" id="bkRestore">♻️ Restore progress</button>`);
+ $("#bkCopy").onclick=()=>{const t=$("#bkCode");t.focus();t.select();let ok=false;try{ok=document.execCommand("copy")}catch(e){}if(!ok&&navigator.clipboard)navigator.clipboard.writeText(code).then(()=>toast("📋 Copied!"),()=>toast("Long-press the code to copy it"));else toast(ok?"📋 Copied! Paste it somewhere safe":"Long-press the code to copy it")};
+ $("#bkShare").onclick=()=>{if(navigator.share)navigator.share({title:"Kanji Dojo backup",text:code}).catch(()=>{});else if(IS_APK){$("#bkCopy").click()}else{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([code],{type:"text/plain"}));a.download="kanji-dojo-backup.txt";a.click()}};
+ $("#bkRestore").onclick=()=>{let o;try{o=kdFromCode($("#bkIn").value)}catch(e){toast("😿 That code doesn't look right");return}
+  if(!confirmSheetOK(o))return;S=Object.assign({},DEF,o);S.alarm=Object.assign({},DEF.alarm,S.alarm||{});save();closeSheet();renderHeader();renderHome();toast("♻️ Progress restored! "+S.xp+" XP");sfx.win()}}
+function confirmSheetOK(o){const cur=kdScore(S),nw=kdScore(o);if(nw<cur)return window.confirm("This backup has LESS progress than what you have now ("+(o.xp||0)+" XP vs "+S.xp+" XP). Restore anyway?");return true}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const rnd=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -3507,7 +3555,7 @@ function renderHome(){renderMastery();levelChips($("#levels"),S.lv,l=>{S.lv=l;S.
  $("#kotd").textContent=k.c;$("#kotdM").textContent=k.m;$("#kotdR").textContent=k.r;$("#kotdL").textContent="JLPT "+k.l;
  const m=mastered(S.lv),t=ITEMS(S.lv).length;{const i=LEVELS.indexOf(S.lv),need=Math.ceil(t*LV_UP);$("#homeMastTxt").textContent=i<LEVELS.length-1?`${S.lv}: ${m}/${t} mastered (kanji + words) · ${need} needed for ${LEVELS[i+1]} · 3× correct = ★★★`:`${S.lv}: ${m} of ${t} kanji mastered · top level!`}$("#homeMastPct").textContent=Math.round(m/t*100)+"%";$("#homeMastBar").style.width=(m/t*100)+"%";
  $("#senseiTalk").textContent=rnd(SENSEI)}
-$$(".tile").forEach(t=>t.onclick=()=>{sfx.pop();const a=t.dataset.act;if(a==="flash")openFlash();if(a==="quiz")openQuiz();if(a==="lock")showLock();if(a==="game")go("game");if(a==="gram")go("gram");if(a==="write")go("write")});
+$$(".tile").forEach(t=>t.onclick=()=>{sfx.pop();const a=t.dataset.act;if(a==="flash")openFlash();if(a==="quiz")openQuiz();if(a==="lock")showLock();if(a==="game")go("game");if(a==="gram")go("gram");if(a==="write")go("write");if(a==="fuse")openFusion();if(a==="backup")openBackup()});
 
 /* sheet */
 let SHEET=0;function openSheet(html){SHEET++;$("#sheetBody").innerHTML=html;$("#sheet").classList.add("on")}
@@ -5298,7 +5346,7 @@ function helpOpen(){const sec=(ic,t,items)=>`<details class="hSec"><summary><spa
  <button class="btn shu full" id="hTour" style="margin:6px 0 12px">▶ Replay the tour</button>
  ${sec("🚀","Getting started",["Pick your level on <b>Learn</b> (start with N5 if you're new).","Do a few <b>Flashcards</b> and a <b>Quick Quiz</b> every day.","Answer an item right <b>3 times</b> to master it (★★★).","Master <b>80%</b> of a level and you move up automatically."])}
  ${sec("📊","Level of Mastery",["The card at the top of Learn shows your % and rank (Beginner → Legend).","Tap <b>N5–N1</b> to see each level, or <b>全部</b> for your total kanji, words and grammar learned.","All 2,222 JLPT kanji (N5–N1) are in the app."])}
- ${sec("📚","Learn tools",["<b>Flashcards</b>: flip to see reading and meaning.","<b>Quick Quiz</b>: 10 questions for XP.","<b>Grammar Dojo</b>: 145 interactive lessons from N5 to N1 with English.","<b>Writing</b>: draw kanji with your finger.","Tap any <u>underlined word</u> for its meaning and a memory trick.","Stuck after 5 mistakes? A <b>Study</b> button appears so you can review first."])}
+ ${sec("📚","Learn tools",["<b>Flashcards</b>: flip to see reading and meaning.","<b>Quick Quiz</b>: 10 questions for XP.","<b>Grammar Dojo</b>: 145 interactive lessons from N5 to N1 with English.","<b>Writing</b>: draw kanji with your finger.","Tap any <u>underlined word</u> for its meaning and a memory trick.","<b>Kanji Fusion</b>: see how two kanji combine into a word (電 + 車 = 電車 train) with a funny story, then play Guess the Fusion.","<b>Reading help</b>: grammar lessons, tests, JLPT and podcast show hiragana over kanji. Tap the <b>あ</b> button to switch: furigana → furigana + rōmaji → off.","Stuck after 5 mistakes? A <b>Study</b> button appears so you can review first."])}
  ${sec("験","JLPT mock tests",["<b>JLPT Tracker</b> at the top of the JLPT tab: next test date countdown, registration windows and results dates for Japan 🇯🇵, the Philippines 🇵🇭 or other countries 🌍. Set your exam goal there.","Real exam format and time limits for each level.","Includes reading and listening, scored like the real JLPT.","<b>Review</b> shows what you got wrong and why.","Pass to get a certificate (practice certificate, not official)."])}
  ${sec("聴","Podcast",["Episodes for every level with a transcript; tap words to translate, tap <b>EN</b> for English.","Keeps playing in the background; control it from the notification.","More free podcasts for your level are linked at the bottom."])}
  ${sec("遊","Game",["<b>Kanji Rush</b>: answer kanji to keep running. Beat your high score!"])}
@@ -5306,7 +5354,7 @@ function helpOpen(){const sec=(ic,t,items)=>`<details class="hSec"><summary><spa
  ${sec("⏰","Kanji Alarm",["Set it in the <b>Routine</b> tab. It's added to your phone's alarm, so it rings even if the app is closed.","Answer <b>10 questions</b> correctly to turn it off.","Clear 3 alarms with 1 or fewer mistakes to level up the alarm.","If it doesn't pop up on your phone, allow <b>Display over other apps</b> (button in Study Lock)."])}
  ${sec("📵","Study Lock & lock screen quiz",["<b>Study Lock</b>: every interval, kanji questions pop up over any app.","<b>Lock screen quiz</b>: answer 3 kanji when you unlock your phone.","<b>Emergency</b> button gives you 15 minutes without quizzes."])}
  ${sec("📅","Study reminders",["Set your daily study time and get heads-up reminders before it starts.","Sessions show a timer pill while you study."])}
- ${sec("☁️","Progress, account & updates",["<b>Progress</b> tab: rank, streak, accuracy and stats.","Log in to save progress to the cloud and use it on another phone.","Tap 🔄 to check for updates; they install inside the app."])}
+ ${sec("☁️","Progress, account & updates",["<b>Progress</b> tab: rank, streak, accuracy and stats.","Your progress is kept through updates, with automatic backup copies. Use <b>💾 Backup</b> to save a code for a new phone or reinstall.","Log in to save progress to the cloud and use it on another phone.","Tap 🔄 to check for updates; they install inside the app."])}
  ${sec("📴","Offline",["Lessons, quizzes, games, alarm and routine work without internet.","Podcast and listening audio you've played before are saved for offline."])}
  <p class="tiny muted" style="text-align:center;margin-top:12px">Questions or ideas? Tell the developer. がんばってね！🐱</p>`);
  $("#hTour").onclick=()=>{closeSheet();setTimeout(tourStart,250)};
@@ -5314,9 +5362,196 @@ function helpOpen(){const sec=(ic,t,items)=>`<details class="hSec"><summary><spa
 $("#tourNext").onclick=()=>{sfx.pop();if(TOUR[TR.i].last){tourEnd(true);return}TR.i++;tourShow()};
 $("#tourBack").onclick=()=>{if(TR.i>0){TR.i--;tourShow()}};
 $("#tourSkip").onclick=()=>tourEnd(false);
-$("#hHelp").onclick=()=>{sfx.pop();helpOpen()};$("#pHelp").onclick=()=>{sfx.pop();helpOpen()};
+$("#hHelp").onclick=()=>{sfx.pop();helpOpen()};$("#bkCard").onclick=()=>{sfx.pop();openBackup()};if(KD_RESTORED)setTimeout(()=>toast("♻️ Your progress was restored from the backup"),1500);$("#pHelp").onclick=()=>{sfx.pop();helpOpen()};
 addEventListener("resize",()=>{if(TR.on)tourShow()});
 setTimeout(()=>{if(!S.toured&&!GATE&&!STUDY&&location.hash!=="#ring"&&!document.querySelector("#upd.on"))tourStart()},1400);
+
+
+/* ================= FURIGANA + ROMAJI: how to read every sentence ================= */
+const FURI={};`泳=およ 年=とし #年=ねん 住=す 日本語=にほんご 上手=じょうず 時=とき #時=じ 駅=えき 行=い 行+う=おこな 行+わ=おこな 行+い=おこな 出=で 出+す=だ 出+し=だ 出+さ=だ 出+せ=だ 着=つ 着+て=き 着+た=き 着+ま=き 着+る=き 月=つき #月=がつ 日=ひ #日=にち 退職=たいしょく 起=お 働=はたら 中=なか 一番=いちばん 末=すえ 伴=ともな 食=た 書=か 飲=の 買=か 来=き 来+る=く 来+な=こ 来+よ=こ 来+さ=こ 来+ら=こ 子=こ 野菜=やさい 高=たか 人=ひと #人=にん 本=ほん 枚=まい 際=さい 見=み 聞=き 限=かぎ 寝=ね 涙=なみだ 怒=おこ 怒+り=いか 同情=どうじょう 禁=きん 得=え 黒=くろ 好=す 生=い 生+ま=う 生+む=う 失礼極=しつれいきわ 降=ふ 話=はな 言=い 明日=あした 来年=らいねん 安=やす 学生=がくせい 田中=たなか 想像=そうぞう 理解=りかい 対=たい 即=そく 沿=そ 問=と 明日行=あしたい 先生=せんせい 褒=ほ 嫌=きら 嫌+な=いや 嫌+だ=いや 下手=へた 帰=かえ 反面=はんめん 思=おも 違=ちが 一方=いっぽう 何=なに 何+の=なん 何+と=なん 何+で=なん 何+だ=なん 何+て=なん 何+に=なに 雨=あめ 私=わたし 召=め 上=うえ 上+が=あ 上+げ=あ 上+る=あ 上+っ=あ 参=まい 申=もう 料理=りょうり 英語=えいご 早=はや 静=しず 感謝=かんしゃ 前=まえ 後=あと 次第=しだい 休=やす 思考=しこう 出発点=しゅっぱつてん 意味=いみ 部長=ぶちょう 一度見=いちどみ 内容=ないよう 少=すこ 少+な=すく 変=か 変+な=へん 変+だ=へん 午前=ごぜん 犯人=はんにん 店=みせ 来月閉=らいげつし 寒=さむ 走=はし 番組=ばんぐみ 日本=にほん 冬=ふゆ 雪=ゆき 一人=ひとり 天気=てんき 今後=こんご 気=き 結構=けっこう 太=ふと 紙=かみ 読=よ 足=あし 足+り=た 足+る=た 願=ねが 一週間延=いっしゅうかんの 手間=てま 惜=お 差=さ 片道一時間=かたみちいちじかん 分=ぶん #分=ふん 分+か=わ 分+け=わ 分+く=わ 朝=あさ 時間=じかん #時間=じかん 余裕=よゆう 調=しら 物=もの 今=いま 検索=けんさく 瞬時=しゅんじ 答=こた 通=とお 要=よう 道具=どうぐ 使=つか 肝心=かんじん 先=さき 失礼=しつれい 大事=だいじ 忘=わす 注意=ちゅうい 疲=つか 知=し 来月=らいげつ 図書館=としょかん 開館時間=かいかんじかん 平日=へいじつ 午後=ごご 土日=どにち 毎月第=まいつきだい 月曜日=げつようび 休館日=きゅうかんび 祭=まつ 酒=さけ 金=かね 大学=だいがく 花=はな 吸=す 写真=しゃしん 撮=と 名前=なまえ 今年=ことし 何度=なんど 方=かた 方+が=ほう 方+に=ほう 非効率=ひこうりつ 国=くに 人気=にんき 押=お 水=みず 学校=がっこう 来年何=らいねんなに 仕事=しごと 大変=たいへん 給料=きゅうりょう 問題=もんだい 難=むずか 字=じ 値段=ねだん 映画=えいが 感動=かんどう 景色=けしき 北海道=ほっかいどう 曲=きょく 服=ふく 歌=うた 大人=おとな 町=まち 絵=え 描=か 部屋=へや 狭=せま 家賃=やちん 靴=くつ 歩=ある 京都=きょうと 壊=こわ 直=なお 簡単=かんたん 持=も 飯=めし 飯<ご=はん 散歩=さんぽ 腹=はら 迷=まよ 間違=まちが 恥=は 口=くち 午前十時=ごぜんじゅうじ 会=あ 白=しろ 中止=ちゅうし 今度=こんど 焼=や 何時=なんじ 席=せき 空=そら 空+い=あ 三=みっ 五=いつ 絶対=ぜったい 先方=せんぽう 担当者=たんとうしゃ 念=ねん 出席者=しゅっせきしゃ 確認=かくにん 調整=ちょうせい 失敗=しっぱい 避=さ 来週=らいしゅう 気持=きも 区切=くぎ 声=こえ 事故=じこ 手軽=てがる 自分=じぶん 頭=あたま 考=かんが 求=もと 決定=けってい 一度=いちど 覚=おぼ 次回=じかい 睡眠=すいみん 夜=よる 興味深=きょうみぶか 入=はい 入+れ=い 下=した 下+が=さ 下+げ=さ 本気=ほんき 呼=よ 込=こ 勉強=べんきょう 点数=てんすう 悪=わる 待=ま 祈=いの 愛=あい 財布=さいふ 晴=は 笑=わら 完璧=かんぺき 目指=めざ 大切=たいせつ 遠慮=えんりょ 次=つぎ 眠=ねむ 虫=むし 大丈夫=だいじょうぶ 友達=ともだち 便利=べんり 否定=ひてい 現実的=げんじつてき 座=すわ 極=きわ 有名=ゆうめい 音楽=おんがく 最近=さいきん 十二時=じゅうにじ 形=かたち 切=き 替=か 車=くるま 自然=しぜん 最高=さいこう 去年=きょねん 寺=てら 木=き 始=はじ 教=おし 逆=ぎゃく 朝早=あさはや 死=し 毎日=まいにち 職人=しょくにん 技=わざ 盗=ぬす 誰=だれ 在宅派=ざいたくは 出社派=しゅっしゃは 宿題=しゅくだい 遅=おそ 遅+れ=おく 大=おお 練習=れんしゅう 夢=ゆめ 傘=かさ 才能=さいのう 毎日欠=まいにちか 机=つくえ 向=む 習慣=しゅうかん 尽=つ 会社=かいしゃ 今度英語=こんどえいご 機会=きかい 男=おとこ 漢字=かんじ 作=つく 一時間=いちじかん 終=お 必=かなら 片付=かたづ 道=みち 感=かん 地図=ちず 頼=たの 全部食=ぜんぶた 引=ひ 換=か 失=うしな 週=しゅう 三日=みっか 在宅=ざいたく 朝型=あさがた 夜型=よるがた 今日=きょう 日本旅行=にほんりょこう 外国語=がいこくご 学=まな 先日=せんじつ 産地=さんち 訪=たず 健康=けんこう 一番大切=いちばんたいせつ 開=ひら 開+け=あ 電車=でんしゃ 止=と 技術=ぎじゅつ 作業=さぎょう 発見=はっけん 緊張=きんちょう 在宅勤務=ざいたくきんむ 哲学的=てつがくてき 取=と 作家=さっか 小説=しょうせつ 最=もっと 重要=じゅうよう 締=し 間=あいだ 間+に合=ま 合=あ 一人暮=ひとりぐ 自由=じゆう 寂=さび 納豆=なっとう 一日=いちにち 全部覚=ぜんぶおぼ 一流=いちりゅう 練習量=れんしゅうりょう 一緒=いっしょ 茶=ちゃ 一言言=ひとことい 彼=かれ 上司=じょうし 命令=めいれい 事実=じじつ 報告=ほうこく 原因=げんいん 調査=ちょうさ 二人=ふたり 五千円=ごせんえん 五時半=ごじはん 無理=むり 最初=さいしょ 慣=な 東京=とうきょう 金閣寺=きんかくじ 人口=じんこう 増加=ぞうか 増=ふ 日本語能力試験=にほんごのうりょくしけん 合格=ごうかく 夏=なつ 暑=あつ 負=ま 世話=せわ 真似=まね 春=はる 今日中=きょうじゅう 私生活=しせいかつ 以上=いじょう 会議=かいぎ 部下=ぶか 女=おんな 資料=しりょう 伝統=でんとう 受=う 継=つ 守=まも 恐=おそ 姿勢=しせい 伝統工芸=でんとうこうげい 担=にな 手不足=てぶそく 叫=さけ 久=ひさ 若=わか 世代=せだい 伝=つた 工房=こうぼう 一般=いっぱん 開放=かいほう 体験教室=たいけんきょうしつ 設=もう 当初=とうしょ 観光客向=かんこうきゃくむ 催=もよお 批判=ひはん 弟子入=でしい 志願=しがん 若者=わかもの 現=あらわ 後継者育成=こうけいしゃいくせい 柱=はしら 住所=じゅうしょ 手紙=てがみ 住民=じゅうみん 反対=はんたい 工事=こうじ 結果的=けっかてき 何度注意=なんどちゅうい 俳優=はいゆう 毎日歩=まいにちある 方改革=かたかいかく 進=すす 導入=どうにゅう 企業=きぎょう 通勤時間=つうきんじかん 家族=かぞく 過=す 悩=なや 成功=せいこう 制度=せいど 整=ととの 人自身=ひとじしん 工夫=くふう 欠=か 優勝=ゆうしょう 決勝=けっしょう 窓=まど 拭=ふ 床=ゆか 掃除=そうじ 作文=さくぶん 先輩=せんぱい 先週=せんしゅう 取引先=とりひきさき 公園=こうえん 犬=いぬ 別=べつ 努力=どりょく 勝=か 毎日練習=まいにちれんしゅう 友=とも 困=こま 手伝=てつだ 貸=か 深=ふか 謝=あやま 許=ゆる 台風=たいふう 旅行=りょこう 右=みぎ 結婚=けっこん 君=きみ 信=しん 周囲=しゅうい 文化=ぶんか 土曜日=どようび 日曜日=にちようび 挙=あ 必要=ひつよう 減=へ 地球=ちきゅう 気温=きおん 夏休=なつやす 夜中=よなか 運転=うんてん 危険極=きけんきわ 夜遅=よるおそ 集=あつ 故郷=こきょう 離=はな 実現=じつげん 毎日努力=まいにちどりょく 大学生=だいがくせい 行動=こうどう 天気予報=てんきよほう 厳=きび 姉=あね 楽=らく 楽+し=たの 責任=せきにん 川=かわ 外=そと 遊=あそ 母親=ははおや 顔=かお 矛盾=むじゅん 完全=かんぜん 集中=しゅうちゅう 家=いえ 四人=よにん 富士山=ふじさん 登=のぼ 電話=でんわ 鳴=な 歯=は 寝坊=ねぼう 飛行機=ひこうき 乗=の 専門家=せんもんか 桜=さくら 咲=さ 平和=へいわ 体力=たいりょく 落=お 年齢=ねんれい 参加=さんか 庭=にわ 弟=おとうと 強=つよ 風=かぜ 船=ふね 時間通=じかんどお 賛成=さんせい 計画=けいかく 不幸=ふこう 人生=じんせい 悪口=わるぐち 悲=かな 態度=たいど 演説=えんぜつ 聴衆=ちょうしゅう 最後=さいご 背=せ 天才=てんさい 中国語=ちゅうごくご 彼女=かのじょ 苦労=くろう 教師=きょうし 泣=な 後継者=こうけいしゃ 育=そだ 役割=やくわり 果=は 忙=いそが 応援=おうえん 急=いそ 情報=じょうほう 現代=げんだい 自=みずか 身=み 知識=ちしき 咀嚼=そしゃく 言葉=ことば 語=かた 本来=ほんらい 営=いとな 努力次第=どりょくしだい 教室=きょうしつ 料金=りょうきん 新=あたら 言語=げんご 多=おお 学習=がくしゅう 過程=かてい 上達=じょうたつ 正=ただ 記憶=きおく 残=のこ 続=つづ 土産=みやげ 予約=よやく 国々=くにぐに 習=なら 明=あき 試験=しけん 映像=えいぞう 昨日=きのう 映画見=えいがみ 肉=にく 薄=うす 景気=けいき 回復=かいふく 苦手=にがて 重=おも 電子書籍=でんししょせき 目的=もくてき 金曜日=きんようび 本日=ほんじつ 閉店=へいてん 留学=りゅうがく 来年日本=らいねんにほん 大阪=おおさか 転勤=てんきん 閉=し 新幹線=しんかんせん 大都市=だいとし 物価=ぶっか 複雑=ふくざつ 果物=くだもの 一番好=いちばんす 最終的=さいしゅうてき 結論=けつろん 速度=そくど 母=はは 家事=かじ 運動=うんどう 毎日日本語=まいにちにほんご 毎日運動=まいにちうんどう 毎日野菜=まいにちやさい 毎晩=まいばん 毎月=まいつき 毎朝=まいあさ 毎朝早=まいあさはや 毎週月曜日=まいしゅうげつようび 法律=ほうりつ 判断=はんだん 身近=みぢか 目=め 温=あたた 満点=まんてん 準備=じゅんび 出発=しゅっぱつ 熱=ねつ 手=て 猫=ねこ 現実=げんじつ 立=た 環境問題=かんきょうもんだい 山田先生=やまだせんせい 留学生=りゅうがくせい 留学資金=りゅうがくしきん 病院=びょういん 三千円=さんぜんえん 皆様=みなさま 確=たし 一度間違=いちどまちが 表現=ひょうげん 社長=しゃちょう 規則=きそく 毎日忙=まいにちいそが 断=ことわ 弾=ひ 毎日少=まいにちすこ 筆者=ひっしゃ 懸念=けねん 約束=やくそく 二=に 経験=けいけん 応募=おうぼ 結果=けっか 連絡=れんらく 延=の 耳=みみ 痛=いた 数=かず 魚=さかな 徹夜=てつや 荷物=にもつ 明日届=あしたとど 薬=くすり 被害者=ひがいしゃ 事件=じけん 規則正=きそくただ 寝起=ねお 親=おや 心配=しんぱい 旅=たび 察=さっ 観光客=かんこうきゃく 遅刻=ちこく 試合=しあい 長=なが 本当=ほんとう 誕生日=たんじょうび 父=ちち 時計=とけい 読者=どくしゃ 意見=いけん 豊=ゆた 人生経験=じんせいけいけん 趣味=しゅみ 免許=めんきょ 輸入=ゆにゅう 輸出=ゆしゅつ 辛=つら 通勤=つうきん 通訳=つうやく 連絡先=れんらくさき 食事=しょくじ 一番大事=いちばんだいじ 毎日同=まいにちおな 同=おな 混=こ 選手=せんしゅ 電気=でんき 消=き 広=ひろ 近=ちか 都会=とかい 生活=せいかつ 隣=となり 非常=ひじょう 風邪=かぜ 分待=ふんま 円=えん #円=えん #回=かい #歳=さい #枚=まい 週間=しゅうかん #週間=しゅうかん 世界=せかい 子供=こども 大好=だいす 料理人=りょうりにん 不合格=ふごうかく 優秀=ゆうしゅう 合格証書=ごうかくしょうしょ 文=ぶん 文字=もじ 文法=ぶんぽう 文法形式=ぶんぽうけいしき 文法道場=ぶんぽうどうじょう 文章=ぶんしょう 文脈規定=ぶんみゃくきてい 模擬=もぎ 漢字読=かんじよ 漢字道場=かんじどうじょう 白帯=しろおび 組=く 緑帯=みどりおび 習得=しゅうとく 聴解=ちょうかい 表記=ひょうき 言語知識=げんごちしき 語彙=ごい 読解=どっかい 質問=しつもん 青帯=あおおび 黄帯=きおび 黒帯=くろおび 言=い 類義=るいぎ 用法=ようほう 判断=はんだん 内容理解=ないようりかい 課題理解=かだいりかい 理解=りかい 発話表現=はつわひょうげん 即時応答=そくじおうとう 概要理解=がいようりかい 情報検索=じょうほうけんさく 統合理解=とうごうりかい 主張理解=しゅちょうりかい 試験=しけん 練習=れんしゅう 答=こた`.split(" ").forEach(t=>{const i=t.indexOf("=");if(i>0)FURI[t.slice(0,i)]=t.slice(i+1)});
+let VREAD=null,KREAD=null;
+function k2h(s){return s.replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60))}
+function furiInit(){if(VREAD)return;VREAD={};KREAD={};LEVELS.forEach(l=>{V[l].forEach(v=>{if(v.r)VREAD[v.c.replace(/[぀-ゟ]+$/,"")]=VREAD[v.c.replace(/[぀-ゟ]+$/,"")]||null;if(v.r&&/^[一-鿿々]+$/.test(v.c))VREAD[v.c]=k2h(v.r)});K[l].forEach(k=>{if(k.r&&k.r!=="-")KREAD[k.c]=k2h(k.r.split("・")[0])})})}
+function furiRead(run,prev,next){furiInit();if(/[0-9０-９]/.test(prev||"")&&FURI["#"+run])return FURI["#"+run];
+ if(next){const a=FURI[run+"+"+next.slice(0,2)];if(a)return a;const b=FURI[run+"+"+next[0]];if(b)return b}
+ if(prev&&FURI[run+"<"+prev])return FURI[run+"<"+prev];if(FURI[run])return FURI[run];if(VREAD[run])return VREAD[run];
+ let out="",i=0;while(i<run.length){let hit=0;for(let L=run.length-i;L>1;L--){const p=run.substr(i,L),r=FURI[p]||VREAD[p];if(r){out+=r;i+=L;hit=1;break}}if(!hit){const c=run[i];out+=(c==="々"?"":FURI[c]||KREAD[c]||"");i++}}return out}
+const KRUN=/[一-鿿々〆ヶ]+/g;
+function furiSegs(t){const out=[];let last=0,m;KRUN.lastIndex=0;while((m=KRUN.exec(t))){if(m.index>last)out.push({t:t.slice(last,m.index)});out.push({t:m[0],r:furiRead(m[0],t[m.index-1],t.slice(m.index+m[0].length,m.index+m[0].length+2))});last=m.index+m[0].length}if(last<t.length)out.push({t:t.slice(last)});return out}
+const RMJ={"きゃ":"kya","きゅ":"kyu","きょ":"kyo","しゃ":"sha","しゅ":"shu","しょ":"sho","ちゃ":"cha","ちゅ":"chu","ちょ":"cho","にゃ":"nya","にゅ":"nyu","にょ":"nyo","ひゃ":"hya","ひゅ":"hyu","ひょ":"hyo","みゃ":"mya","みゅ":"myu","みょ":"myo","りゃ":"rya","りゅ":"ryu","りょ":"ryo","ぎゃ":"gya","ぎゅ":"gyu","ぎょ":"gyo","じゃ":"ja","じゅ":"ju","じょ":"jo","びゃ":"bya","びゅ":"byu","びょ":"byo","ぴゃ":"pya","ぴゅ":"pyu","ぴょ":"pyo","じぇ":"je","しぇ":"she","ちぇ":"che","ふぁ":"fa","ふぃ":"fi","ふぇ":"fe","ふぉ":"fo","てぃ":"ti","でぃ":"di","うぃ":"wi","うぇ":"we","うぉ":"wo","ゔぁ":"va",
+ "あ":"a","い":"i","う":"u","え":"e","お":"o","か":"ka","き":"ki","く":"ku","け":"ke","こ":"ko","さ":"sa","し":"shi","す":"su","せ":"se","そ":"so","た":"ta","ち":"chi","つ":"tsu","て":"te","と":"to","な":"na","に":"ni","ぬ":"nu","ね":"ne","の":"no","は":"ha","ひ":"hi","ふ":"fu","へ":"he","ほ":"ho","ま":"ma","み":"mi","む":"mu","め":"me","も":"mo","や":"ya","ゆ":"yu","よ":"yo","ら":"ra","り":"ri","る":"ru","れ":"re","ろ":"ro","わ":"wa","を":"o","ん":"n","が":"ga","ぎ":"gi","ぐ":"gu","げ":"ge","ご":"go","ざ":"za","じ":"ji","ず":"zu","ぜ":"ze","ぞ":"zo","だ":"da","ぢ":"ji","づ":"zu","で":"de","ど":"do","ば":"ba","び":"bi","ぶ":"bu","べ":"be","ぼ":"bo","ぱ":"pa","ぴ":"pi","ぷ":"pu","ぺ":"pe","ぽ":"po","ぁ":"a","ぃ":"i","ぅ":"u","ぇ":"e","ぉ":"o","ゃ":"ya","ゅ":"yu","ょ":"yo","ゔ":"vu","。":". ","、":", ","！":"! ","？":"? ","「":" \"","」":"\" ","（":" (","）":") ","・":" ","〜":"~","～":"~","　":" "};
+function kana2r(s){s=k2h(s);let o="",i=0;while(i<s.length){const c=s[i];if(c==="っ"){const n=RMJ[s.substr(i+1,2)]||RMJ[s[i+1]]||"";o+=n?(n.startsWith("ch")?"t":n[0]):"";i++;continue}
+ if(c==="ー"){const v=o.match(/[aeiou]$/);o+=v?v[0]:"";i++;continue}
+ const two=RMJ[s.substr(i,2)];if(two&&s.length>i+1){o+=two;i+=2;continue}const one=RMJ[c];if(one!==undefined){if(c==="ん"&&/^[aiueoy]/.test(RMJ[s[i+1]]||""))o+="n'";else o+=one;i++;continue}o+=c;i++}return o}
+const PART=new Set(["は","が","を","に","で","と","も","へ","の","や","から","まで","より","ね","よ","か"]);
+function furiRomaji(t){const sg=furiSegs(t);const W=[];const P1={"は":"wa","を":"o","へ":"e"};
+ sg.forEach((s,k)=>{if(s.r!==undefined){W.push({r:kana2r(s.r),nw:1,kan:s.t.length});return}
+  const nextK=sg[k+1]&&sg[k+1].r!==undefined;const pieces=s.t.split(/([。、！？「」（）\s]+)/).filter(Boolean);
+  pieces.forEach((p,pi)=>{if(/^[。、！？「」（）\s]+$/.test(p)){W.push({r:kana2r(p),punct:1});return}
+   const atEnd=pi===pieces.length-1;if(PART.has(p)){W.push({r:P1[p]||kana2r(p),nw:1});return}
+   let tail=[];let m=p.match(/^(.+?)(は|を|へ)$/);if(m&&(atEnd?nextK||!sg[k+1]:/^[。、！？\s]/.test(pieces[pi+1]||""))){p=m[1];tail.push({r:P1[m[2]],nw:1})}
+   m=p.match(/^(.*?)(かもしれません|かもしれない|ください|でしょう|ですか|でした|です|ではありません|じゃない)$/);if(m&&m[1]){p=m[1];tail.unshift({r:kana2r(m[2]),nw:1})}
+   const prev=W[W.length-1];const cop=/^(です|でした|でしょう|だ|だった|では|じゃ)/.test(p);const glue=!cop&&prev&&prev.kan&&(!/^(し|す|さ|せ)/.test(p)||prev.kan===1);
+   if(p)W.push({r:kana2r(p),nw:!glue});tail.forEach(x=>W.push(x))})});
+ let o="";W.forEach(w=>{if(w.punct){o+=w.r;return}if(w.nw&&o&&!/[\s"(]$/.test(o))o+=" ";o+=w.r});
+ return o.replace(/\s+([.,!?)"])/g,"$1").replace(/(\d)(?=[a-z])/g,"$1 ").replace(/\s+/g," ").trim().replace(/^./,c=>c.toUpperCase())}
+function furiMode(){return S.furi||"kana"}
+function furiHTML(t){return furiSegs(t).map(s=>s.r?`<ruby>${esc(s.t)}<rt>${esc(s.r)}</rt></ruby>`:esc(s.t)).join("")}
+const FURI_SKIP=new Set(["RT","RP","RUBY","SCRIPT","STYLE","TEXTAREA","INPUT","SELECT","CANVAS","SVG"]);
+function furiDOM(root){if(!root)return;const mode=furiMode();
+ root.querySelectorAll(".rmj").forEach(e=>e.remove());
+ if(mode==="off"){root.querySelectorAll("ruby.fu").forEach(r=>{r.replaceWith(document.createTextNode(r.dataset.t))});return}
+ const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>{for(let p=n.parentNode;p&&p!==root.parentNode;p=p.parentNode){if(FURI_SKIP.has(p.nodeName)||p.classList&&(p.classList.contains("nofuri")||p.classList.contains("rmj")))return NodeFilter.FILTER_REJECT}return /[一-鿿々]/.test(n.nodeValue)?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+ const nodes=[];while(tw.nextNode())nodes.push(tw.currentNode);
+ nodes.forEach(n=>{const full=n.nodeValue;const prev=(n.previousSibling&&n.previousSibling.textContent||"").slice(-1),next=(n.nextSibling&&n.nextSibling.textContent||"").slice(0,2);
+  const f=document.createDocumentFragment();let last=0,m;KRUN.lastIndex=0;
+  while((m=KRUN.exec(full))){if(m.index>last)f.appendChild(document.createTextNode(full.slice(last,m.index)));const r=furiRead(m[0],m.index?full[m.index-1]:prev,(full.slice(m.index+m[0].length)+next).slice(0,2));
+   const rb=document.createElement("ruby");rb.className="fu";rb.dataset.t=m[0];rb.textContent=m[0];if(r){const rt=document.createElement("rt");rt.textContent=r;rb.appendChild(rt)}f.appendChild(rb);last=m.index+m[0].length}
+  if(last<full.length)f.appendChild(document.createTextNode(full.slice(last)));n.replaceWith(f)});
+ if(mode==="romaji"){const blocks=new Set();root.querySelectorAll("ruby.fu").forEach(r=>{const b=r.closest(".podJ,.jPass,.jQs,.lxJ,.gQ,li,p,button,div");if(b&&root.contains(b))blocks.add(b)});
+  blocks.forEach(b=>{if([...blocks].some(o=>o!==b&&b.contains(o)))return;const c=b.cloneNode(true);c.querySelectorAll("rt,.rmj,.furiBtn").forEach(x=>x.remove());const t=c.textContent.trim();if(!t||t.length>400||!/[\u3040-\u30ff]/.test(t))return;const d=document.createElement("div");d.className="rmj";d.textContent=furiRomaji(t);b.appendChild(d)})}}
+/* where it applies: grammar lessons & tests, JLPT (not kanji-reading questions), podcast transcript */
+function furiRoots(){const r=[];const sb=$("#sheetBody");if(sb&&(sb.querySelector(".lx")||sb.querySelector("#gBox")))r.push(sb);
+ const jt=$("#jtB");let cq=null;try{cq=JT.Q[JT.idx[JT.qi]]}catch(e){}if(jt&&$("#jt")&&$("#jt").classList.contains("on")&&!(cq&&/^(kr|or)$/.test(cq.t)&&jt.querySelector(".jMon")))r.push(jt);
+ const pt=$("#podTr");if(pt)r.push(pt);return r}
+let FURI_BUSY=false,FURI_RAF=0;
+function furiRun(){FURI_RAF=0;if(FURI_BUSY)return;FURI_BUSY=true;try{furiRoots().forEach(root=>{FURI_OBS.disconnect();furiDOM(root);furiBtn(root)})}catch(e){console.error(e)}FURI_BUSY=false;furiWatch()}
+function furiBtn(root){const anchor=root.querySelector(".lxTop,.jTop,.podCtl")||(root.id==="podTr"?$(".podCtl"):null)||root.querySelector("h2");if(!anchor||anchor.querySelector(".furiBtn"))return;const b=document.createElement("button");b.className="furiBtn nofuri";const lab={kana:"ふりがな",romaji:"Rōmaji",off:"No help"};b.innerHTML=`<i>あ</i>${lab[furiMode()]}`;b.onclick=e=>{e.stopPropagation();S.furi={kana:"romaji",romaji:"off",off:"kana"}[furiMode()];save();toast({kana:"あ Furigana on",romaji:"Aa Furigana + rōmaji",off:"Reading help off (hard mode 💪)"}[S.furi]);document.querySelectorAll(".furiBtn").forEach(x=>x.remove());furiRun()};anchor.appendChild(b)}
+const FURI_OBS=new MutationObserver(()=>{if(!FURI_BUSY&&!FURI_RAF)FURI_RAF=requestAnimationFrame(furiRun)});
+function furiWatch(){["#sheet","#jt","#podB"].forEach(s=>{const e=$(s);if(e)FURI_OBS.observe(e,{childList:true,subtree:true,characterData:false})})}
+furiWatch();
+
+
+/* ================= KANJI FUSION 合体: kanji A + kanji B = word, with a funny story ================= */
+const FUSE=`電車|でんしゃ|train|⚡ Electricity + 🚗 car = a car na tumatakbo sa kuryente. Basically a jeep that went to Japan and got rich. 🚃
+電話|でんわ|telephone|⚡ Electricity + 🗣️ talk = talking through electric wires. Your crush still won't pick up though. 📞
+電気|でんき|electricity / lights|⚡ Lightning + 💨 spirit/energy = the energy of lightning. Meralco's favorite kanji. 💡
+花火|はなび|fireworks|🌸 Flower + 🔥 fire = flowers made of fire blooming in the sky. Bagong Taon vibes! 🎆
+火山|かざん|volcano|🔥 Fire + ⛰️ mountain = a mountain with anger issues. Parang si Mama pag di mo hinugasan ang plato. 🌋
+大人|おとな|adult|🧍 Big + 🧍 person = a big person. Big body, big bills, big problems. 😭
+日本|にほん|Japan|☀️ Sun + 🌳 origin = the origin of the sun, the Land of the Rising Sun. 🗾
+山口|やまぐち|Yamaguchi (name)|⛰️ Mountain + 👄 mouth = the mouth of the mountain. Sounds like a boss name in an anime. ⚔️
+入口|いりぐち|entrance|🚶 Enter + 👄 mouth = the mouth you walk into. The building is eating you, welcome! 🚪
+出口|でぐち|exit|🏃 Exit + 👄 mouth = the mouth that spits you out. Run! 🏃‍♂️
+人口|じんこう|population|🧍 People + 👄 mouths = how many mouths to feed. Lahat may kanin dapat. 🍚
+口紅|くちべに|lipstick|👄 Mouth + 🔴 crimson = red for the mouth. Self-explanatory, bes. 💄
+学生|がくせい|student|📚 Study + 🌱 life = someone whose whole life is studying. Sana all may tulog. 😴
+先生|せんせい|teacher|⏩ Before + 🌱 born = someone born before you who knows more. Respect your elders! 🙇
+誕生日|たんじょうび|birthday|🎉 Birth + 🌱 life + ☀️ day = the day your life popped out. Cake time! 🎂
+月曜日|げつようび|Monday|🌙 Moon + ☀️ day = Moon-day = Monday. Even in Japanese, Monday is sad. 😩
+火曜日|かようび|Tuesday|🔥 Fire day = Tuesday. Work is on fire already. 🔥
+水曜日|すいようび|Wednesday|💧 Water day = Wednesday. Halfway na, inom ka tubig. 💧
+木曜日|もくようび|Thursday|🌳 Tree day = Thursday. Almost Friday, just like a tree: be patient. 🌳
+金曜日|きんようび|Friday|💰 Gold/money day = Friday! Sahod vibes. 🤑
+土曜日|どようび|Saturday|🟤 Earth/soil day = Saturday: lie on the ground and rest. 🛌
+日曜日|にちようび|Sunday|☀️ Sun day = Sunday. Same as English, galing! 😎
+毎日|まいにち|every day|🔁 Every + ☀️ day = every day. Like your study streak, diba? 🔥
+今日|きょう|today|⏱️ Now + ☀️ day = this day = today. Special reading, so memorize it! ✨
+明日|あした|tomorrow|💡 Bright + ☀️ day = the bright day ahead = tomorrow. Bukas na lang ulit mag-aral? 😏
+休日|きゅうじつ|holiday / day off|🧍🌳 Rest + ☀️ day = a day of resting. Person leaning on a tree = 休. Relate! 😴
+本日|ほんじつ|today (formal)|📕 Main/real + ☀️ day = THE day. Store signs love this word. 🏪
+日記|にっき|diary|☀️ Day + 📝 record = recording your day. Dear diary, crush ko si... 🤫
+手紙|てがみ|letter|✋ Hand + 📄 paper = paper by hand. Old-school love letter. 💌
+上手|じょうず|skillful|⬆️ Up + ✋ hand = your hand is up there with the best. Galing mo! 👏
+下手|へた|bad at something|⬇️ Down + ✋ hand = your hand is down there. Like my cooking. 🍳💀
+手話|しゅわ|sign language|✋ Hand + 🗣️ talk = talking with your hands. 🤟
+大学|だいがく|university|🧍 Big + 📚 study = BIG study. Big tuition too. 💸
+中学|ちゅうがく|middle school|⏺️ Middle + 📚 study = middle school. Peak awkward era. 😬
+小学生|しょうがくせい|elementary schooler|🤏 Small + 📚 study + 🌱 life = a tiny student. Small but makulit. 🧒
+外国人|がいこくじん|foreigner|🚪 Outside + 🏯 country + 🧍 person = a person from outside the country. That's us in Japan! 🙋
+外国|がいこく|foreign country|🚪 Outside + 🏯 country = a country outside yours. ✈️
+中国|ちゅうごく|China|⏺️ Middle + 🏯 country = the Middle Kingdom. 🐉
+国語|こくご|national language|🏯 Country + 💬 language = the country's language. In Japan: Japanese class. 📖
+日本語|にほんご|Japanese language|🗾 Japan + 💬 language = Japanese. The reason you're here! 🇯🇵
+英語|えいご|English|🦸 Brave/hero + 💬 language = English. Lol, heroic language? 🇬🇧
+会社|かいしゃ|company|🤝 Meet + ⛩️ shrine/society = where people meet = company. Overtime shrine. 🏢
+会話|かいわ|conversation|🤝 Meet + 🗣️ talk = meeting to talk. Chika time! ☕
+社長|しゃちょう|company president|🏢 Company + 📏 long/chief = the boss of the company. Kailangan ng bonus, boss. 💼
+名前|なまえ|name|🏷️ Name + ⏩ front = the name that goes in front of you. 📛
+時間|じかん|time (hours)|⏰ Time + 🚪 interval = the space between moments. Wala kang time? Gawan mo! ⏳
+人間|にんげん|human being|🧍 Person + 🚪 between = a person living between other people. Deep, diba? 🤔
+間違い|まちがい|mistake|🚪 Gap + ❌ differ = when there's a gap between you and the right answer. Normal lang yan! 😅
+食堂|しょくどう|cafeteria|🍚 Eat + 🏛️ hall = eating hall. Canteen ng Japan. 🍱
+食事|しょくじ|meal|🍚 Eat + 📋 thing/matter = the eating matter. Serious business. 🍽️
+飲食|いんしょく|food and drink|🥤 Drink + 🍚 eat = food & drinks. Inuman + pulutan! 🍻
+朝ご飯|あさごはん|breakfast|🌅 Morning + 🍚 rice/meal = morning rice. Very Filipino: rice for breakfast! 🍳
+晩ご飯|ばんごはん|dinner|🌙 Evening + 🍚 rice = evening rice. Rice is life. 🍚
+大切|たいせつ|important / precious|🧍 Big + ✂️ cut = it would be a big cut if you lost it. Like your progress! 💾
+大好き|だいすき|love / really like|🧍 Big + ❤️ like = BIG like = love! 好 = woman + child, the ultimate love. 🥰
+好物|こうぶつ|favorite food|❤️ Like + 📦 thing = the thing you like. Mine: adobo. 🍗
+女子|じょし|girl|👩 Woman + 👶 child = girl. 👧
+男子|だんし|boy|👨 Man + 👶 child = boy. 男 = rice field + power: the guy who works the field. 💪
+男女|だんじょ|men and women|👨 + 👩 = both! Easy. 👫
+親友|しんゆう|best friend|👪 Parent/intimate + 🤝 friend = a friend close like family. Bes! 🫂
+友達|ともだち|friend(s)|🤝 Friend + 🏁 reach = friends who reach you. Tropa! 🙌
+自分|じぶん|oneself|👃 Self + ➗ part = your own part. "Jibun" = me, myself and I. 🤳
+自転車|じてんしゃ|bicycle|👃 Self + 🔄 rotate + 🚗 vehicle = a vehicle you turn yourself. Leg day! 🚲
+自動車|じどうしゃ|car|👃 Self + 🏃 move + 🚗 vehicle = a vehicle that moves by itself. 🚗
+新聞|しんぶん|newspaper|🆕 New + 👂 hear = new things you hear = news. Chismis, pero official. 📰
+新年|しんねん|New Year|🆕 New + 🗓️ year = New Year! Bagong taon, bagong ako... sana. 🎍
+半分|はんぶん|half|➗ Half + ➗ part = half. Share mo naman yung pizza. 🍕
+天気|てんき|weather|🌌 Heaven + 💨 energy = the mood of the sky. ⛅
+元気|げんき|healthy / energetic|🌱 Origin + 💨 energy = full of original energy! Genki desu ka? 💪
+病気|びょうき|sickness|🤒 Sick + 💨 energy = sick energy. Get well soon! 🤧
+人気|にんき|popularity|🧍 People + 💨 energy = the energy people give you = popularity. Sikat! 🌟
+気持ち|きもち|feeling|💨 Spirit + ✋ hold = holding a feeling. Feelings mo, valid. 💖
+雨天|うてん|rainy weather|🌧️ Rain + 🌌 sky = a rainy sky. Payong ready! ☔
+青空|あおぞら|blue sky|🔵 Blue + 🌌 sky = blue sky. Ganda ng araw! ☀️
+空港|くうこう|airport|🌌 Sky + ⚓ port = a port for the sky = airport. ✈️
+空手|からて|karate|🫥 Empty + ✋ hand = empty hand: fighting without weapons. Hi-yah! 🥋
+火事|かじ|fire (disaster)|🔥 Fire + 📋 matter = a fire matter. Call 119 in Japan! 🚒
+水着|みずぎ|swimsuit|💧 Water + 👕 wear = clothes for water. Beach na! 🏖️
+雪だるま|ゆきだるま|snowman|❄️ Snow + だるま (Daruma doll) = a Daruma made of snow. ☃️
+本屋|ほんや|bookstore|📕 Book + 🏠 shop = book shop. 📚
+花屋|はなや|flower shop|🌸 Flower + 🏠 shop = florist. Para sa crush. 💐
+魚屋|さかなや|fish shop|🐟 Fish + 🏠 shop = fish market. Amoy palengke. 🐠
+部屋|へや|room|🧩 Section + 🏠 house = a section of the house = room. Linisin mo na! 🧹
+銀行|ぎんこう|bank|🥈 Silver + 🚶 go = where silver goes = bank. 🏦
+映画|えいが|movie|🪞 Reflect + 🖼️ picture = reflected pictures = movie. Popcorn! 🍿
+電子|でんし|electronic|⚡ Electric + 👶 small thing = electron. 🔌
+写真|しゃしん|photo|📝 Copy + ✅ truth = copying the truth = photo. Pero may filter na... 🤳
+旅行|りょこう|trip / travel|🧳 Travel + 🚶 go = going on a journey. Japan trip goals! ✈️
+勉強|べんきょう|study|💪 Effort + 💪 strong = forcing strength = studying. Literally "forcing yourself". Real. 😂
+宿題|しゅくだい|homework|🛏️ Lodge/home + 📝 topic = topic for home = homework. 😩
+試験|しけん|exam|🧪 Test + ✔️ verify = test & check. JLPT na! 📝
+仕事|しごと|work / job|🧍 Serve + 📋 matter = serving matters = work. 9 to 5. 💼
+料理|りょうり|cooking|📏 Fee/materials + 🧠 logic = logic of ingredients = cooking. Chef mode! 👨‍🍳
+野菜|やさい|vegetables|🌾 Field + 🥬 greens = greens from the field. Kain ka gulay! 🥕
+果物|くだもの|fruit|🍎 Fruit + 📦 thing = fruit things. Special reading! 🍓
+お金|おかね|money|💰 Gold = money. Add お to be polite to your money. 🤑
+金持ち|かねもち|rich person|💰 Money + ✋ hold = someone holding lots of money. Sana all. 💸
+東京|とうきょう|Tokyo|🌅 East + 🏯 capital = the eastern capital. 🗼
+京都|きょうと|Kyoto|🏯 Capital + 🏙️ city = the capital city (the old one!). ⛩️
+北海道|ほっかいどう|Hokkaido|🧭 North + 🌊 sea + 🛣️ road = the north sea road. Snow + seafood! 🦀`.trim().split("\n").map(s=>{const[w,r,m,st]=s.split("|");return{w,r,m,st,ks:[...w].filter(c=>/[一-鿿]/.test(c))}}).filter(x=>x.ks.length>=1);
+let KMAP=null;function kinfo(c){if(!KMAP){KMAP={};LEVELS.forEach(l=>K[l].forEach(k=>{if(!KMAP[k.c])KMAP[k.c]=k}))}return KMAP[c]}
+function fuseLv(f){let i=0;f.ks.forEach(c=>{const k=kinfo(c);if(k)i=Math.max(i,LEVELS.indexOf(k.l))});return LEVELS[i]}
+let FZ={i:0,lv:"ALL",mode:"lab",list:[]};
+function fuseList(){return FUSE.filter(f=>FZ.lv==="ALL"||fuseLv(f)===FZ.lv)}
+function openFusion(){FZ.list=fuseList();FZ.i=Math.min(FZ.i,FZ.list.length-1);openSheet(`<div class="fz"><h2 style="text-align:center;margin-bottom:4px"><small>KANJI FUSION</small>合体 · Fuse the kanji!</h2>
+ <div class="fzTabs"><button data-m="lab" class="${FZ.mode==="lab"?"on":""}">🧪 Fusion Lab</button><button data-m="quiz" class="${FZ.mode==="quiz"?"on":""}">🎯 Guess the Fusion</button></div>
+ <div class="fzLv">${["ALL"].concat(LEVELS).map(l=>`<button data-l="${l}" class="${l===FZ.lv?"on":""}">${l==="ALL"?"All":l}</button>`).join("")}</div><div id="fzB"></div></div>`);
+ $$("#sheetBody .fzTabs button").forEach(b=>b.onclick=()=>{FZ.mode=b.dataset.m;sfx.pop();openFusion()});
+ $$("#sheetBody .fzLv button").forEach(b=>b.onclick=()=>{FZ.lv=b.dataset.l;FZ.i=0;sfx.pop();openFusion()});
+ if(FZ.mode==="lab")fuseLab();else fuseQuiz()}
+function fusePart(c){const k=kinfo(c);return`<div class="fzK"><b>${c}</b><span>${k?esc(k.m.split(",")[0]):""}</span><i>${k?esc(k2h(k.r.split("・")[0])):""}</i></div>`}
+function fuseLab(){const L=FZ.list;if(!L.length){$("#fzB").innerHTML='<p class="muted" style="text-align:center">No fusions for this level yet.</p>';return}const f=L[FZ.i];
+ $("#fzB").innerHTML=`<div class="fzCount">${FZ.i+1} / ${L.length} · ${fuseLv(f)}</div>
+ <div class="fzEq" id="fzEq">${f.ks.map(fusePart).join('<div class="fzPlus">＋</div>')}</div>
+ <button class="fzGo" id="fzGo">⚡ FUSE! 合体！</button>
+ <div class="fzRes" id="fzRes"><div class="fzBoom">💥</div><div class="fzW">${esc(f.w)}</div><div class="fzR">${esc(f.r)} · <em>${esc(kana2r(f.r))}</em></div><div class="fzM">= ${esc(f.m)}</div><div class="fzSt">${esc(f.st)}</div>
+  <div class="fzBtns"><button class="btn sm" id="fzSay">🔊 Listen</button><button class="btn sm" id="fzWrite">✍️ Write it</button></div></div>
+ <div class="fzNav"><button class="btn" id="fzPrev">←</button><button class="btn shu" id="fzNext">Next fusion →</button></div>`;
+ $("#fzGo").onclick=()=>{sfx.swoop&&sfx.swoop();$("#fzEq").classList.add("smash");setTimeout(()=>{$("#fzGo").style.display="none";$("#fzEq").style.display="none";$("#fzRes").classList.add("on");sfx.ok&&sfx.ok();buzz&&buzz(30);addXP(2);S.fz=S.fz||{};S.fz[f.w]=1;save()},520)};
+ $("#fzSay").onclick=()=>{try{say(f.r)}catch(e){}};
+ $("#fzWrite").onclick=()=>{closeSheet();go("write");toast("Try writing "+f.ks.join(" + "))};
+ $("#fzPrev").onclick=()=>{FZ.i=(FZ.i-1+L.length)%L.length;fuseLab()};$("#fzNext").onclick=()=>{FZ.i=(FZ.i+1)%L.length;fuseLab()}}
+function fuseQuiz(){const L=FZ.list.length>=4?FZ.list:FUSE;const f=L[Math.floor(Math.random()*L.length)];const opts=shuffle([f].concat(shuffle(FUSE.filter(x=>x!==f&&x.m!==f.m)).slice(0,3)));FZ.qn=(FZ.qn||0);
+ $("#fzB").innerHTML=`<div class="fzCount">Streak: 🔥 ${FZ.qs||0}</div><div class="fzEq">${f.ks.map(fusePart).join('<div class="fzPlus">＋</div>')}</div><div class="fzQ">What do they make together? 🤔</div>
+ <div class="fzOpts">${opts.map((o,k)=>`<button class="fzO" data-k="${k}"><b>${esc(o.w)}</b><span>${esc(o.m)}</span></button>`).join("")}</div><div class="fzRes" id="fzRes"></div>`;
+ $$("#fzB .fzO").forEach(b=>b.onclick=()=>{if(FZ.lock)return;FZ.lock=1;const o=opts[+b.dataset.k],ok=o===f;$$("#fzB .fzO").forEach((x,k)=>{if(opts[k]===f)x.classList.add("ok");else if(x===b)x.classList.add("no")});
+  if(ok){FZ.qs=(FZ.qs||0)+1;sfx.ok&&sfx.ok();addXP(3)}else{FZ.qs=0;sfx.no&&sfx.no()}
+  const r=$("#fzRes");r.innerHTML=`<div class="fzW sm">${esc(f.w)}</div><div class="fzR">${esc(f.r)} · <em>${esc(kana2r(f.r))}</em></div><div class="fzSt">${esc(f.st)}</div><button class="btn shu full" id="fzNq" style="margin-top:10px">Next →</button>`;r.classList.add("on");
+  $("#fzNq").onclick=()=>{FZ.lock=0;fuseQuiz()}})}
 
 /* ================= STUDY REMINDERS + SESSIONS ================= */
 function remCfg(){S.rem=S.rem||{on:false,t:"20:00",dur:60,pre:[60,15],fired:{}};S.rem.fired=S.rem.fired||{};return S.rem}

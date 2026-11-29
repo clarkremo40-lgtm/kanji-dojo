@@ -1,13 +1,13 @@
 {
-  "build": 49,
-  "version": "4.9",
+  "build": 50,
+  "version": "5.0",
   "file": "app.html",
-  "size": 731978,
+  "size": 779428,
   "minNative": 6,
   "notes": [
-    "🗓️ NEW JLPT Tracker at the top of the JLPT tab: countdown to the next test, registration windows, results dates",
-    "🇯🇵 🇵🇭 🌍 Pick where you'll take it (Japan, Philippines or another country) for the right dates and how to apply",
-    "🎯 Set your exam goal (level + test date) and see weeks left to study"
+    "あ NEW reading help: hiragana (furigana) over every kanji in grammar lessons, grammar tests, JLPT and podcast. Tap あ to switch to furigana + rōmaji, or turn it off",
+    "🧪 NEW Kanji Fusion: 電 + 車 = 電車! 100 kanji combos with funny stories to remember them, plus a Guess the Fusion game",
+    "💾 Progress is now extra safe: automatic backup copies restore your progress if anything goes wrong, plus a Backup code you can save"
   ],
   "native": {
     "build": 14,
