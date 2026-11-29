@@ -1,12 +1,13 @@
 {
-  "build": 48,
-  "version": "4.8",
+  "build": 49,
+  "version": "4.9",
   "file": "app.html",
-  "size": 722326,
+  "size": 731978,
   "minNative": 6,
   "notes": [
-    "🐱 NEW app tour for first-time users: a quick walkthrough that highlights every part of the app",
-    "❓ NEW Help guide: tap ? at the top (or in Progress) to see everything the app can do, step by step, and replay the tour"
+    "🗓️ NEW JLPT Tracker at the top of the JLPT tab: countdown to the next test, registration windows, results dates",
+    "🇯🇵 🇵🇭 🌍 Pick where you'll take it (Japan, Philippines or another country) for the right dates and how to apply",
+    "🎯 Set your exam goal (level + test date) and see weeks left to study"
   ],
   "native": {
     "build": 14,

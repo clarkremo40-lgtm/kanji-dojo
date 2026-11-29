@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=48,KD_VER="4.8",KD_NATIVE=14;
+var KD_BUILD=49,KD_VER="4.9",KD_NATIVE=14;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -672,6 +672,18 @@ header .logo{white-space:nowrap;flex:none}header{gap:6px!important}header .xpchi
 .hSec{background:#faf7ff;border-radius:16px;margin:7px 0;overflow:hidden}.hSec summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer}.hSec summary::-webkit-details-marker{display:none}
 .hSec summary span{width:32px;height:32px;border-radius:10px;background:#fff;display:grid;place-items:center;font-size:17px;box-shadow:0 2px 0 #eee6ff}.hSec summary b{flex:1;font-size:15px}.hSec summary i{font-style:normal;font-weight:900;color:#7b5cff;transition:.25s}.hSec[open] summary i{transform:rotate(90deg)}
 .hSec ul{margin:0;padding:0 16px 12px 36px;font-size:13.5px;line-height:1.55;color:#4b3c8f}.hSec li{margin:4px 0}
+#jTrack{padding:16px!important;background:#fff!important;color:#2d2147;margin-bottom:14px}
+.jtTop{display:flex;justify-content:space-between;align-items:center;gap:8px}.jtTop small{display:block;font-size:10.5px;letter-spacing:2px;font-weight:900;color:#ff4f8b}.jtTop b{font-size:18px}
+.jtLocs{display:flex;gap:4px}.jtLoc{border:none;font:inherit;background:#f4f0ff;border-radius:12px;padding:5px 7px;font-size:17px;line-height:1;display:flex;flex-direction:column;align-items:center;gap:2px;color:#4b3c8f}.jtLoc span{font-size:9px;font-weight:800}.jtLoc.on{background:linear-gradient(135deg,#ff6fa8,#7b5cff);color:#fff}
+.jtHero{display:flex;gap:14px;align-items:center;margin-top:12px;padding:14px;border-radius:20px;color:#fff;background:linear-gradient(135deg,#2d2147,#7b5cff 60%,#ff6fa8)}
+.jtCount{width:78px;height:78px;flex:none;border-radius:50%;background:rgba(255,255,255,.16);display:grid;place-content:center;text-align:center;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35)}.jtCount b{font-size:28px;line-height:1}.jtCount span{font-size:10px;font-weight:800;opacity:.9}
+.jtNm{font-size:13px;font-weight:800;opacity:.95}.jtNm em{font-weight:600;opacity:.8}.jtDt{font-size:18px;font-weight:900;margin:2px 0}.jtSub{font-size:12px;opacity:.9}
+.jtAlert{margin-top:10px;padding:10px 12px;border-radius:14px;background:#fff7e6;color:#7a4b00;font-size:13px;line-height:1.45}.jtAlert.open{background:#e7fbf2;color:#0f6b46;box-shadow:inset 0 0 0 2px #21b889}
+.jtTl{margin-top:10px}.jtEv{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px dashed #eee6ff}.jtEv:last-child{border:0}.jtI{width:34px;height:34px;flex:none;border-radius:11px;background:#f4f0ff;display:grid;place-items:center;font-size:17px}
+.jtEv b{display:block;font-size:14px}.jtEv span{font-size:12px;color:#6b5f94}.jtEv i{font-style:normal;font-size:11px;font-weight:900;color:#7b5cff;white-space:nowrap}.jtEv.test .jtI{background:#ffe8f1}.jtEv.live i{color:#fff;background:#21b889;border-radius:99px;padding:3px 8px}
+.jtPlan{margin-top:12px;background:#faf7ff;border-radius:16px;padding:10px 12px}.jtPlan>b{font-size:13.5px}.jtRow{display:flex;gap:8px;margin-top:8px}.jtRow select{flex:1;min-width:0;border:2px solid #e2d8ff;border-radius:12px;padding:9px 10px;font:inherit;font-size:13.5px;background:#fff;color:#2d2147}.jtRow select:first-child{flex:0 0 72px}
+.jtHow{margin-top:10px;font-size:13px;line-height:1.55;color:#4b3c8f}.jtHow summary{font-weight:800;cursor:pointer;padding:4px 0}.jtHow p{margin:6px 0}
+.jtLinks{display:flex;flex-wrap:wrap;gap:6px}.jtLinks button{border:none;font:inherit;font-size:12.5px;font-weight:800;border-radius:99px;padding:8px 12px;background:#f1ebff;color:#6b4fd8}
 /* ===== GORGEOUS LOCK SCREEN ===== */
 #lock{background:#120b2e!important}
 #lock .aur{position:absolute;inset:-20%;pointer-events:none;filter:blur(55px) saturate(1.3);opacity:.85}
@@ -915,7 +927,7 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
     </section>
 
     <!-- ALARM -->
-    <section class="view" id="v-jlpt"><div id="jHub"></div></section>
+    <section class="view" id="v-jlpt"><div class="card" id="jTrack"></div><div id="jHub"></div></section>
     <section class="view" id="v-pod"><div id="podB"></div></section>
     <section class="view" id="v-alarm">
       <h2><small>ROUTINE &amp; ALARM</small>一日の計画</h2>
@@ -5004,7 +5016,45 @@ function jOpen(){go("jlpt")}
 function jOv(f){$("#jt").classList.add("on");$("#jt").scrollTop=0;f()}
 function jExit(lv){jClose();go("jlpt");setTimeout(()=>jHome(lv),10)}
 function jClose(){jStopAudio();if(JT&&JT.timer)clearInterval(JT.timer);JT=null;$("#jt").classList.remove("on");try{speechSynthesis.cancel()}catch(e){}}
-function jHome(sel){const lv=sel||jHome.lv||S.lv;jHome.lv=lv;const best=(S.jlpt||{})[lv];const H=$("#jHub");if(!H)return;
+
+/* ================= JLPT TRACKER: real test dates, registration windows, results, countdown ================= */
+const JTR_LOC={
+ jp:{f:"🇯🇵",n:"Japan",how:"Apply online via MyJLPT on the JEES website (sign up for MyJLPT anytime).",link:["JEES · JLPT in Japan","https://info.jees-jlpt.jp/"],
+  reg:{7:[[3,15],[4,7]],12:[[8,18],[9,8]]},regTxt:{7:"around mid-March to early April {y}",12:"around mid-August to early September {y}"}},
+ ph:{f:"🇵🇭",n:"Philippines",how:"Apply online through The Japan Foundation, Manila. Test sites: Manila, Cebu, Davao (Dec 2026: N1–N5 in all three). Some sites may hold only one test a year.",link:["Japan Foundation, Manila · JLPT","https://jfmo.org.ph/jlpt/"],
+  reg:{7:[[3,1],[3,31]],12:[[8,25],[9,7]]},regTxt:{7:"around March {y} (watch JF Manila)",12:"around late August to early September {y}"}},
+ ot:{f:"🌍",n:"Other country",how:"Each country has a local host institution with its own application dates. Some cities hold only the July or only the December test.",link:["List of overseas test sites & hosts","https://www.jlpt.jp/e/application/overseas_list.html"],
+  reg:{7:[[3,1],[4,15]],12:[[8,1],[9,30]]},regTxt:{7:"around March–April {y}",12:"around August–September {y}"}}};
+/* confirmed from official sites; everything else follows the first-Sunday rule and is marked "expected" */
+const JTR_CONF={"2026-12":{test:1,ph:[[8,25],[9,7],"Aug 25 – Sep 7, 2026"]},"2026-7":{test:1,jp:[[3,17],[4,7],"Mar 17 – Apr 7, 2026"]}};
+function jtrSun(y,m){const d=new Date(y,m-1,1);d.setDate(1+((7-d.getDay())%7));return d}
+function jtrFmt(d){return d.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric",year:"numeric"})}
+function jtrDays(d){return Math.ceil((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(new Date().toDateString()))/864e5)}
+function jtrSessions(){const out=[],y=new Date().getFullYear();for(const yy of [y-1,y,y+1,y+2])for(const m of [7,12]){const t=jtrSun(yy,m);out.push({y:yy,m,test:t,conf:!!(JTR_CONF[yy+"-"+m]||{}).test})}return out}
+function jtrPlan(){if(!S.jtr)S.jtr={loc:"ph",lv:S.lv,goal:""};return S.jtr}
+function renderJTrack(){const el=$("#jTrack");if(!el)return;const P=jtrPlan(),L=JTR_LOC[P.loc],now=new Date(new Date().toDateString());
+ const ses=jtrSessions().map(s=>{const c=JTR_CONF[s.y+"-"+s.m]||{},r=c[P.loc]||null,w=L.reg[s.m];
+  const ro=r?new Date(s.y,r[0][0]-1,r[0][1]):new Date(s.y,w[0][0]-1,w[0][1]),rc=r?new Date(s.y,r[1][0]-1,r[1][1]):new Date(s.y,w[1][0]-1,w[1][1]);
+  const res=s.m===7?new Date(s.y,7,25):new Date(s.y+1,0,25);
+  return Object.assign(s,{ro,rc,rTxt:r?r[2]:L.regTxt[s.m].replace("{y}",s.y),rConf:!!r,res,resTxt:s.m===7?"Online results around late August "+s.y:"Online results around late January "+(s.y+1)})}).filter(s=>s.res>=new Date(now.getTime()-20*864e5));
+ const next=ses.find(s=>s.test>=now);const regOpen=ses.find(s=>now>=s.ro&&now<=s.rc&&s.test>now);const nextReg=ses.find(s=>s.ro>now);
+ const goal=P.goal?ses.find(s=>s.y+"-"+s.m===P.goal):null;const tgt=goal||next;const dl=jtrDays(tgt.test);
+ const mast=typeof mastStats==="function"?mastStats(P.lv).score:0;
+ const ev=[];ses.forEach(s=>{if(s.rc>=now)ev.push({d:s.ro,e:s.rc,ic:"📝",t:"Registration"+(s.rConf?"":" (expected)"),s:s.rTxt,k:"reg"});if(s.test>=new Date(now.getTime()-864e5))ev.push({d:s.test,ic:"🗾",t:(s.m===7?"July":"December")+" JLPT"+(s.conf?"":" (expected)"),s:jtrFmt(s.test),k:"test"});if(s.res>=now)ev.push({d:s.res,ic:"📬",t:"Results",s:s.resTxt,k:"res"})});
+ ev.sort((a,b)=>a.d-b.d);
+ el.innerHTML=`<div class="jtTop"><div><small>JLPT TRACKER</small><b>試験カレンダー</b></div><div class="jtLocs">${Object.entries(JTR_LOC).map(([k,v])=>`<button class="jtLoc ${k===P.loc?"on":""}" data-k="${k}">${v.f}<span>${v.n==="Other country"?"Other":v.n}</span></button>`).join("")}</div></div>
+ <div class="jtHero"><div class="jtCount"><b>${dl<=0?"🎌":dl}</b><span>${dl===0?"TODAY!":dl<0?"done":dl===1?"day left":"days left"}</span></div><div class="grow"><div class="jtNm">${goal?"🎯 Your exam":"Next JLPT"}: ${tgt.m===7?"July":"December"} ${tgt.y}${tgt.conf?"":" <em>(expected)</em>"}</div><div class="jtDt">${jtrFmt(tgt.test)}</div>
+  <div class="jtSub">Target <b>${P.lv}</b> · mastery <b>${mast}%</b>${dl>0?` · ~${Math.max(1,Math.round(dl/7))} week${Math.round(dl/7)===1?"":"s"} to study`:""}</div></div></div>
+ ${regOpen?`<div class="jtAlert open">📝 <b>Registration is OPEN</b> in ${L.n} until <b>${regOpen.rc.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</b>${regOpen.rConf?"":" (estimate, confirm with your test center)"} for the ${regOpen.m===7?"July":"December"} ${regOpen.y} test!</div>`:nextReg?`<div class="jtAlert">⏳ Next registration in ${L.n}: <b>${nextReg.rTxt}</b>${nextReg.rConf?"":" (expected)"} for the ${nextReg.m===7?"July":"December"} ${nextReg.y} test · in ~${jtrDays(nextReg.ro)} days</div>`:""}
+ <div class="jtTl">${ev.slice(0,6).map(e=>{const live=e.e&&now>=e.d&&now<=e.e;const dd=jtrDays(e.d);return`<div class="jtEv ${e.k} ${live?"live":""}"><div class="jtI">${e.ic}</div><div class="grow"><b>${e.t}</b><span>${e.s}</span></div><i>${live?"OPEN":dd===0?"today":dd>0?"in "+dd+"d":""}</i></div>`}).join("")}</div>
+ <div class="jtPlan"><b>🎯 My exam plan</b><div class="jtRow"><select id="jtLv">${LEVELS.map(l=>`<option ${l===P.lv?"selected":""}>${l}</option>`).join("")}</select><select id="jtGoal"><option value="">Next available test</option>${ses.filter(s=>s.test>now).map(s=>`<option value="${s.y}-${s.m}" ${P.goal===s.y+"-"+s.m?"selected":""}>${s.m===7?"July":"December"} ${s.y}${s.conf?"":" (expected)"}</option>`).join("")}</select></div></div>
+ <details class="jtHow"><summary>ℹ️ How to apply in ${L.f} ${L.n}</summary><p>${L.how}</p><p>The JLPT is held on the <b>first Sunday of July and December</b>. Online results come out around late August (July test) and late January (December test). Fees, sites and exact dates differ by place, so always confirm with the official site.</p>
+  <div class="jtLinks"><button data-u="${L.link[1]}">${L.link[0]} ↗</button><button data-u="https://www.jlpt.jp/e/">Official JLPT site ↗</button></div><p class="tiny muted">Dates marked "expected" follow the first-Sunday rule and aren't announced yet.</p></details>`;
+ $$("#jTrack .jtLoc").forEach(b=>b.onclick=()=>{sfx.pop();P.loc=b.dataset.k;save();renderJTrack()});
+ $("#jtLv").onchange=e=>{P.lv=e.target.value;save();renderJTrack()};$("#jtGoal").onchange=e=>{P.goal=e.target.value;save();renderJTrack();toast("🎯 Exam goal saved")};
+ $$("#jTrack .jtLinks button").forEach(b=>b.onclick=()=>{const u=b.dataset.u;if(IS_APK)native("open/"+u);else window.open(u,"_blank")})}
+
+function jHome(sel){try{renderJTrack()}catch(e){console.error(e)}const lv=sel||jHome.lv||S.lv;jHome.lv=lv;const best=(S.jlpt||{})[lv];const H=$("#jHub");if(!H)return;
  H.innerHTML=`<div class="jHero"><div class="jSun"></div><small>日本語能力試験 · PRACTICE</small><b>JLPT Mock Test</b><span>Same sections, question types and scoring as the real JLPT. Pass it and earn your certificate 🏅</span></div>
  <div class="gBelts jLv">${LEVELS.map(l=>`<button class="gBelt ${l===lv?"on":""}" data-l="${l}">${beltSVG(l)}<b>${l}</b><span>${(S.jlpt||{})[l]&&(S.jlpt||{})[l].passed?"✅ passed":"–"}</span></button>`).join("")}</div>
  <div class="jFormat"><div class="jFH">Official ${lv} format</div>${JSPEC[lv].secs.map(s=>`<div class="jFR"><span>${s[1]}<i>${s[2]}</i></span><b>${s[3]} min</b></div>`).join("")}
@@ -5249,7 +5299,7 @@ function helpOpen(){const sec=(ic,t,items)=>`<details class="hSec"><summary><spa
  ${sec("🚀","Getting started",["Pick your level on <b>Learn</b> (start with N5 if you're new).","Do a few <b>Flashcards</b> and a <b>Quick Quiz</b> every day.","Answer an item right <b>3 times</b> to master it (★★★).","Master <b>80%</b> of a level and you move up automatically."])}
  ${sec("📊","Level of Mastery",["The card at the top of Learn shows your % and rank (Beginner → Legend).","Tap <b>N5–N1</b> to see each level, or <b>全部</b> for your total kanji, words and grammar learned.","All 2,222 JLPT kanji (N5–N1) are in the app."])}
  ${sec("📚","Learn tools",["<b>Flashcards</b>: flip to see reading and meaning.","<b>Quick Quiz</b>: 10 questions for XP.","<b>Grammar Dojo</b>: 145 interactive lessons from N5 to N1 with English.","<b>Writing</b>: draw kanji with your finger.","Tap any <u>underlined word</u> for its meaning and a memory trick.","Stuck after 5 mistakes? A <b>Study</b> button appears so you can review first."])}
- ${sec("験","JLPT mock tests",["Real exam format and time limits for each level.","Includes reading and listening, scored like the real JLPT.","<b>Review</b> shows what you got wrong and why.","Pass to get a certificate (practice certificate, not official)."])}
+ ${sec("験","JLPT mock tests",["<b>JLPT Tracker</b> at the top of the JLPT tab: next test date countdown, registration windows and results dates for Japan 🇯🇵, the Philippines 🇵🇭 or other countries 🌍. Set your exam goal there.","Real exam format and time limits for each level.","Includes reading and listening, scored like the real JLPT.","<b>Review</b> shows what you got wrong and why.","Pass to get a certificate (practice certificate, not official)."])}
  ${sec("聴","Podcast",["Episodes for every level with a transcript; tap words to translate, tap <b>EN</b> for English.","Keeps playing in the background; control it from the notification.","More free podcasts for your level are linked at the bottom."])}
  ${sec("遊","Game",["<b>Kanji Rush</b>: answer kanji to keep running. Beat your high score!"])}
  ${sec("🗓️","Routine Checker",["Open the <b>Routine</b> tab and pick a template (Student, Working, JLPT sprint, Light) or build your own.","Check off each block; see what's <b>NOW</b> and next.","Keep your routine streak by finishing 80% of your day.","Turn on reminders to get a notification when each block starts.","Tap ▶ on a study block to start a focused study session."])}
