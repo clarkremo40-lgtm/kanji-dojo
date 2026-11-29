@@ -1,13 +1,13 @@
 {
-  "build": 50,
-  "version": "5.0",
+  "build": 51,
+  "version": "5.1",
   "file": "app.html",
-  "size": 779428,
+  "size": 780630,
   "minNative": 6,
   "notes": [
-    "あ NEW reading help: hiragana (furigana) over every kanji in grammar lessons, grammar tests, JLPT and podcast. Tap あ to switch to furigana + rōmaji, or turn it off",
-    "🧪 NEW Kanji Fusion: 電 + 車 = 電車! 100 kanji combos with funny stories to remember them, plus a Guess the Fusion game",
-    "💾 Progress is now extra safe: automatic backup copies restore your progress if anything goes wrong, plus a Backup code you can save"
+    "🔧 Fixed wrong furigana on kanji words: 誕生日 = たんじょうび, 四人 = よにん (no more splitting each kanji)",
+    "✅ Checked all 988 sentences in lessons, JLPT and podcast for correct readings",
+    "👆 Tapping a kanji word now shows the whole word with its reading"
   ],
   "native": {
     "build": 14,
