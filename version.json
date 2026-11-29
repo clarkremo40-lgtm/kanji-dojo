@@ -1,13 +1,13 @@
 {
-  "build": 54,
-  "version": "5.4",
+  "build": 55,
+  "version": "5.5",
   "file": "app.html",
-  "size": 848392,
+  "size": 855873,
   "minNative": 6,
   "notes": [
-    "🧪 Kanji Fusion now strictly by level: N5 shows only words made of N5 kanji (and so on). 374 fusions total: N5 45 · N4 90 · N3 101 · N2 55 · N1 83",
-    "🔁 No more repeats: practice goes through every word once before starting again, and choices never repeat",
-    "🏅 NEW Fusion Exam: fuse all words in a level to unlock it, choose 20 / 50 / all questions, 80% passing score shown, retry until 💯, with a review of your mistakes"
+    "🧭 NEW \"What's missing for 100%\" guide in Level of Mastery: see exactly which kanji, words and grammar lessons you still need, for every level",
+    "⭐ Grouped by Almost learned (★★☆) / Started / Not studied yet, with how many % each group is worth",
+    "🎯 One-tap Practice for the missing items, and Next lesson for grammar you haven't finished"
   ],
   "native": {
     "build": 14,

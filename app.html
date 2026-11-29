@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=54,KD_VER="5.4",KD_NATIVE=14;
+var KD_BUILD=55,KD_VER="5.5",KD_NATIVE=14;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -724,7 +724,7 @@ ruby.fu{ruby-position:over}ruby.fu rt{font-size:.5em;font-weight:700;color:#8a6f
 .t9{background:linear-gradient(135deg,#ff8a5c,#ffcf5c)}
 .spk{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f1ebff;font-size:14px;vertical-align:middle;margin-left:8px;cursor:pointer;flex:none;box-shadow:0 2px 0 #e2d8ff;user-select:none;-webkit-user-select:none;line-height:1}
 .spk.go{animation:spkGo .5s}@keyframes spkGo{0%{transform:scale(1)}40%{transform:scale(1.35);background:#ffd6e7}100%{transform:scale(1)}}
-.opt,.jOpt,.lxOpt{position:relative}.opt>.spk,.jOpt>.spk{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;width:28px;height:28px;font-size:13px}.opt>.spk.go,.jOpt>.spk.go{animation:none;background:#ffd6e7}
+.opt,.jOpt,.lxOpt{position:relative}.opt:has(>.spk),.jOpt:has(>.spk){padding-right:40px}.opt>.spk,.jOpt>.spk{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;width:28px;height:28px;font-size:13px}.opt>.spk.go,.jOpt>.spk.go{animation:none;background:#ffd6e7}
 .qprompt>.spk{font-size:15px}.face.back>.spk{position:absolute;top:12px;right:12px;margin:0}
 .fzProg{background:#faf7ff;border-radius:14px;padding:8px 12px;margin-bottom:8px;font-size:12.5px}.fzProg i{display:block;height:6px;border-radius:3px;background:#ece6ff;margin-top:5px;overflow:hidden}.fzProg em{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff6fa8)}.fzProg span{display:block;margin-top:4px;font-weight:800;color:#6b4fd8}
 .fzEq.three .fzK{width:74px}.fzEq.three .fzK b{font-size:34px}.fzEq.three{gap:4px}
@@ -732,6 +732,15 @@ ruby.fu{ruby-position:over}ruby.fu rt{font-size:.5em;font-weight:700;color:#8a6f
 .fzBest{margin:10px 0;background:#fff7e6;border-radius:12px;padding:8px;font-size:13px}.fzSizes{display:grid;gap:8px;margin-top:12px}
 .fzExTop{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;opacity:.75}.fzExBar{height:6px;border-radius:3px;background:#ece6ff;margin:6px 0 4px;overflow:hidden}.fzExBar i{display:block;height:100%;background:linear-gradient(90deg,#ff6fa8,#7b5cff)}
 .fzWrong{text-align:left;background:#fff;border-radius:16px;padding:10px 12px;margin-top:12px;max-height:240px;overflow:auto}.fzWrong>b{display:block;font-size:13px;margin-bottom:4px}.fzWrong div{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px dashed #eee6ff;font-size:13px}.fzWrong span{font-weight:900;font-size:16px}.fzWrong em{color:#6b4fd8}.fzWrong i{font-style:normal;opacity:.75}
+.mGap{display:block;width:100%;margin-top:10px;border:none;font:inherit;font-weight:900;font-size:13.5px;color:#fff;border-radius:14px;padding:11px;background:linear-gradient(135deg,#ff6fa8,#7b5cff);box-shadow:0 4px 0 #c9417f}
+.gapTop{display:flex;gap:14px;align-items:center;background:#fff;border-radius:20px;padding:12px;margin-top:8px;box-shadow:0 6px 18px rgba(123,92,255,.12)}.gapPct{width:76px;height:76px;flex:none;border-radius:50%;display:grid;place-content:center;text-align:center;background:linear-gradient(135deg,#ff6fa8,#7b5cff);color:#fff}.gapPct b{font-size:22px;line-height:1}.gapPct span{font-size:10px;font-weight:800;opacity:.9}.gapPct.sm{width:54px;height:54px}.gapPct.sm b{font-size:15px}
+.gapTop>.grow>b{display:block;font-size:17px;margin-bottom:4px}.gapRow{display:flex;justify-content:space-between;font-size:13px;margin:2px 0}.gapRow em{font-style:normal;font-weight:800;color:#6b4fd8}
+.gapNote{font-size:12px;line-height:1.5;background:#faf7ff;border-radius:14px;padding:8px 12px;color:#4b3c8f}
+.gapSteps{display:grid;gap:8px;margin:10px 0}.gapStep{display:flex;gap:10px;align-items:center;background:#fff;border-radius:16px;padding:10px;box-shadow:0 3px 0 #eee6ff}.gapN{width:28px;height:28px;flex:none;border-radius:50%;background:#2d2147;color:#fff;display:grid;place-items:center;font-weight:900;font-size:13px}.gapStep b{display:block;font-size:14px}.gapStep span{font-size:12px;opacity:.7}
+.gapH{font-size:14px;margin:16px 2px 8px}.gapChips{display:flex;flex-wrap:wrap;gap:6px}.gapChip{border:none;font:inherit;background:#fff;border-radius:12px;padding:6px 9px;box-shadow:0 2px 0 #eee6ff;color:#2d2147;display:flex;flex-direction:column;align-items:center}.gapChip b{font-size:18px}.gapChip.v b{font-size:14px}.gapChip i{font-style:normal;font-size:9px;color:#ffb300;letter-spacing:1px}
+.gapMore{font-size:12px;font-weight:800;opacity:.6;align-self:center;padding:4px}
+.gapLs{display:grid;gap:6px}.gapL{text-align:left;border:none;font:inherit;background:#fff;border-radius:12px;padding:9px 12px;box-shadow:0 2px 0 #eee6ff;color:#2d2147;font-size:13.5px}.gapL span{display:block;font-size:11.5px;opacity:.6}
+.gapLv{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;font:inherit;background:#fff;border-radius:18px;padding:10px 12px;margin:8px 0;box-shadow:0 3px 0 #eee6ff;color:#2d2147}.gapLv b{display:block;font-size:16px}.gapLv span{font-size:12px;opacity:.7}.gapLv i{font-style:normal;font-size:22px;color:#7b5cff}
 /* ===== GORGEOUS LOCK SCREEN ===== */
 #lock{background:#120b2e!important}
 #lock .aur{position:absolute;inset:-20%;pointer-events:none;filter:blur(55px) saturate(1.3);opacity:.85}
@@ -3566,6 +3575,40 @@ const MAST_RANK=[[0,"🌱","Beginner","初心者"],[20,"🌿","Learner","学習�
 function mastStats(l){const L=l==="ALL"?LEVELS:[l];const k=L.flatMap(x=>K[x]),v=L.flatMap(x=>V[x]);let g=[];try{g=L.flatMap(x=>GLES[x]||[])}catch(e){setTimeout(renderMastery,50)}const km=k.filter(isM).length,vm=v.filter(isM).length,gd=g.filter(x=>glDone(x.id)).length;
  const tot=k.length+v.length,m=km+vm;const pct=tot?Math.round(m/tot*100):0;const gp=g.length?gd/g.length:0;
  const score=Math.round((m/(tot||1))*80+gp*20);return{km,kt:k.length,vm,vt:v.length,gd,gt:g.length,pct,score}}
+
+/* ===== PATH TO 100%: shows exactly what's still missing in a level, and practices it ===== */
+function itC(it){return Math.min(MASTER_N,((S.ks[it.id]||{}).c)||0)}
+function gapData(l){const items=K[l].concat(V[l]);const miss=items.filter(it=>!isM(it));let g=[];try{g=GLES[l]||[]}catch(e){}
+ const gm=g.map((x,i)=>({x,i})).filter(o=>!glDone(o.x.id));const tot=items.length||1;
+ return{items,miss,near:miss.filter(it=>itC(it)===MASTER_N-1),started:miss.filter(it=>itC(it)>0&&itC(it)<MASTER_N-1),fresh:miss.filter(it=>itC(it)===0),gm,g,
+  per:80/tot,gper:g.length?20/g.length:0}}
+function gapPractice(l,list){const pick=list.slice().sort((a,b)=>itC(b)-itC(a)).slice(0,10);QFORCE=QFORCE.filter(x=>x.l!==l).concat(shuffle(pick));closeSheet();setTimeout(()=>openQuiz(l),200)}
+function openGap(l){const st=mastStats(l),d=gapData(l);const chips=(arr,max)=>arr.slice(0,max).map(it=>`<button class="gapChip ${it.v?"v":""}" data-w="${esc(it.c)}"><b>${esc(it.c)}</b><i>${"★".repeat(itC(it))}${"☆".repeat(MASTER_N-itC(it))}</i></button>`).join("")+(arr.length>max?`<span class="gapMore">+${arr.length-max} more</span>`:"");
+ const gain=x=>"+"+(Math.round(x*10)/10)+"%";
+ const step=(n,ic,t,sub,btn,id)=>`<div class="gapStep"><div class="gapN">${n}</div><div class="grow"><b>${ic} ${t}</b><span>${sub}</span></div>${btn?`<button class="btn sm shu" id="${id}">${btn}</button>`:""}</div>`;
+ let n=0;
+ openSheet(`<div class="gap"><h2 style="text-align:center;margin-bottom:2px"><small>PATH TO 100% · ${l}</small>🧭 What's missing</h2>
+ <div class="gapTop"><div class="gapPct"><b>${st.score}%</b><span>now</span></div><div class="grow">${st.score>=100?"<b>🎉 You're at 100%! Legend!</b>":`<b>${100-st.score}% to go</b>`}<div class="gapRow"><span>漢 Kanji</span><em>${st.km}/${st.kt}</em></div><div class="gapRow"><span>語 Vocab</span><em>${st.vm}/${st.vt}</em></div><div class="gapRow"><span>文 Grammar</span><em>${st.gd}/${st.gt}</em></div></div></div>
+ <p class="gapNote">How it's counted: an item is learned after <b>3 correct answers (★★★)</b>. Kanji + vocab = 80% of your score (each one ≈ ${gain(d.per)}), grammar lessons = 20% (each one ≈ ${gain(d.gper)}).</p>
+ ${st.score>=100?"":`<div class="gapSteps">
+  ${d.near.length?step(++n,"⭐","Almost learned: "+d.near.length,"Just 1 more correct answer each · worth "+gain(d.near.length*d.per),"Practice","gpNear"):""}
+  ${d.started.length?step(++n,"🌱","Started: "+d.started.length,"Need 2 more correct answers each · worth "+gain(d.started.length*d.per),"Practice","gpStart"):""}
+  ${d.fresh.length?step(++n,"🆕","Not studied yet: "+d.fresh.length,"Start with Flashcards, then quiz them · worth "+gain(d.fresh.length*d.per),"Practice","gpFresh"):""}
+  ${d.gm.length?step(++n,"📜","Grammar lessons left: "+d.gm.length,"Finish each lesson in Grammar Dojo · worth "+gain(d.gm.length*d.gper),"Next lesson","gpGram"):""}
+ </div>
+ ${d.near.length?`<h3 class="gapH">⭐ Almost learned (★★☆)</h3><div class="gapChips">${chips(d.near,60)}</div>`:""}
+ ${d.started.length?`<h3 class="gapH">🌱 Started (★☆☆)</h3><div class="gapChips">${chips(d.started,60)}</div>`:""}
+ ${d.fresh.length?`<h3 class="gapH">🆕 Not studied yet (☆☆☆)</h3><div class="gapChips">${chips(d.fresh,80)}</div>`:""}
+ ${d.gm.length?`<h3 class="gapH">📜 Grammar lessons left</h3><div class="gapLs">${d.gm.slice(0,40).map(o=>`<button class="gapL" data-i="${o.i}"><b>${o.i+1}.</b> ${esc(o.x.t)} <span>${esc(o.x.e||"")}</span></button>`).join("")}${d.gm.length>40?`<span class="gapMore">+${d.gm.length-40} more in Grammar Dojo</span>`:""}</div>`:""}
+ <p class="tiny muted" style="text-align:center;margin-top:12px">Tap any kanji or word to see its meaning and memory trick.</p>`}</div>`);
+ const bind=(id,f)=>{const b=$("#"+id);if(b)b.onclick=f};
+ bind("gpNear",()=>gapPractice(l,d.near));bind("gpStart",()=>gapPractice(l,d.started));bind("gpFresh",()=>{gapPractice(l,d.fresh)});
+ bind("gpGram",()=>{closeSheet();setTimeout(()=>openLesson(l,d.gm[0].i),200)});
+ $$("#sheetBody .gapChip").forEach(b=>b.onclick=()=>openPeek(b.dataset.w,true));
+ $$("#sheetBody .gapL").forEach(b=>b.onclick=()=>{closeSheet();setTimeout(()=>openLesson(l,+b.dataset.i),200)})}
+function openGapAll(){openSheet(`<div class="gap"><h2 style="text-align:center"><small>PATH TO 100%</small>🧭 What's missing · all levels</h2>${LEVELS.map(l=>{const st=mastStats(l),d=gapData(l);return`<button class="gapLv" data-l="${l}"><div class="gapPct sm"><b>${st.score}%</b></div><div class="grow"><b>${l}</b><span>${d.miss.length} kanji/words · ${d.gm.length} lessons left</span></div><i>›</i></button>`}).join("")}</div>`);
+ $$("#sheetBody .gapLv").forEach(b=>b.onclick=()=>openGap(b.dataset.l))}
+
 function renderMastery(){const el=$("#mastC");if(!el)return;const l=mastLv||S.lv;const ALL=l==="ALL";const st=mastStats(l);const sc=st.score;const r=MAST_RANK.filter(x=>sc>=x[0]).pop();const nx=MAST_RANK.find(x=>x[0]>sc);
  const i=LEVELS.indexOf(l),need=Math.ceil((st.kt+st.vt)*LV_UP),have=st.km+st.vm;const jb=(S.jlpt||{})[l];
  const bar=(ic,lab,a,b,c)=>`<div class="mBar"><div class="mBarT"><span>${ic} ${lab}</span><b>${a}/${b}</b></div><div class="mBarB"><i style="width:${b?a/b*100:0}%;background:${c}"></i></div></div>`;
@@ -3575,7 +3618,8 @@ function renderMastery(){const el=$("#mastC");if(!el)return;const l=mastLv||S.lv
   <div class="mSide"><div class="mRank">${r[1]} <b>${r[2]}</b> <span>${r[3]}</span></div>
   ${bar("漢","Kanji",st.km,st.kt,"linear-gradient(90deg,#ff6fa8,#ff9966)")}${bar("語","Vocab",st.vm,st.vt,"linear-gradient(90deg,#7b5cff,#31c8ff)")}${bar("文","Grammar",st.gd,st.gt,"linear-gradient(90deg,#21b889,#9be15d)")}</div></div>
  ${ALL?`<div class="mTot"><div><b>${st.km.toLocaleString()}</b><span>kanji learned<br>of ${st.kt.toLocaleString()}</span></div><div><b>${st.vm.toLocaleString()}</b><span>words learned<br>of ${st.vt.toLocaleString()}</span></div><div><b>${st.gd}</b><span>grammar done<br>of ${st.gt}</span></div><div class="hl"><b>${(st.km+st.vm+st.gd).toLocaleString()}</b><span>total<br>learned</span></div></div>`:""}
- <div class="mFoot">${ALL?`Learned = answered right 3 times (★★★). Every JLPT kanji from N5 to N1 is in the app: ${st.kt.toLocaleString()} kanji.<br><span style="opacity:.6;font-size:10.5px">Kanji lists by level follow the common JLPT study lists (JLPT has no official list since 2010). Meanings &amp; readings: KANJIDIC (EDRDG, CC BY-SA) via kanji-data (MIT).</span>`:""}${ALL?"":nx?`Next rank <b>${nx[1]} ${nx[2]}</b> at ${nx[0]}%`:"Max rank! 🎉"}${ALL?"":i<LEVELS.length-1?` · <b>${Math.max(0,need-have)}</b> more mastered to unlock ${LEVELS[i+1]}`:""}${!ALL&&jb?` · Mock test: <b>${jb.total}/180</b> ${jb.passed?"✅":""}`:""}</div>`;
+ <div class="mFoot">${ALL?`Learned = answered right 3 times (★★★). Every JLPT kanji from N5 to N1 is in the app: ${st.kt.toLocaleString()} kanji.<br><span style="opacity:.6;font-size:10.5px">Kanji lists by level follow the common JLPT study lists (JLPT has no official list since 2010). Meanings &amp; readings: KANJIDIC (EDRDG, CC BY-SA) via kanji-data (MIT).</span>`:""}${ALL?"":nx?`Next rank <b>${nx[1]} ${nx[2]}</b> at ${nx[0]}%`:"Max rank! 🎉"}${ALL?"":i<LEVELS.length-1?` · <b>${Math.max(0,need-have)}</b> more mastered to unlock ${LEVELS[i+1]}`:""}${!ALL&&jb?` · Mock test: <b>${jb.total}/180</b> ${jb.passed?"✅":""}`:""}</div><button class="mGap" id="mGap">🧭 ${ALL?"What's missing in each level?":"What's missing for 100% in "+l+"?"}</button>`;
+ $("#mGap").onclick=()=>{sfx.pop();ALL?openGapAll():openGap(l)};
  $$("#mastC .mLv").forEach(b=>b.onclick=()=>{sfx.pop();mastLv=b.dataset.l;renderMastery()});
  const ms=$("#mSet");if(ms)ms.onclick=()=>{S.lv=l;S.wIdx=0;save();mastLv=null;renderHome();renderHeader();try{renderWrite()}catch(e){}toast("📚 Now studying "+l)}}
 function renderHome(){renderMastery();levelChips($("#levels"),S.lv,l=>{S.lv=l;S.wIdx=0;save();renderHome();renderHeader();renderWrite()});
@@ -3600,10 +3644,10 @@ function openFlash(){let deck=shuffle(ITEMS(S.lv).filter(x=>!isM(x))).slice(0,30
  $("#fcAgain").onclick=()=>{deck.push(deck[i]);sfx.no();i++;show()};show()}
 
 /* quick quiz */
-function openQuiz(){let n=0,ok=0;const N=10;
- openSheet(`<h2><small>QUICK QUIZ · ${S.lv}</small>小テスト</h2><div class="bar"><div id="qzBar"></div></div><div id="qz" class="qwrap"></div>`);
- const my=SHEET;function next(){if(my!==SHEET||!$("#qz"))return;if(n>=N){const xp=ok*5;S.quizzes++;addXP(xp);$("#sheetBody").innerHTML=`<div class="result"><div style="font-size:60px">${ok>=8?"🏯":ok>=5?"⛩️":"🍙"}</div><div class="score">${ok}/${N}</div><p class="muted">${ok>=8?"Subarashii! Amazing!":ok>=5?"Ii ne! Keep it up!":"Daijoubu, try again!"}</p><br><button class="btn shu full" id="qzA">Again · got +${xp} XP</button><br><br><button class="btn full" id="qzX">Close</button></div>`;$("#qzA").onclick=openQuiz;$("#qzX").onclick=closeSheet;if(ok>=8){stamp("合格");confetti();sfx.win()}return}
-  $("#qzBar").style.width=(n/N*100)+"%";renderQ($("#qz"),kanjiQ(S.lv),r=>{if(r)ok++;n++;if(r)setTimeout(next,1300);else{const b=document.createElement("button");b.className="btn shu full";b.style.marginTop="12px";b.textContent="Got it, next →";b.onclick=next;$("#qz").appendChild(b)}})}next()}
+function openQuiz(qlv){const LV=typeof qlv==="string"?qlv:S.lv;let n=0,ok=0;const N=10;
+ openSheet(`<h2><small>QUICK QUIZ · ${LV}</small>小テスト</h2><div class="bar"><div id="qzBar"></div></div><div id="qz" class="qwrap"></div>`);
+ const my=SHEET;function next(){if(my!==SHEET||!$("#qz"))return;if(n>=N){const xp=ok*5;S.quizzes++;addXP(xp);$("#sheetBody").innerHTML=`<div class="result"><div style="font-size:60px">${ok>=8?"🏯":ok>=5?"⛩️":"🍙"}</div><div class="score">${ok}/${N}</div><p class="muted">${ok>=8?"Subarashii! Amazing!":ok>=5?"Ii ne! Keep it up!":"Daijoubu, try again!"}</p><br><button class="btn shu full" id="qzA">Again · got +${xp} XP</button><br><br><button class="btn full" id="qzX">Close</button></div>`;$("#qzA").onclick=()=>openQuiz(LV);$("#qzX").onclick=closeSheet;if(ok>=8){stamp("合格");confetti();sfx.win()}return}
+  $("#qzBar").style.width=(n/N*100)+"%";renderQ($("#qz"),kanjiQ(LV),r=>{if(r)ok++;n++;if(r)setTimeout(next,1300);else{const b=document.createElement("button");b.className="btn shu full";b.style.marginTop="12px";b.textContent="Got it, next →";b.onclick=next;$("#qz").appendChild(b)}})}next()}
 
 /* ================= LOCK SCREEN ================= */
 function lockClock(){const d=new Date();$("#lTime").textContent=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");$("#lDate").textContent=`${d.getMonth()+1}月${d.getDate()}日 (${"日月火水木金土"[d.getDay()]}) · ${d.toLocaleDateString("en",{weekday:"long"})}`}
