@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=53,KD_VER="5.3",KD_NATIVE=14;
+var KD_BUILD=54,KD_VER="5.4",KD_NATIVE=14;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -726,6 +726,12 @@ ruby.fu{ruby-position:over}ruby.fu rt{font-size:.5em;font-weight:700;color:#8a6f
 .spk.go{animation:spkGo .5s}@keyframes spkGo{0%{transform:scale(1)}40%{transform:scale(1.35);background:#ffd6e7}100%{transform:scale(1)}}
 .opt,.jOpt,.lxOpt{position:relative}.opt>.spk,.jOpt>.spk{position:absolute;right:6px;top:50%;transform:translateY(-50%);margin:0;width:28px;height:28px;font-size:13px}.opt>.spk.go,.jOpt>.spk.go{animation:none;background:#ffd6e7}
 .qprompt>.spk{font-size:15px}.face.back>.spk{position:absolute;top:12px;right:12px;margin:0}
+.fzProg{background:#faf7ff;border-radius:14px;padding:8px 12px;margin-bottom:8px;font-size:12.5px}.fzProg i{display:block;height:6px;border-radius:3px;background:#ece6ff;margin-top:5px;overflow:hidden}.fzProg em{display:block;height:100%;background:linear-gradient(90deg,#ffb347,#ff6fa8)}.fzProg span{display:block;margin-top:4px;font-weight:800;color:#6b4fd8}
+.fzEq.three .fzK{width:74px}.fzEq.three .fzK b{font-size:34px}.fzEq.three{gap:4px}
+.fzLock{text-align:center;padding:8px 4px}.fzLock>b{display:block;font-size:19px;margin:4px 0}.fzLock>span{display:block;font-size:13px;line-height:1.5;opacity:.8}
+.fzBest{margin:10px 0;background:#fff7e6;border-radius:12px;padding:8px;font-size:13px}.fzSizes{display:grid;gap:8px;margin-top:12px}
+.fzExTop{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;opacity:.75}.fzExBar{height:6px;border-radius:3px;background:#ece6ff;margin:6px 0 4px;overflow:hidden}.fzExBar i{display:block;height:100%;background:linear-gradient(90deg,#ff6fa8,#7b5cff)}
+.fzWrong{text-align:left;background:#fff;border-radius:16px;padding:10px 12px;margin-top:12px;max-height:240px;overflow:auto}.fzWrong>b{display:block;font-size:13px;margin-bottom:4px}.fzWrong div{display:flex;gap:8px;align-items:baseline;padding:4px 0;border-bottom:1px dashed #eee6ff;font-size:13px}.fzWrong span{font-weight:900;font-size:16px}.fzWrong em{color:#6b4fd8}.fzWrong i{font-style:normal;opacity:.75}
 /* ===== GORGEOUS LOCK SCREEN ===== */
 #lock{background:#120b2e!important}
 #lock .aur{position:absolute;inset:-20%;pointer-events:none;filter:blur(55px) saturate(1.3);opacity:.85}
@@ -5560,33 +5566,77 @@ const FUSE=`電車|でんしゃ|train|⚡ Electricity + 🚗 car = a car na tuma
 北海道|ほっかいどう|Hokkaido|🧭 North + 🌊 sea + 🛣️ road = the north sea road. Snow + seafood! 🦀`.trim().split("\n").map(s=>{const[w,r,m,st]=s.split("|");return{w,r,m,st,ks:[...w].filter(c=>/[一-鿿]/.test(c))}}).filter(x=>x.ks.length>=1);
 let KMAP=null;function kinfo(c){if(!KMAP){KMAP={};LEVELS.forEach(l=>K[l].forEach(k=>{if(!KMAP[k.c])KMAP[k.c]=k}))}return KMAP[c]}
 function fuseLv(f){let i=0;f.ks.forEach(c=>{const k=kinfo(c);if(k)i=Math.max(i,LEVELS.indexOf(k.l))});return LEVELS[i]}
-let FZ={i:0,lv:"ALL",mode:"lab",list:[]};
-function fuseList(){return FUSE.filter(f=>FZ.lv==="ALL"||fuseLv(f)===FZ.lv)}
-function openFusion(){FZ.list=fuseList();FZ.i=Math.min(FZ.i,FZ.list.length-1);openSheet(`<div class="fz"><h2 style="text-align:center;margin-bottom:4px"><small>KANJI FUSION</small>合体 · Fuse the kanji!</h2>
- <div class="fzTabs"><button data-m="lab" class="${FZ.mode==="lab"?"on":""}">🧪 Fusion Lab</button><button data-m="quiz" class="${FZ.mode==="quiz"?"on":""}">🎯 Guess the Fusion</button></div>
- <div class="fzLv">${["ALL"].concat(LEVELS).map(l=>`<button data-l="${l}" class="${l===FZ.lv?"on":""}">${l==="ALL"?"All":l}</button>`).join("")}</div><div id="fzB"></div></div>`);
+/* pool: curated funny fusions + every 2+-kanji word from vocab & real-life places; level = hardest kanji in it (strict) */
+let FZPOOL=null;
+function fzPool(){if(FZPOOL)return FZPOOL;const seen=new Set(),out=[];const add=(w,r,m,st,cur)=>{if(seen.has(w))return;const ks=[...w].filter(c=>/[一-鿿]/.test(c));if(ks.length<2)return;if(!ks.every(c=>kinfo(c)))return;seen.add(w);const f={w,r,m,st,ks,cur};f.lv=fuseLv(f);out.push(f)};
+ FUSE.forEach(f=>add(f.w,f.r,f.m,f.st,1));
+ LEVELS.forEach(l=>V[l].forEach(v=>add(v.c,k2h(v.r||""),v.m,"",0)));
+ PLACES.forEach(p=>p.w.forEach(w=>add(w[0],w[1],w[2],w[3]?"💡 "+w[3]:"",0)));
+ out.forEach(f=>{if(!f.st)f.st=f.ks.map(c=>{const k=kinfo(c);return c+" ("+(k?k.m.split(",")[0].trim():"?")+")"}).join(" + ")+" = "+f.w+" ("+f.m+"). Picture both meanings together and the word makes sense! 🧠"});
+ FZPOOL=out;return out}
+let FZ={i:0,lv:null,mode:"lab",list:[],deck:[],qs:0};
+function fuseList(){return fzPool().filter(f=>f.lv===FZ.lv)}
+function fzDone(f){return !!(S.fz&&S.fz[f.w])}
+function openFusion(){if(!FZ.lv)FZ.lv=S.lv||"N5";FZ.list=fuseList();FZ.i=Math.max(0,Math.min(FZ.i,FZ.list.length-1));
+ const done=FZ.list.filter(fzDone).length,all=FZ.list.length,ex=(S.fzx||{})[FZ.lv];
+ openSheet(`<div class="fz"><h2 style="text-align:center;margin-bottom:4px"><small>KANJI FUSION</small>合体 · Fuse the kanji!</h2>
+ <div class="fzLv">${LEVELS.map(l=>`<button data-l="${l}" class="${l===FZ.lv?"on":""}">${l}</button>`).join("")}</div>
+ <div class="fzProg"><div><b>${done}/${all}</b> ${FZ.lv} words fused</div><i><em style="width:${all?done/all*100:0}%"></em></i>${ex?`<span>🏅 Exam best: ${ex.best}% ${ex.perfect?"· 💯 PERFECT":ex.passed?"· ✅ Passed":""}</span>`:""}</div>
+ <div class="fzTabs"><button data-m="lab" class="${FZ.mode==="lab"?"on":""}">🧪 Lab</button><button data-m="quiz" class="${FZ.mode==="quiz"?"on":""}">🎯 Practice</button><button data-m="exam" class="${FZ.mode==="exam"?"on":""}">🏅 Exam${done<all?" 🔒":""}</button></div><div id="fzB"></div></div>`);
  $$("#sheetBody .fzTabs button").forEach(b=>b.onclick=()=>{FZ.mode=b.dataset.m;sfx.pop();openFusion()});
- $$("#sheetBody .fzLv button").forEach(b=>b.onclick=()=>{FZ.lv=b.dataset.l;FZ.i=0;sfx.pop();openFusion()});
- if(FZ.mode==="lab")fuseLab();else fuseQuiz()}
+ $$("#sheetBody .fzLv button").forEach(b=>b.onclick=()=>{FZ.lv=b.dataset.l;FZ.i=0;FZ.deck=[];sfx.pop();openFusion()});
+ if(FZ.mode==="lab")fuseLab();else if(FZ.mode==="quiz")fuseQuiz();else fuseExamHome()}
 function fusePart(c){const k=kinfo(c);return`<div class="fzK"><b>${c}</b><span>${k?esc(k.m.split(",")[0]):""}</span><i>${k?esc(k2h(k.r.split("・")[0])):""}</i></div>`}
+function fuseEq(f){return f.ks.map(fusePart).join('<div class="fzPlus">＋</div>')}
 function fuseLab(){const L=FZ.list;if(!L.length){$("#fzB").innerHTML='<p class="muted" style="text-align:center">No fusions for this level yet.</p>';return}const f=L[FZ.i];
- $("#fzB").innerHTML=`<div class="fzCount">${FZ.i+1} / ${L.length} · ${fuseLv(f)}</div>
- <div class="fzEq" id="fzEq">${f.ks.map(fusePart).join('<div class="fzPlus">＋</div>')}</div>
+ $("#fzB").innerHTML=`<div class="fzCount">${FZ.i+1} / ${L.length} · ${f.lv}${fzDone(f)?" · ✅ fused":""}</div>
+ <div class="fzEq ${f.ks.length>2?"three":""}" id="fzEq">${fuseEq(f)}</div>
  <button class="fzGo" id="fzGo">⚡ FUSE! 合体！</button>
  <div class="fzRes" id="fzRes"><div class="fzBoom">💥</div><div class="fzW">${esc(f.w)}</div><div class="fzR">${esc(f.r)} · <em>${esc(kana2r(f.r))}</em></div><div class="fzM">= ${esc(f.m)}</div><div class="fzSt">${esc(f.st)}</div>
-  <div class="fzBtns"><button class="btn sm" id="fzSay">🔊 Listen</button><button class="btn sm" id="fzWrite">✍️ Write it</button></div></div>
+  <div class="fzBtns"><button class="btn sm" id="fzSay">🔊 Listen</button></div></div>
  <div class="fzNav"><button class="btn" id="fzPrev">←</button><button class="btn shu" id="fzNext">Next fusion →</button></div>`;
- $("#fzGo").onclick=()=>{sfx.swoop&&sfx.swoop();$("#fzEq").classList.add("smash");setTimeout(()=>{$("#fzGo").style.display="none";$("#fzEq").style.display="none";$("#fzRes").classList.add("on");sfx.ok&&sfx.ok();buzz&&buzz(30);addXP(2);S.fz=S.fz||{};S.fz[f.w]=1;save()},520)};
- $("#fzSay").onclick=()=>{try{speakJP(f.r)}catch(e){}};
- $("#fzWrite").onclick=()=>{closeSheet();go("write");toast("Try writing "+f.ks.join(" + "))};
+ $("#fzGo").onclick=()=>{sfx.swoop&&sfx.swoop();$("#fzEq").classList.add("smash");setTimeout(()=>{$("#fzGo").style.display="none";$("#fzEq").style.display="none";$("#fzRes").classList.add("on");sfx.ok&&sfx.ok();buzz&&buzz(30);const first=!fzDone(f);S.fz=S.fz||{};S.fz[f.w]=1;if(first)addXP(2);save();speakJP(f.r);
+  if(first&&FZ.list.every(fzDone)){setTimeout(()=>{confetti(80);toast("🔓 All "+FZ.lv+" fusions done! The Exam is unlocked 🏅")},600)}},520)};
+ $("#fzSay").onclick=()=>speakJP(f.r);
  $("#fzPrev").onclick=()=>{FZ.i=(FZ.i-1+L.length)%L.length;fuseLab()};$("#fzNext").onclick=()=>{FZ.i=(FZ.i+1)%L.length;fuseLab()}}
-function fuseQuiz(){const L=FZ.list.length>=4?FZ.list:FUSE;const f=L[Math.floor(Math.random()*L.length)];const opts=shuffle([f].concat(shuffle(FUSE.filter(x=>x!==f&&x.m!==f.m)).slice(0,3)));FZ.qn=(FZ.qn||0);
- $("#fzB").innerHTML=`<div class="fzCount">Streak: 🔥 ${FZ.qs||0}</div><div class="fzEq">${f.ks.map(fusePart).join('<div class="fzPlus">＋</div>')}</div><div class="fzQ">What do they make together? 🤔</div>
+/* options: English meanings only, same level first, all different meanings */
+function fzOpts(f,pool){const ms=new Set([f.m.toLowerCase()]);const same=shuffle(pool.filter(x=>x!==f));const rest=shuffle(fzPool().filter(x=>x.lv!==f.lv));const out=[f];
+ for(const x of same.concat(rest)){if(out.length>=4)break;const k=x.m.toLowerCase();if(ms.has(k))continue;ms.add(k);out.push(x)}return shuffle(out)}
+function fuseQuiz(){const L=FZ.list;if(!L.length){$("#fzB").innerHTML='<p class="muted" style="text-align:center">No fusions for this level yet.</p>';return}
+ if(!FZ.deck.length||FZ.deckLv!==FZ.lv){FZ.deck=shuffle(L.slice());FZ.deckLv=FZ.lv;FZ.dn=0}/* every word once before any repeat */
+ const f=FZ.deck[FZ.dn%FZ.deck.length];const opts=fzOpts(f,L);
+ $("#fzB").innerHTML=`<div class="fzCount">Practice ${Math.min(FZ.dn+1,L.length)}/${L.length} · Streak 🔥 ${FZ.qs||0}</div><div class="fzEq ${f.ks.length>2?"three":""}">${fuseEq(f)}</div><div class="fzQ">What do they make together? 🤔</div>
  <div class="fzOpts">${opts.map((o,k)=>`<button class="fzO" data-k="${k}"><b class="en">${esc(o.m)}</b></button>`).join("")}</div><div class="fzRes" id="fzRes"></div>`;
- $$("#fzB .fzO").forEach(b=>b.onclick=()=>{if(FZ.lock)return;FZ.lock=1;const o=opts[+b.dataset.k],ok=o===f;$$("#fzB .fzO").forEach((x,k)=>{if(opts[k]===f)x.classList.add("ok");else if(x===b)x.classList.add("no")});
-  if(ok){FZ.qs=(FZ.qs||0)+1;sfx.ok&&sfx.ok();addXP(3)}else{FZ.qs=0;sfx.no&&sfx.no()}
-  const r=$("#fzRes");r.innerHTML=`<div class="fzW sm">${esc(f.w)}</div><div class="fzR">${esc(f.r)} · <em>${esc(kana2r(f.r))}</em></div><div class="fzSt">${esc(f.st)}</div><button class="btn shu full" id="fzNq" style="margin-top:10px">Next →</button>`;r.classList.add("on");
-  $("#fzNq").onclick=()=>{FZ.lock=0;fuseQuiz()}})}
+ let lock=0;$$("#fzB .fzO").forEach(b=>b.onclick=()=>{if(lock)return;lock=1;const ok=opts[+b.dataset.k]===f;$$("#fzB .fzO").forEach((x,k)=>{if(opts[k]===f)x.classList.add("ok");else if(x===b)x.classList.add("no")});
+  if(ok){FZ.qs=(FZ.qs||0)+1;sfx.ok&&sfx.ok();addXP(1)}else{FZ.qs=0;sfx.no&&sfx.no()}speakJP(f.r);
+  const r=$("#fzRes");r.innerHTML=`<div class="fzW sm">${esc(f.w)}</div><div class="fzR">${esc(f.r)} · <em>${esc(kana2r(f.r))}</em></div><div class="fzSt">${esc(f.st)}</div><button class="btn shu full" id="fzNq" style="margin-top:10px">${FZ.dn+1>=L.length?"🔁 Start a new round":"Next →"}</button>`;r.classList.add("on");
+  $("#fzNq").onclick=()=>{FZ.dn++;if(FZ.dn>=FZ.deck.length){FZ.deck=[];toast("🎉 You went through all "+L.length+" "+FZ.lv+" fusions!")}fuseQuiz()}})}
+const FZ_PASS=.8;
+function fuseExamHome(){const L=FZ.list,done=L.filter(fzDone).length,ex=(S.fzx||{})[FZ.lv];
+ if(done<L.length){$("#fzB").innerHTML=`<div class="fzLock"><div style="font-size:46px">🔒</div><b>Fuse all ${L.length} ${FZ.lv} words first</b><span>${done}/${L.length} done · ${L.length-done} to go. Open the 🧪 Lab and tap FUSE on each one.</span><button class="btn shu full" id="fzToLab" style="margin-top:12px">🧪 Go to the Lab</button></div>`;
+  $("#fzToLab").onclick=()=>{FZ.mode="lab";FZ.i=Math.max(0,L.findIndex(f=>!fzDone(f)));openFusion()};return}
+ const sizes=[...new Set([20,50,L.length].filter(n=>n<=L.length).concat(L.length<20?[L.length]:[]))].sort((a,b)=>a-b);
+ $("#fzB").innerHTML=`<div class="fzLock"><div style="font-size:46px">🏅</div><b>${FZ.lv} Fusion Exam</b><span>Pick the meaning of each fusion. English choices only, no repeats.<br>Passing score: <b>${Math.round(FZ_PASS*100)}%</b> · Retry as many times as you want until you get 💯</span>
+ ${ex?`<div class="fzBest">Best: <b>${ex.best}%</b> (${ex.score}/${ex.n}) ${ex.perfect?"💯 PERFECT":ex.passed?"✅ PASSED":"❌ not passed yet"}</div>`:""}
+ <div class="fzSizes">${sizes.map(n=>`<button class="btn ${n===sizes[0]?"shu":""} full" data-n="${n}">${n} questions · pass ${Math.ceil(n*FZ_PASS)}/${n}</button>`).join("")}</div></div>`;
+ $$("#fzB .fzSizes button").forEach(b=>b.onclick=()=>fuseExam(+b.dataset.n))}
+function fuseExam(n){const L=FZ.list,qs=shuffle(L.slice()).slice(0,n),need=Math.ceil(n*FZ_PASS);let i=0,ok=0;const wrong=[];
+ const run=()=>{if(i>=qs.length)return fuseExamEnd(n,ok,need,wrong);const f=qs[i],opts=fzOpts(f,L);
+  $("#fzB").innerHTML=`<div class="fzExTop"><span>Q ${i+1}/${n}</span><span>✅ ${ok} · need ${need}</span></div><div class="fzExBar"><i style="width:${i/n*100}%"></i></div>
+  <div class="fzEq ${f.ks.length>2?"three":""}">${fuseEq(f)}</div><div class="fzQ">What do they make together?</div>
+  <div class="fzOpts">${opts.map((o,k)=>`<button class="fzO" data-k="${k}"><b class="en">${esc(o.m)}</b></button>`).join("")}</div><div class="fzRes" id="fzRes"></div>`;
+  let lock=0;$$("#fzB .fzO").forEach(b=>b.onclick=()=>{if(lock)return;lock=1;const good=opts[+b.dataset.k]===f;$$("#fzB .fzO").forEach((x,k)=>{if(opts[k]===f)x.classList.add("ok");else if(x===b)x.classList.add("no")});
+   if(good){ok++;sfx.ok&&sfx.ok()}else{wrong.push(f);sfx.no&&sfx.no()}
+   const r=$("#fzRes");r.innerHTML=`<div class="fzW sm">${esc(f.w)}</div><div class="fzR">${esc(f.r)} · ${esc(f.m)}</div><button class="btn shu full" id="fzNq" style="margin-top:10px">${i+1<n?"Next →":"See result"}</button>`;r.classList.add("on");
+   $("#fzNq").onclick=()=>{i++;run()}})};run()}
+function fuseExamEnd(n,ok,need,wrong){const pct=Math.round(ok/n*100),pass=ok>=need,perfect=ok===n;S.fzx=S.fzx||{};const prev=S.fzx[FZ.lv];
+ if(!prev||pct>prev.best||(pct===prev.best&&n>prev.n))S.fzx[FZ.lv]={best:pct,score:ok,n,passed:pass||!!(prev&&prev.passed),perfect:perfect||!!(prev&&prev.perfect)};else{if(pass)prev.passed=true;if(perfect)prev.perfect=true}
+ addXP(ok*2+(pass?20:0)+(perfect?30:0));save();if(pass){confetti(perfect?120:60);stamp(perfect?"満点":"合格");sfx.win()}
+ $("#fzB").innerHTML=`<div class="fzLock"><div style="font-size:54px">${perfect?"💯":pass?"🏅":"💪"}</div><b>${ok}/${n} · ${pct}%</b><span>${perfect?"PERFECT! Fusion master! 🎉":pass?"PASSED! (needed "+need+"/"+n+") Go for 💯?":"Not yet, needed "+need+"/"+n+". Review and try again, kaya mo yan!"}</span>
+ ${wrong.length?`<div class="fzWrong"><b>Review these (${wrong.length})</b>${wrong.map(f=>`<div><span>${esc(f.w)}</span><em>${esc(f.r)}</em><i>${esc(f.m)}</i></div>`).join("")}</div>`:""}
+ <button class="btn shu full" id="fzRetry" style="margin-top:12px">🔁 Retry (${n} questions)</button><button class="btn full" id="fzBack" style="margin-top:8px">← Exam menu</button></div>`;
+ $("#fzRetry").onclick=()=>fuseExam(n);$("#fzBack").onclick=fuseExamHome}
+
 
 
 /* ================= REAL-LIFE JAPANESE: vocab & phrases by place ================= */

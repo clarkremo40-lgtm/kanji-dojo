@@ -1,13 +1,13 @@
 {
-  "build": 53,
-  "version": "5.3",
+  "build": 54,
+  "version": "5.4",
   "file": "app.html",
-  "size": 840790,
+  "size": 848392,
   "minNative": 6,
   "notes": [
-    "🔊 NEW speaker buttons on questions and answers everywhere: quizzes, lock screen, alarm, grammar test, lessons, JLPT and flashcards. Tap to hear how it's read",
-    "🤫 On \"how do you read this?\" questions the speaker appears after you answer, so it doesn't give away the answer",
-    "🎮 Fixed Kanji Rush game messages (they were being read out loud instead of shown)"
+    "🧪 Kanji Fusion now strictly by level: N5 shows only words made of N5 kanji (and so on). 374 fusions total: N5 45 · N4 90 · N3 101 · N2 55 · N1 83",
+    "🔁 No more repeats: practice goes through every word once before starting again, and choices never repeat",
+    "🏅 NEW Fusion Exam: fuse all words in a level to unlock it, choose 20 / 50 / all questions, 80% passing score shown, retry until 💯, with a review of your mistakes"
   ],
   "native": {
     "build": 14,
