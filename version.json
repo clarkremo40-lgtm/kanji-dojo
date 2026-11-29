@@ -1,13 +1,14 @@
 {
-  "build": 51,
-  "version": "5.1",
+  "build": 52,
+  "version": "5.2",
   "file": "app.html",
-  "size": 780630,
+  "size": 837900,
   "minNative": 6,
   "notes": [
-    "🔧 Fixed wrong furigana on kanji words: 誕生日 = たんじょうび, 四人 = よにん (no more splitting each kanji)",
-    "✅ Checked all 988 sentences in lessons, JLPT and podcast for correct readings",
-    "👆 Tapping a kanji word now shows the whole word with its reading"
+    "🍜 NEW Real-life Japanese: 21 places (restaurant, konbini, supermarket, hospital, body & symptoms, pharmacy, train, bus & taxi, airport, hotel, shopping, bank, post office, city hall, apartment, office, school, directions, emergency, hair salon, phone)",
+    "📖 300 words with memory hooks, 💬 98 phrases (what you say / what you'll hear), 🎭 44 roleplays and a 🎯 quiz for every place",
+    "🧪 Guess the Fusion now shows English-only choices (no more giveaways)",
+    "あ Better rōmaji spacing"
   ],
   "native": {
     "build": 14,
