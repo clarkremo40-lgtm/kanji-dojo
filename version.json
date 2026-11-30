@@ -1,13 +1,14 @@
 {
- "build": 61,
- "version": "6.5",
+ "build": 62,
+ "version": "6.6",
  "file": "app.html",
- "size": 924834,
+ "size": 951696,
  "minNative": 6,
  "notes": [
-  "⚖️ NEW: Look-alikes — ば vs たら vs と vs なら, は vs が, そう vs らしい and more, explained side by side",
-  "🎯 Quick “which one?” check for every set",
-  "📖 Lessons now show “Often confused with → Compare”"
+  "🗣️ NEW: Sound Native — how Japanese people really talk (てる, ちゃう, なきゃ, って…)",
+  "💬 Reactions, sentence endings, softeners & native habits — all with 🔊",
+  "👄 Pronunciation lab, 🎼 pitch accent (箸・橋・端) and 🎧 ear test",
+  "✏️ Fixed some furigana readings (辞書, 大勢, 週末…)"
  ],
  "native": {
   "build": 17,
