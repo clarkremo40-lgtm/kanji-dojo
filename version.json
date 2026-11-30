@@ -1,18 +1,15 @@
 {
- "build": 62,
- "version": "6.6",
+ "build": 63,
+ "version": "6.7",
  "file": "app.html",
  "size": 951696,
  "minNative": 6,
  "notes": [
-  "🗣️ NEW: Sound Native — how Japanese people really talk (てる, ちゃう, なきゃ, って…)",
-  "💬 Reactions, sentence endings, softeners & native habits — all with 🔊",
-  "👄 Pronunciation lab, 🎼 pitch accent (箸・橋・端) and 🎧 ear test",
-  "✏️ Fixed some furigana readings (辞書, 大勢, 週末…)"
+  "🔒 Fixed: Study Time popup no longer appears while you're using Kanji Dojo — only in other apps"
  ],
  "native": {
-  "build": 17,
-  "version": "6.4",
+  "build": 18,
+  "version": "6.7",
   "url": "https://github.com/clarkremo40-lgtm/kanji-dojo/raw/main/KanjiDojo.apk",
   "direct": "https://raw.githubusercontent.com/clarkremo40-lgtm/kanji-dojo/main/KanjiDojo.apk"
  }
