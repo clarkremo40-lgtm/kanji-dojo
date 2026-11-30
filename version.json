@@ -1,13 +1,13 @@
 {
- "build": 60,
- "version": "6.4",
+ "build": 61,
+ "version": "6.5",
  "file": "app.html",
- "size": 881547,
+ "size": 924834,
  "minNative": 6,
  "notes": [
-  "📲 Updates now download INSIDE the app — no browser, no notification to tap",
-  "✅ Install button appears right in Kanji Dojo after download",
-  "🔁 Coming back to the app shows Install right away, no re-download"
+  "⚖️ NEW: Look-alikes — ば vs たら vs と vs なら, は vs が, そう vs らしい and more, explained side by side",
+  "🎯 Quick “which one?” check for every set",
+  "📖 Lessons now show “Often confused with → Compare”"
  ],
  "native": {
   "build": 17,
