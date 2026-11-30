@@ -1,16 +1,18 @@
 {
-  "build": 59,
-  "version": "6.3",
-  "file": "app.html",
-  "size": 878753,
-  "minNative": 6,
-  "notes": [
-    "📵 Study Lock no longer pops up while you're already using Kanji Dojo. It only appears over other apps (TikTok, YouTube, games…), and the next one is scheduled automatically"
-  ],
-  "native": {
-    "build": 16,
-    "version": "6.3",
-    "url": "https://github.com/clarkremo40-lgtm/kanji-dojo/raw/main/KanjiDojo.apk",
-    "direct": "https://raw.githubusercontent.com/clarkremo40-lgtm/kanji-dojo/main/KanjiDojo.apk"
-  }
+ "build": 60,
+ "version": "6.4",
+ "file": "app.html",
+ "size": 881547,
+ "minNative": 6,
+ "notes": [
+  "📲 Updates now download INSIDE the app — no browser, no notification to tap",
+  "✅ Install button appears right in Kanji Dojo after download",
+  "🔁 Coming back to the app shows Install right away, no re-download"
+ ],
+ "native": {
+  "build": 17,
+  "version": "6.4",
+  "url": "https://github.com/clarkremo40-lgtm/kanji-dojo/raw/main/KanjiDojo.apk",
+  "direct": "https://raw.githubusercontent.com/clarkremo40-lgtm/kanji-dojo/main/KanjiDojo.apk"
+ }
 }

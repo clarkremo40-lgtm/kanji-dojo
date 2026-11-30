@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=59,KD_VER="6.3",KD_NATIVE=16;
+var KD_BUILD=60,KD_VER="6.4",KD_NATIVE=17;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -4536,6 +4536,25 @@ async function checkUpdate(manual){if(updBusy)return null;updBusy=true;$("#hUpd"
   if(manual)toast("✅ You're up to date! v"+KD_VER);return"none"}
  catch(e){if(manual)toast("Couldn't reach the update server. Check your internet. ("+String(e.message||e).slice(0,40)+")");return"error"}
  finally{updBusy=false;$("#hUpd").classList.remove("busy")}}
+
+/* ===== in-app APK update (native 17+): hidden download, progress in the app, installer opens from the app ===== */
+function appUpdUI(v,state){const go=$("#updGo"),msg=$("#updMsg"),bw=$("#updBarW"),bar=$("#updBar");const b=v.native.build;
+ const ready=+(localStorage.getItem("kd_dlready")||0)===b;
+ const setInstall=()=>{go.disabled=false;go.textContent="📲 Install update";bw.style.display="block";bar.style.width="100%";
+  msg.innerHTML="✅ Downloaded inside the app. Tap <b>Install update</b>, then <b>Update</b> on Android's confirmation. Your progress stays.";go.onclick=()=>{sfx.pop();native("installnow");go.textContent="Opening installer…";setTimeout(()=>{go.textContent="📲 Install update"},4000)}};
+ if(ready||state==="ready"){setInstall();return}
+ go.textContent="⬇ Update now";msg.textContent="Downloads inside Kanji Dojo (about 370 KB), then installs over your current app. Your progress stays.";
+ go.onclick=()=>{const url=(v.native.direct||"https://raw.githubusercontent.com/"+UPD_REPO+"/main/KanjiDojo.apk")+"?v="+b+"&f=KanjiDojo-"+b+"-"+Date.now()+".apk";
+  try{localStorage.setItem("kd_pendingApk",String(b));localStorage.removeItem("kd_dlready")}catch(e){}native("install/"+url);
+  go.disabled=true;go.textContent="Downloading… ⏳";bw.style.display="block";bar.style.width="5%";let p=5;clearInterval(appUpdUI.t);appUpdUI.t=setInterval(()=>{p=Math.min(92,p+(92-p)*.08);bar.style.width=p+"%"},300);
+  msg.textContent="Downloading inside the app… keep Kanji Dojo open.";
+  clearTimeout(appUpdUI.to);appUpdUI.to=setTimeout(()=>{if(go.disabled){clearInterval(appUpdUI.t);go.disabled=false;go.textContent="🔁 Try again";msg.textContent="It's taking long. Check your internet and tap Try again."}},90000)};
+ window.kdDlDone=ok=>{clearInterval(appUpdUI.t);clearTimeout(appUpdUI.to);if(ok){try{localStorage.setItem("kd_dlready",String(b))}catch(e){}setInstall();go.textContent="Opening installer…";sfx.win&&sfx.win()}
+  else{go.disabled=false;go.textContent="🔁 Try again";bar.style.width="0%";msg.textContent="Download failed. Check your internet and tap Try again."}}}
+/* coming back to the app with a downloaded update: show Install right away (no notification needed) */
+document.addEventListener("visibilitychange",()=>{if(document.hidden||GATE||STUDY||/^#(ring|call)/.test(location.hash))return;const r=+(localStorage.getItem("kd_dlready")||0);
+ if(r&&r>nativeBuild()&&!$("#upd").classList.contains("on"))setTimeout(()=>checkUpdate(false),400)});
+(function(){try{const pend=+(localStorage.getItem("kd_pendingApk")||0);if(pend&&nativeBuild()>=pend){localStorage.removeItem("kd_pendingApk");localStorage.removeItem("kd_dlready");setTimeout(()=>toast("✅ App updated to the latest version!"),1800)}}catch(e){}})();
 $("#hUpd").onclick=()=>{sfx.pop();checkUpdate(true)};
 function showUpd(kind,v,base){if(GATE||STUDY||ringing)return;const u=$("#upd");u.classList.add("on");
  $("#updTitle").textContent=(kind==="app"?"New app version ":"Version ")+(kind==="app"?v.native.version:v.version);
@@ -4543,7 +4562,8 @@ function showUpd(kind,v,base){if(GATE||STUDY||ringing)return;const u=$("#upd");u
  $("#updLater").style.display=kind==="app"?"block":"none";
  const go=$("#updGo"),msg=$("#updMsg");go.disabled=false;
  if(kind==="app"){go.textContent="⬇ Download new app version";msg.textContent="This update changes the app itself, so it installs over your current app. Your progress stays.";
-  if(nativeBuild()>=10){go.textContent="⬇ Update now (in the app)";msg.textContent="Downloads inside the app and installs over your current app. Your progress stays.";
+  if(nativeBuild()>=17){appUpdUI(v);}
+  else if(nativeBuild()>=10){go.textContent="⬇ Update now (in the app)";msg.textContent="Downloads inside the app and installs over your current app. Your progress stays.";
    go.onclick=()=>{const url=(v.native.direct||"https://raw.githubusercontent.com/"+UPD_REPO+"/main/KanjiDojo.apk")+"?v="+v.native.build+"&f=KanjiDojo-"+v.native.build+"-"+Date.now()+".apk";native("install/"+url);
     go.disabled=true;go.textContent="Downloading… ⏳";$("#updBarW").style.display="block";let p=0;const t=setInterval(()=>{p=Math.min(95,p+2);$("#updBar").style.width=p+"%"},400);setTimeout(()=>clearInterval(t),20000);
     msg.innerHTML="Keep Kanji Dojo open. When the download finishes, Android's installer opens by itself: tap <b>Update / Install</b>.<br>First time only: if Android asks, turn on <b>Allow from this source</b> for Kanji Dojo, then go back.<br>If nothing opens, tap the <b>Kanji Dojo update</b> notification.";
