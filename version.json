@@ -1,17 +1,15 @@
 {
-  "build": 58,
-  "version": "6.2",
+  "build": 59,
+  "version": "6.3",
   "file": "app.html",
-  "size": 878722,
+  "size": 878753,
   "minNative": 6,
   "notes": [
-    "📞 NEW Call reminders for your Routine: a full-screen \"incoming call\" when each block starts, ringing with your phone's own ringtone, even when the app is closed",
-    "✅ Answer with On it! / Start, ⏰ snooze 5 minutes, or dismiss",
-    "🔔 Tap the reminders button in Routine to switch: Call → Notification → Off, and preview the call"
+    "📵 Study Lock no longer pops up while you're already using Kanji Dojo. It only appears over other apps (TikTok, YouTube, games…), and the next one is scheduled automatically"
   ],
   "native": {
-    "build": 15,
-    "version": "6.2",
+    "build": 16,
+    "version": "6.3",
     "url": "https://github.com/clarkremo40-lgtm/kanji-dojo/raw/main/KanjiDojo.apk",
     "direct": "https://raw.githubusercontent.com/clarkremo40-lgtm/kanji-dojo/main/KanjiDojo.apk"
   }

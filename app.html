@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=58,KD_VER="6.2",KD_NATIVE=15;
+var KD_BUILD=59,KD_VER="6.3",KD_NATIVE=16;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1099,7 +1099,7 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
         <button class="btn full" id="remTest" style="margin-top:12px">🔔 Send a test reminder</button>
       </div>
       <div data-g="sl" class="card" id="slCard" style="border-color:rgba(122,168,255,.35)">
-        <div class="row"><div class="grow"><b>📵 Study Lock</b><div class="tiny muted" id="slStatus">Every hour, 5 kanji questions pop up over any app. Other apps stay blocked until you finish.</div></div><button class="switch" id="slSwitch"></button></div>
+        <div class="row"><div class="grow"><b>📵 Study Lock</b><div class="tiny muted" id="slStatus">Every hour, 5 kanji questions pop up over other apps (TikTok, YouTube…). Not while you're already studying in Kanji Dojo.</div></div><button class="switch" id="slSwitch"></button></div>
         <div class="row" style="margin-top:12px"><span class="tiny muted grow">Pop up every</span><select id="slInterval"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="90">1.5 hours</option><option value="120">2 hours</option></select></div>
         <div class="tiny muted" style="margin-top:10px">Questions use your current level: <b id="slLv">N5</b> (change it on the Learn tab)</div>
         <div id="slPerms" style="margin-top:12px;display:flex;flex-direction:column;gap:8px"></div>
