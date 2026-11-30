@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=63,KD_VER="6.7",KD_NATIVE=18;
+var KD_BUILD=64,KD_VER="6.8",KD_NATIVE=18;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1002,6 +1002,19 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
 .snEarOpts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.snEarO{border:2px solid #e9e1fb;background:#fff;border-radius:18px;padding:16px 8px;font:inherit;color:#3a2a63;box-shadow:0 4px 0 #d9cff3;display:flex;flex-direction:column;gap:4px}.snEarO b{font-size:21px}.snEarO span{font-size:12px;color:var(--mut)}
 .snEarO.ok{background:#e3fbef;border-color:#3ecf8e;box-shadow:0 4px 0 #9fe5c3}.snEarO.no{background:#ffe8ee;border-color:#ff5c7a;box-shadow:0 4px 0 #ffb3c3}
 .cmpWhy .snP{width:30px;height:30px;font-size:13px;vertical-align:middle}
+
+/* flashcards v2 */
+.fcH h2{margin-bottom:12px}
+.fcLv{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.fcLv button{position:relative;overflow:hidden;border:2px solid #e9e1fb;background:#fff;border-radius:16px;padding:9px 2px 11px;font:inherit;color:#3a2a63;display:flex;flex-direction:column;align-items:center;gap:1px}.fcLv button b{font-size:16px}.fcLv button span{font-size:10.5px;font-weight:800;color:var(--mut)}.fcLv button i{position:absolute;left:0;bottom:0;height:4px;background:linear-gradient(90deg,#3ecf8e,#22a9c9)}
+.fcLv button.on{border-color:transparent;background:linear-gradient(135deg,#7b5cff,#ff5c9a);color:#fff}.fcLv button.on span{color:#fff;opacity:.9}.fcLv button.on i{background:#fff}
+.fcSeg{display:flex;background:#f2edff;border-radius:14px;padding:4px;margin:12px 0}.fcSeg button{flex:1;border:0;background:transparent;border-radius:11px;padding:8px 4px;font:inherit;font-weight:900;font-size:13px;color:#6a55b8}.fcSeg button.on{background:#fff;color:#2d2147;box-shadow:0 2px 8px rgba(91,63,180,.15)}
+.fcRingC{display:flex;align-items:center;gap:14px;background:#fff;border-radius:22px;padding:14px;margin-bottom:14px;box-shadow:0 4px 0 #eee6ff,0 8px 24px rgba(123,92,255,.08)}
+.fcRing{flex:none;width:104px;height:104px;border-radius:50%;background:conic-gradient(#3ecf8e calc(var(--p)*1%),#efe9ff 0);display:grid;place-items:center;position:relative;text-align:center}.fcRing::before{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}.fcRing b,.fcRing span{position:relative}.fcRing b{font-size:24px;color:#2d2147;margin-top:22px;line-height:1}.fcRing span{font-size:10px;font-weight:800;color:var(--mut);margin-top:-22px}
+.fcNums{flex:1;display:grid;gap:6px}.fcNums div{display:flex;align-items:baseline;gap:8px}.fcNums b{font-size:19px;color:#2d2147;min-width:44px;text-align:right}.fcNums span{font-size:12.5px;font-weight:700;color:var(--mut)}
+.fcAll{text-align:center;background:linear-gradient(135deg,#e3fbef,#e6f6ff);border:2px dashed #3ecf8e;border-radius:22px;padding:16px;margin-bottom:12px;color:#1d4d3a}.fcAllE{font-size:44px}.fcAll b{font-size:17px}.fcAll p{font-size:13.5px;line-height:1.5;margin:6px 0 0;color:#2f6a52}
+.fcTop{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-right:44px}.fcTop .cmpBack{margin:0}.fcMode{font-size:11px;font-weight:900;letter-spacing:1px;color:#7b5cff;background:#f2edff;border-radius:99px;padding:6px 10px}.fcMode.r{color:#c27c00;background:#fff5d6}
+.fcCnt{text-align:center;font-size:12.5px;font-weight:800;color:var(--mut);margin-top:6px}
+.fcTag{position:absolute;top:22px;left:50%;transform:translateX(-50%);font-size:10.5px;font-weight:900;letter-spacing:1.5px;color:#e8452c;opacity:.75}
 </style>
 </head>
 <body>
@@ -3617,7 +3630,7 @@ const SENSEI=["Ganbatte! Every kanji you learn is a key to a new door 🔑","Tip
 const DEF={xp:0,streak:0,lastDay:"",days:{},ks:{},gBest:{},hi:0,alarm:{t:"06:30",on:false,lv:0,clears:0,fired:""},lockOpen:false,sound:true,lv:"N5",wIdx:0,alarmsDone:0,writes:0,quizzes:0,unlocks:0};
 let S;
 /* progress safety: every save also writes a backup copy + a daily snapshot; on start, if the main save is missing/broken/suspiciously empty, restore the best backup */
-function kdScore(o){try{return (o.xp||0)+Object.keys(o.ks||{}).length*5+Object.keys(o.gl||{}).length*10}catch(e){return 0}}
+function kdScore(o){try{return (o.xp||0)+Object.keys(o.ks||{}).length*5+Object.keys(o.gl||{}).length*10+Object.keys(o.fk||{}).length*2}catch(e){return 0}}
 function kdParse(k){try{const v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
 let KD_RESTORED=0;
 (function(){const main=kdParse("kanjiDojo"),bak=kdParse("kanjiDojo_bak"),day=kdParse("kanjiDojo_day");const snap=day&&day.s?day.s:null;
@@ -3791,7 +3804,7 @@ function renderHello(){const el=$("#hello");if(!el)return;const h=new Date().get
  const steps=[];try{const d=gapData(S.lv);
   if(d.near.length)steps.push(["⭐","Finish "+d.near.length+" almost-learned","1 more correct answer each",()=>gapPractice(S.lv,d.near)]);
   else if(d.started.length)steps.push(["🌱","Review "+d.started.length+" started items","Get them to ★★★",()=>gapPractice(S.lv,d.started)]);
-  else if(d.fresh.length)steps.push(["🃏","Meet new kanji & words",d.fresh.length+" left in "+S.lv,()=>openFlash()]);
+  else if(d.fresh.length)steps.push(["🃏","Meet new kanji & words",d.fresh.length+" left in "+S.lv,()=>openFlash(S.lv)]);
   if(d.gm.length){const o=d.gm[0];steps.push(["📜","Lesson "+(o.i+1)+": "+o.x.t,"Grammar Dojo · "+S.lv+" · "+d.gm.length+" lessons left",()=>openLesson(S.lv,o.i)])}
   const fl=fzPool().filter(f=>f.lv===S.lv);const fi=fl.findIndex(f=>!fzDone(f));if(fi>=0)steps.push(["🧪","Fuse a new word",(fl.length-fl.filter(fzDone).length)+" fusions left in "+S.lv,()=>{FZ.lv=S.lv;FZ.mode="lab";FZ.i=fi;openFusion()}]);
   if(steps.length<3)steps.push(["🎙️","Listen to a podcast","Natural Japanese at your level",()=>podOpen()]);
@@ -3806,13 +3819,55 @@ function closeSheet(){SHEET++;$("#sheet").classList.remove("on");renderHome()}
 $("#sheetX").onclick=closeSheet;$("#sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
 
 /* flashcards */
-function openFlash(){let deck=shuffle(ITEMS(S.lv).filter(x=>!isM(x))).slice(0,30),i=0,known=0;if(deck.length<10)deck=shuffle(ITEMS(S.lv)).slice(0,30);
- openSheet(`<h2><small>FLASHCARDS · ${S.lv}</small>単語カード</h2><div class="bar"><div id="fcBar"></div></div><div class="fc" id="fc"><div class="inner"><div class="face front"><div class="c" id="fcC"></div><div class="tiny" style="margin-top:14px;opacity:.5">Tap to flip</div></div><div class="face back"><div style="font-size:30px;font-weight:900" id="fcM"></div><div style="font-size:22px;margin-top:10px" id="fcR"></div><div class="fcTrick" id="fcT"></div></div></div></div><div class="row"><button class="btn grow" id="fcAgain">😵 Again</button><button class="btn jade grow" id="fcKnow">😎 Got it</button></div><p class="tiny muted" id="fcN" style="text-align:center;margin-top:10px"></p>`);
+/* ================= FLASHCARDS: per level N5→N1 · known cards hide · review when all memorized ================= */
+let FC_LV=null,FC_T="all";
+const fcKnown=it=>!!(S.fk||{})[it.id];
+function fcPool(l,t){t=t||FC_T;return t==="k"?K[l].slice():t==="w"?V[l].slice():ITEMS(l)}
+function fcStats(l,t){const p=fcPool(l,t),k=p.filter(fcKnown).length;return{tot:p.length,k,left:p.length-k}}
+function openFlash(lv){S.fk=S.fk||{};FC_LV=(typeof lv==="string"&&LEVELS.includes(lv))?lv:(FC_LV||S.lv);
+ const st=fcStats(FC_LV),pct=st.tot?Math.round(st.k/st.tot*100):0,all=st.left===0,tn={all:"kanji & words",k:"kanji",w:"words"}[FC_T];
+ openSheet(`<div class="fcH"><h2><small>FLASHCARDS · 単語カード</small>Memorize ${FC_LV}</h2>
+  <div class="fcLv">${LEVELS.map(l=>{const s=fcStats(l);return`<button data-l="${l}" class="${l===FC_LV?"on":""}"><b>${l}</b><span>${s.left?s.k+"/"+s.tot:"✓ all"}</span><i style="width:${s.tot?s.k/s.tot*100:0}%"></i></button>`}).join("")}</div>
+  <div class="fcSeg">${[["all","All"],["k","漢字 Kanji"],["w","単語 Words"]].map(t=>`<button data-t="${t[0]}" class="${t[0]===FC_T?"on":""}">${t[1]}</button>`).join("")}</div>
+  <div class="fcRingC"><div class="fcRing" style="--p:${pct}"><b>${pct}%</b><span>memorized</span></div>
+   <div class="fcNums"><div><b>${st.k}</b><span>✅ memorized</span></div><div><b>${st.left}</b><span>📚 left to learn</span></div><div><b>${st.tot}</b><span>🗂️ total</span></div></div></div>
+  ${all?`<div class="fcAll"><div class="fcAllE">🎉</div><b>You've memorized all ${st.tot} ${FC_LV} ${tn}!</b><p>Want to check if they're still in your head? Review them all — anything you forgot goes back to your study deck.</p></div>
+   <button class="btn shu full" id="fcRev">🔁 Review all ${st.k} · do you still remember?</button>
+   <button class="btn full" id="fcReset" style="margin-top:10px">↺ Start ${FC_LV} over</button>`
+  :`<button class="btn shu full" id="fcStart">▶ Study · ${st.left} card${st.left>1?"s":""} left</button>
+   <p class="tiny muted" style="text-align:center;margin:8px 0 0">Tap “😎 I know it” and the card won't show again. “😵 Not yet” brings it back in a few cards.</p>
+   ${st.k?`<button class="btn full" id="fcRev" style="margin-top:12px">🔁 Review memorized (${st.k})</button>`:""}`}</div>`);
+ $$(".fcLv button").forEach(b=>b.onclick=()=>{sfx.pop();openFlash(b.dataset.l)});
+ $$(".fcSeg button").forEach(b=>b.onclick=()=>{sfx.pop();FC_T=b.dataset.t;openFlash(FC_LV)});
+ if($("#fcStart"))$("#fcStart").onclick=()=>fcRun("learn");if($("#fcRev"))$("#fcRev").onclick=()=>fcRun("review");
+ if($("#fcReset"))$("#fcReset").onclick=e=>{const b=e.currentTarget;if(!b.dataset.sure){b.dataset.sure=1;b.textContent="Tap again to reset "+FC_LV+" "+tn;return}fcPool(FC_LV).forEach(it=>delete S.fk[it.id]);save();toast("↺ "+FC_LV+" reset — fresh start!");openFlash(FC_LV)}}
+function fcRun(mode){const R=mode==="review";let deck=shuffle(fcPool(FC_LV).filter(it=>R?fcKnown(it):!fcKnown(it)));const total=deck.length;let i=0,known=0,forgot=0,seen=new Set();
+ if(!total){openFlash(FC_LV);return}
+ openSheet(`<div class="fcTop"><button class="cmpBack" id="fcBack">← ${FC_LV} cards</button><span class="fcMode ${R?"r":""}">${R?"🔁 REVIEW":"📚 STUDY"} · ${FC_LV}</span></div>
+  <div class="bar"><div id="fcBar"></div></div><div class="fcCnt" id="fcN"></div>
+  <div class="fc" id="fc"><div class="inner"><div class="face front"><span class="fcTag" id="fcTag"></span><div class="c" id="fcC"></div><div class="tiny" style="margin-top:14px;opacity:.5">Tap to flip</div></div><div class="face back"><div style="font-size:30px;font-weight:900" id="fcM"></div><div style="font-size:22px;margin-top:10px" id="fcR"></div><div class="fcTrick" id="fcT"></div></div></div></div>
+  <div class="row"><button class="btn grow" id="fcAgain">${R?"❌ Forgot":"😵 Not yet"}</button><button class="btn jade grow" id="fcKnow">${R?"✅ Still remember":"😎 I know it"}</button></div>
+  <p class="tiny muted" style="text-align:center;margin-top:10px">${R?"Flip to check yourself, then be honest 😉":"Known cards disappear from your deck for good."}</p>`);
+ $("#fcBack").onclick=()=>openFlash(FC_LV);
  const fc=$("#fc");fc.onclick=()=>{fc.classList.toggle("flip");sfx.pop()};
- function show(){if(i>=deck.length){$("#sheetBody").innerHTML=`<div class="result"><div style="font-size:60px">🎴</div><div class="score">${known}/${deck.length}</div><p class="muted">cards known on first look</p><br><button class="btn shu full" id="fcDone">Finish · +${known*3} XP</button></div>`;addXP(known*3);$("#fcDone").onclick=closeSheet;if(known>deck.length*.7){stamp("優秀");confetti()}return}
-  const k=deck[i];fc.classList.remove("flip");setTimeout(()=>{if(!$("#fcC"))return;$("#fcC").textContent=k.c;$("#fcC").style.fontSize=k.c.length>2?(k.c.length>3?"56px":"72px"):"";$("#fcM").textContent=k.m;$("#fcR").textContent=k.r;const t=trick(k);$("#fcT").innerHTML=t?"💡 "+t:""},150);$("#fcBar").style.width=(i/deck.length*100)+"%";$("#fcN").textContent=`${i+1} / ${deck.length}`}
- $("#fcKnow").onclick=()=>{known++;markK(deck[i].id,true);sfx.ok();i++;show()};
- $("#fcAgain").onclick=()=>{deck.push(deck[i]);sfx.no();i++;show()};show()}
+ function end(){const st=fcStats(FC_LV);addXP(known*2+(R?0:known));
+  if(R){$("#sheetBody").innerHTML=`<div class="result"><div style="font-size:60px">${forgot?"🧠":"💯"}</div><div class="score">${known}/${total}</div><p class="muted">still remembered</p>${forgot?`<p style="margin:10px 0 0">${forgot} card${forgot>1?"s":""} went back to your study deck.</p>`:"<p>Perfect memory! 🏆</p>"}<br>
+    ${forgot?`<button class="btn shu full" id="fcGo">📚 Study the ${forgot} forgotten</button><br><br>`:""}<button class="btn full" id="fcHome">← ${FC_LV} cards</button></div>`;
+   if(!forgot){confetti();sfx.win()}}
+  else{const all=st.left===0;$("#sheetBody").innerHTML=`<div class="result"><div style="font-size:60px">${all?"🎉":"🎴"}</div><div class="score">${known} new</div><p class="muted">${all?`You've memorized ALL ${FC_LV} ${{all:"kanji & words",k:"kanji",w:"words"}[FC_T]}!`:"cards memorized this round"}</p><br>
+    ${all?`<button class="btn shu full" id="fcRv">🔁 Review all · do you still remember?</button><br><br>`:""}<button class="btn full" id="fcHome">← ${FC_LV} cards</button></div>`;
+   if(all){stamp("優秀");confetti();sfx.win()}}
+  if($("#fcGo"))$("#fcGo").onclick=()=>fcRun("learn");if($("#fcRv"))$("#fcRv").onclick=()=>fcRun("review");$("#fcHome").onclick=()=>openFlash(FC_LV)}
+ function show(){if(i>=deck.length){end();return}
+  const k=deck[i];fc.classList.remove("flip");setTimeout(()=>{if(!$("#fcC"))return;$("#fcC").textContent=k.c;$("#fcC").style.fontSize=k.c.length>2?(k.c.length>3?"56px":"72px"):"";$("#fcTag").textContent=k.v?"単語 WORD":"漢字 KANJI";$("#fcM").textContent=k.m;$("#fcR").textContent=k.r;const t=trick(k);$("#fcT").innerHTML=t?"💡 "+t:""},150);
+  const done=R?i:(total-(deck.length-i));$("#fcBar").style.width=(Math.max(0,done)/total*100)+"%";
+  $("#fcN").textContent=R?`${i+1} / ${total}`:`${deck.length-i} left in this round · ${fcStats(FC_LV).k} memorized`}
+ $("#fcKnow").onclick=()=>{const k=deck[i];if(!k)return;S.fk[k.id]=1;if(!seen.has(k.id))known++;seen.add(k.id);markK(k.id,true);sfx.ok();i++;show()};
+ $("#fcAgain").onclick=()=>{const k=deck[i];if(!k)return;sfx.no();
+  if(R){delete S.fk[k.id];forgot++;markK(k.id,false);save()}
+  else{const at=Math.min(deck.length,i+4+Math.floor(Math.random()*3));deck.splice(at,0,k)}
+  i++;show()};
+ show()}
 
 /* quick quiz */
 function openQuiz(qlv){const LV=typeof qlv==="string"?qlv:S.lv;let n=0,ok=0;const N=10;

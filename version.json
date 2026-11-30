@@ -1,11 +1,13 @@
 {
- "build": 63,
- "version": "6.7",
+ "build": 64,
+ "version": "6.8",
  "file": "app.html",
- "size": 951696,
+ "size": 959163,
  "minNative": 6,
  "notes": [
-  "🔒 Fixed: Study Time popup no longer appears while you're using Kanji Dojo — only in other apps"
+  "🃏 NEW Flashcards: pick N5–N1 and kanji / words / all",
+  "😎 Cards you know disappear — only what's left shows up",
+  "🎉 Memorized everything? Review all to check you still remember — forgotten cards go back to your deck"
  ],
  "native": {
   "build": 18,
