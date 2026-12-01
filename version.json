@@ -1,13 +1,13 @@
 {
- "build": 64,
- "version": "6.8",
+ "build": 65,
+ "version": "6.9",
  "file": "app.html",
- "size": 959163,
+ "size": 969191,
  "minNative": 6,
  "notes": [
-  "🃏 NEW Flashcards: pick N5–N1 and kanji / words / all",
-  "😎 Cards you know disappear — only what's left shows up",
-  "🎉 Memorized everything? Review all to check you still remember — forgotten cards go back to your deck"
+  "🔁 NEW Deep Review: review EVERYTHING you've learned in a level (kanji, words, grammar)",
+  "🧠 After each answer: reading, memory trick, related words / kanji inside, grammar examples",
+  "↩️ Missed ones come back at the end and return to your flashcards"
  ],
  "native": {
   "build": 18,
