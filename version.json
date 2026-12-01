@@ -1,13 +1,14 @@
 {
- "build": 65,
- "version": "6.9",
+ "build": 66,
+ "version": "7.0",
  "file": "app.html",
- "size": 969191,
+ "size": 1003181,
  "minNative": 6,
  "notes": [
-  "🔁 NEW Deep Review: review EVERYTHING you've learned in a level (kanji, words, grammar)",
-  "🧠 After each answer: reading, memory trick, related words / kanji inside, grammar examples",
-  "↩️ Missed ones come back at the end and return to your flashcards"
+  "🔀 No more repeated questions: quizzes, mock exams, grammar tests, fusion exam, look-alikes & ear test always give you new ones first",
+  "📖 Endless JLPT reading & listening — new passages and conversations every time",
+  "🧠 NEW Daily Review: spaced repetition (1 day → 3 → 7 → 2 weeks → 1 month)",
+  "➕ 104 new example sentences for N3–N1 vocab"
  ],
  "native": {
   "build": 18,
