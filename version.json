@@ -1,17 +1,17 @@
 {
- "build": 67,
- "version": "7.1",
+ "build": 68,
+ "version": "7.2",
  "file": "app.html",
- "size": 1041335,
+ "size": 1048872,
  "minNative": 6,
  "notes": [
-  "⭐ Premium is here: N5 free forever, N4–N1 + AI voice & podcast with Premium",
-  "🎟️ Monthly ₱149 · Lifetime ₱999 (first-week offer)",
-  "Tap your XP at the top or Progress → Premium"
+  "🔐 Sign in with Google (ready — switches on once the owner finishes setup)",
+  "📲 The app can now receive the Google sign-in and bring you back automatically",
+  "👑 Owner perks can follow the owner's Gmail"
  ],
  "native": {
-  "build": 18,
-  "version": "6.7",
+  "build": 19,
+  "version": "7.2",
   "url": "https://github.com/clarkremo40-lgtm/kanji-dojo/raw/main/KanjiDojo.apk",
   "direct": "https://raw.githubusercontent.com/clarkremo40-lgtm/kanji-dojo/main/KanjiDojo.apk"
  },
