@@ -1,19 +1,19 @@
 {
- "build": 66,
- "version": "7.0",
+ "build": 67,
+ "version": "7.1",
  "file": "app.html",
- "size": 1003181,
+ "size": 1041335,
  "minNative": 6,
  "notes": [
-  "🔀 No more repeated questions: quizzes, mock exams, grammar tests, fusion exam, look-alikes & ear test always give you new ones first",
-  "📖 Endless JLPT reading & listening — new passages and conversations every time",
-  "🧠 NEW Daily Review: spaced repetition (1 day → 3 → 7 → 2 weeks → 1 month)",
-  "➕ 104 new example sentences for N3–N1 vocab"
+  "⭐ Premium is here: N5 free forever, N4–N1 + AI voice & podcast with Premium",
+  "🎟️ Monthly ₱149 · Lifetime ₱999 (first-week offer)",
+  "Tap your XP at the top or Progress → Premium"
  ],
  "native": {
   "build": 18,
   "version": "6.7",
   "url": "https://github.com/clarkremo40-lgtm/kanji-dojo/raw/main/KanjiDojo.apk",
   "direct": "https://raw.githubusercontent.com/clarkremo40-lgtm/kanji-dojo/main/KanjiDojo.apk"
- }
+ },
+ "promo": {}
 }
