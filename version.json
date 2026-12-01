@@ -1,11 +1,12 @@
 {
- "build": 70,
- "version": "7.3.1",
+ "build": 71,
+ "version": "7.4",
  "file": "app.html",
- "size": 1050390,
+ "size": 1050518,
  "minNative": 6,
  "notes": [
-  "👤 Profile: clear 'coming soon' for Google sign-in + one-tap backup meanwhile"
+  "🔐 Sign in with Google is ON — Profile → Continue with Google",
+  "☁️ Your progress and Premium are saved to your Gmail and follow you to any device"
  ],
  "native": {
   "build": 19,
