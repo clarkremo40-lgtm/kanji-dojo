@@ -1,12 +1,12 @@
 {
- "build": 71,
- "version": "7.4",
+ "build": 72,
+ "version": "7.5",
  "file": "app.html",
- "size": 1050518,
+ "size": 1064402,
  "minNative": 6,
  "notes": [
-  "🔐 Sign in with Google is ON — Profile → Continue with Google",
-  "☁️ Your progress and Premium are saved to your Gmail and follow you to any device"
+  "✨ New sign-in screen: animated welcome, email check, password strength, easy reset",
+  "⭐ Clearer Premium: Free vs Monthly vs Lifetime side by side, simple 3-step payment"
  ],
  "native": {
   "build": 19,
