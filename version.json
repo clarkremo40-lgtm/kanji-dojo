@@ -1,12 +1,12 @@
 {
- "build": 72,
- "version": "7.5",
+ "build": 73,
+ "version": "7.6",
  "file": "app.html",
- "size": 1064402,
+ "size": 1060240,
  "minNative": 6,
  "notes": [
-  "✨ New sign-in screen: animated welcome, email check, password strength, easy reset",
-  "⭐ Clearer Premium: Free vs Monthly vs Lifetime side by side, simple 3-step payment"
+  "🐱 Real app icon in the header",
+  "✨ Prettier Google sign-in pages"
  ],
  "native": {
   "build": 19,
