@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=73,KD_VER="7.6",KD_NATIVE=19;
+var KD_BUILD=74,KD_VER="7.7",KD_NATIVE=19;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1109,6 +1109,16 @@ nav button.on .navAv{box-shadow:0 0 0 2px #ff5c7a}
 .pmStep>div{flex:1;min-width:0}.pmStep b{font-size:15px}.pmStep p{margin:4px 0 0;font-size:13px;line-height:1.5;color:#5a4e7a}.pmMini{margin-top:8px;border:0;background:#f2edff;color:#5b3fd6;border-radius:10px;padding:6px 10px;font:inherit;font-weight:800;font-size:12.5px}
 .pmStep .pmDev{margin-top:8px}.pmStep .pmDev .pmMini{margin:0}.pmStep .pmCode{margin-top:8px}
 .appIco{width:36px;height:36px;border-radius:11px;flex:none;box-shadow:0 4px 12px rgba(176,92,255,.35),0 0 0 2px #fff;object-fit:cover}
+
+.prBadge{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;font-family:inherit;border-radius:18px;padding:11px 14px;margin-top:12px;color:#fff;position:relative;overflow:hidden}
+.prBadge>span{font-size:24px;flex:none}.prBadge div{flex:1;min-width:0}.prBadge b{display:block;font-size:13px;letter-spacing:1.2px}.prBadge small{font-size:12px;opacity:.95}.prBadge i{font-style:normal;font-size:20px;font-weight:900}
+.prBadge.prem{background:linear-gradient(135deg,#ffb938,#ff7a59 60%,#ff4d8d);box-shadow:0 8px 20px rgba(255,122,89,.3)}
+.prBadge.life{background:linear-gradient(135deg,#7b5cff,#b05cff 50%,#ff5c9a);box-shadow:0 8px 20px rgba(176,92,255,.3)}
+.prBadge.own{background:linear-gradient(135deg,#2d2147,#7b5cff 60%,#ffb938);box-shadow:0 8px 20px rgba(45,33,71,.3)}
+.prBadge.prem::after,.prBadge.life::after,.prBadge.own::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg);animation:prShine 3.2s ease-in-out infinite}
+@keyframes prShine{0%,60%{left:-60%}100%{left:130%}}
+.prBadge.free{background:#f6f2ff;color:#3a2a63;border:2px dashed #d9cff3}.prBadge.free em{font-style:normal;font-size:12.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff8a5c,#ff4d8d);border-radius:99px;padding:7px 12px}
+.acIco.gold{box-shadow:0 0 0 3px #fff,0 0 0 6px #ffb938}.navAv.gold{box-shadow:0 0 0 2px #ffb938!important}
 </style>
 </head>
 <body>
@@ -3969,7 +3979,7 @@ function promoLeft(){if(!S.born)S.born=Date.now();const g=(window.KD_PROMO||{});
 function fmtLeft(ms){const d=Math.floor(ms/PDAY),h=Math.floor(ms%PDAY/36e5),m=Math.floor(ms%36e5/6e4);return d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m}m`}
 function paywall(what){if(premOK())return false;sfx.pop();openPremium(what);return true}
 function lvGuard(l,what){if(lvOK(l))return true;paywall(what||l+" lessons");return false}
-function premBadge(){const k=premKind(),el=$("#hPrem");if(!el)return;el.textContent=k==="owner"?"👑":k?"⭐":"";el.style.display=k&&(PAY.on||k==="owner")?"":"none";const rt=$("#pmRowT");if(rt)rt.textContent=k==="owner"?"👑 Owner · unlimited · make codes":k==="life"?"♾️ Lifetime · unlimited":k?"Active until "+new Date(licNow().exp).toLocaleDateString():"Unlock N4–N1, AI voice & more"}
+function premBadge(){try{premProfile()}catch(e){}const k=premKind(),el=$("#hPrem");if(!el)return;el.textContent=k==="owner"?"👑":k?"⭐":"";el.style.display=k&&(PAY.on||k==="owner")?"":"none";const rt=$("#pmRowT");if(rt)rt.textContent=k==="owner"?"👑 Owner · unlimited · make codes":k==="life"?"♾️ Lifetime · unlimited":k?"Active until "+new Date(licNow().exp).toLocaleDateString():"Unlock N4–N1, AI voice & more"}
 const PM_ROWS=[["N5 kanji, words &amp; grammar","✓","✓","✓"],["Places · Sound Native · N5 look-alikes","✓","✓","✓"],["N4 → N1 (2,000+ kanji, all grammar)","—","✓","✓"],["JLPT mock tests for every level","N5","✓","✓"],["AI voice chat &amp; tutor","—","✓","✓"],["Kanji Dojo Radio podcast","—","✓","✓"],["Flashcards, review, fusion — all levels","N5","✓","✓"],["Pay once, keep it forever","","—","✓"]];
 let PM_PICK="m";
 function pmActivate(v){v=String(v||"").trim();const out=t=>{const m=$("#pmMsg");if(m){m.textContent=t;m.classList.remove("shake");void m.offsetWidth;m.classList.add("shake")}};if(!v)return;
@@ -5867,8 +5877,16 @@ async function cloudSync(manual){if(!FB_ON()||!acct()||cloudBusy)return;cloudBus
  catch(e){acctStatus(e.message==="SESSION"?"⚠️ Please log in again":"⚠️ Couldn't sync (offline?)");if(e.message==="SESSION"){acctSave(null);renderAcct()}else if(manual)toast("Couldn't sync. Check your internet.")}
  finally{cloudBusy=false}}
 function acctStatus(t){const e=$("#acSt");if(!e)return;const a=acct();e.textContent=t||(a&&a.synced?"✅ Saved "+new Date(a.synced).toLocaleString():"Not synced yet")}
+function premProfile(){const el=$("#acPrem");const k=premKind(),l=licNow();const av=$("#navAv");if(av)av.classList.toggle("gold",!!k);const ic=$("#acCard .acIco");if(ic)ic.classList.toggle("gold",!!k);
+ if(!el)return;let h;
+ if(k==="owner")h=`<button class="prBadge own" id="prB"><span>👑</span><div><b>OWNER</b><small>Unlimited everything</small></div><i>›</i></button>`;
+ else if(k==="life")h=`<button class="prBadge life" id="prB"><span>♾️</span><div><b>PREMIUM · LIFETIME</b><small>Every level, forever</small></div><i>›</i></button>`;
+ else if(k){const d=Math.max(1,Math.floor((l.exp-Date.now())/864e5));h=`<button class="prBadge prem" id="prB"><span>⭐</span><div><b>PREMIUM${k==="trial"?" · TRIAL":" · MONTHLY"}</b><small>Active until ${new Date(l.exp).toLocaleDateString()} · ${d} day${d===1?"":"s"} left</small></div><i>›</i></button>`}
+ else h=`<button class="prBadge free" id="prB"><span>🌱</span><div><b>FREE PLAN</b><small>Upgrade to unlock N4–N1 &amp; AI</small></div><em>Upgrade</em></button>`;
+ el.innerHTML=h;$("#prB").onclick=()=>{sfx.pop();k==="owner"?openOwner():openPremium()}}
 function navAv(){const a=acct(),el=$("#navAv"),t=$("#navAvT");if(!el)return;if(a&&a.pic){el.innerHTML=`<img src="${esc(a.pic)}" alt="" referrerpolicy="no-referrer">`;el.className="navAv on"}else if(a){el.textContent=(a.name||a.email||"?")[0].toUpperCase();el.className="navAv on"}else{el.textContent="👤";el.className="navAv"}if(t)t.textContent=a?"Me":"Sign in"}
-function renderAcct(){navAv();const el=$("#acCard");if(!el)return;const a=acct();
+function renderAcct(){navAv();try{renderAcct0()}catch(e){console.error(e)}const el=$("#acCard");if(el&&!$("#acPrem")){const d=document.createElement("div");d.id="acPrem";el.appendChild(d)}try{premProfile()}catch(e){}}
+function renderAcct0(){const el=$("#acCard");if(!el)return;const a=acct();
  if(!FB_ON()){el.innerHTML=`<div class="row"><div class="acIco">👤</div><div class="grow"><b>Sign in with Gmail <span class="soonPill">SOON</span></b><div class="tiny muted">Online sign-in is being switched on. Until then your progress is safe on this phone — make a backup code to move it to another device.</div></div></div><button class="gBtn soon" id="acG" style="margin-top:12px">${GSVG}<span>Google sign-in · coming soon</span></button><button class="btn shu full" id="acBk" style="margin-top:8px">💾 Back up my progress now</button>`;$("#acG").onclick=()=>toast("⏳ Google sign-in will turn on in an update soon");$("#acBk").onclick=()=>{sfx.pop();openBackup()};return}
  if(a){el.innerHTML=`<div class="row"><div class="acIco on">${a.pic?`<img src="${esc(a.pic)}" alt="" referrerpolicy="no-referrer">`:esc((a.name||a.email)[0].toUpperCase())}</div><div class="grow"><b>${esc(a.name||a.email)}</b>${a.name?`<div class="tiny muted">${a.g?"Google · ":""}${esc(a.email)}</div>`:""}<div class="tiny muted" id="acSt"></div></div></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn shu grow" id="acSync">☁️ Sync now</button><button class="btn" id="acOut" style="flex:none">Log out</button></div>`;
   acctStatus();$("#acSync").onclick=()=>cloudSync(true);$("#acOut").onclick=()=>{if(!confirmTap($("#acOut"),"Tap again to log out"))return;acctSave(null);renderAcct();toast("Logged out. Your progress stays on this phone.")};return}

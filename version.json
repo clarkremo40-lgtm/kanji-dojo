@@ -1,12 +1,12 @@
 {
- "build": 73,
- "version": "7.6",
+ "build": 74,
+ "version": "7.7",
  "file": "app.html",
- "size": 1060240,
+ "size": 1063076,
  "minNative": 6,
  "notes": [
-  "🐱 Real app icon in the header",
-  "✨ Prettier Google sign-in pages"
+  "⭐ Profile now shows your plan: Free, Premium Monthly (days left), Lifetime",
+  "✨ Gold ring on your avatar when you're Premium"
  ],
  "native": {
   "build": 19,
