@@ -1,13 +1,12 @@
 {
- "build": 68,
- "version": "7.2",
+ "build": 69,
+ "version": "7.3",
  "file": "app.html",
- "size": 1048872,
+ "size": 1049939,
  "minNative": 6,
  "notes": [
-  "🔐 Sign in with Google (ready — switches on once the owner finishes setup)",
-  "📲 The app can now receive the Google sign-in and bring you back automatically",
-  "👑 Owner perks can follow the owner's Gmail"
+  "👤 New Profile tab in the menu — sign in with Gmail right at the top",
+  "Your photo/initial shows in the menu once you're signed in"
  ],
  "native": {
   "build": 19,
