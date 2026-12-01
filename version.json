@@ -1,12 +1,11 @@
 {
- "build": 69,
- "version": "7.3",
+ "build": 70,
+ "version": "7.3.1",
  "file": "app.html",
- "size": 1049939,
+ "size": 1050390,
  "minNative": 6,
  "notes": [
-  "👤 New Profile tab in the menu — sign in with Gmail right at the top",
-  "Your photo/initial shows in the menu once you're signed in"
+  "👤 Profile: clear 'coming soon' for Google sign-in + one-tap backup meanwhile"
  ],
  "native": {
   "build": 19,

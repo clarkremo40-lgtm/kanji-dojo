@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=69,KD_VER="7.3",KD_NATIVE=19;
+var KD_BUILD=70,KD_VER="7.3.1",KD_NATIVE=19;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1057,6 +1057,7 @@ input[type=time],select{background:#f7f3ff;color:#3a2a63;border:2px solid #e9e1f
 
 .navAv{display:grid!important;place-items:center;width:26px;height:26px;border-radius:50%;font-family:inherit!important;font-size:15px!important;font-weight:900;background:#efe9ff;overflow:hidden;margin-bottom:1px}.navAv.on{background:linear-gradient(135deg,#ff6fa8,#9b7bff);color:#fff!important}.navAv img{width:100%;height:100%;object-fit:cover}
 nav button.on .navAv{box-shadow:0 0 0 2px #ff5c7a}
+.soonPill{font-size:10px;font-weight:900;letter-spacing:1px;background:#fff1c2;color:#b07a00;border-radius:99px;padding:2px 7px;vertical-align:middle}.gBtn.soon{opacity:.6;filter:grayscale(.3)}
 </style>
 </head>
 <body>
@@ -5796,7 +5797,7 @@ async function cloudSync(manual){if(!FB_ON()||!acct()||cloudBusy)return;cloudBus
 function acctStatus(t){const e=$("#acSt");if(!e)return;const a=acct();e.textContent=t||(a&&a.synced?"✅ Saved "+new Date(a.synced).toLocaleString():"Not synced yet")}
 function navAv(){const a=acct(),el=$("#navAv"),t=$("#navAvT");if(!el)return;if(a&&a.pic){el.innerHTML=`<img src="${esc(a.pic)}" alt="" referrerpolicy="no-referrer">`;el.className="navAv on"}else if(a){el.textContent=(a.name||a.email||"?")[0].toUpperCase();el.className="navAv on"}else{el.textContent="👤";el.className="navAv"}if(t)t.textContent=a?"Me":"Sign in"}
 function renderAcct(){navAv();const el=$("#acCard");if(!el)return;const a=acct();
- if(!FB_ON()){el.innerHTML=`<div class="row"><div class="acIco">👤</div><div class="grow"><b>Sign in with Gmail</b><div class="tiny muted">Save your progress online and use it on any phone or laptop.</div></div></div><button class="gBtn" id="acG" style="margin-top:12px">${GSVG}<span>Continue with Google</span></button>`;$("#acG").onclick=()=>toast("🔧 Google sign-in is almost ready — coming in the next update!");return}
+ if(!FB_ON()){el.innerHTML=`<div class="row"><div class="acIco">👤</div><div class="grow"><b>Sign in with Gmail <span class="soonPill">SOON</span></b><div class="tiny muted">Online sign-in is being switched on. Until then your progress is safe on this phone — make a backup code to move it to another device.</div></div></div><button class="gBtn soon" id="acG" style="margin-top:12px">${GSVG}<span>Google sign-in · coming soon</span></button><button class="btn shu full" id="acBk" style="margin-top:8px">💾 Back up my progress now</button>`;$("#acG").onclick=()=>toast("⏳ Google sign-in will turn on in an update soon");$("#acBk").onclick=()=>{sfx.pop();openBackup()};return}
  if(a){el.innerHTML=`<div class="row"><div class="acIco on">${a.pic?`<img src="${esc(a.pic)}" alt="" referrerpolicy="no-referrer">`:esc((a.name||a.email)[0].toUpperCase())}</div><div class="grow"><b>${esc(a.name||a.email)}</b>${a.name?`<div class="tiny muted">${a.g?"Google · ":""}${esc(a.email)}</div>`:""}<div class="tiny muted" id="acSt"></div></div></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn shu grow" id="acSync">☁️ Sync now</button><button class="btn" id="acOut" style="flex:none">Log out</button></div>`;
   acctStatus();$("#acSync").onclick=()=>cloudSync(true);$("#acOut").onclick=()=>{if(!confirmTap($("#acOut"),"Tap again to log out"))return;acctSave(null);renderAcct();toast("Logged out. Your progress stays on this phone.")};return}
  el.innerHTML=`<div class="row"><div class="acIco">☁️</div><div class="grow"><b>Save your progress online</b><div class="tiny muted">Log in so you never lose your progress, even on a new phone.</div></div></div><button class="gBtn" id="acG" style="margin-top:12px">${GSVG}<span>Continue with Google</span></button><button class="btn full" id="acIn" style="margin-top:8px">✉️ Use email instead</button>`;$("#acIn").onclick=openLogin;$("#acG").onclick=gLoginStart}
