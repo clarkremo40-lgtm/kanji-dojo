@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=74,KD_VER="7.7",KD_NATIVE=19;
+var KD_BUILD=75,KD_VER="7.8",KD_NATIVE=19;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1119,6 +1119,32 @@ nav button.on .navAv{box-shadow:0 0 0 2px #ff5c7a}
 @keyframes prShine{0%,60%{left:-60%}100%{left:130%}}
 .prBadge.free{background:#f6f2ff;color:#3a2a63;border:2px dashed #d9cff3}.prBadge.free em{font-style:normal;font-size:12.5px;font-weight:900;color:#fff;background:linear-gradient(135deg,#ff8a5c,#ff4d8d);border-radius:99px;padding:7px 12px}
 .acIco.gold{box-shadow:0 0 0 3px #fff,0 0 0 6px #ffb938}.navAv.gold{box-shadow:0 0 0 2px #ffb938!important}
+
+/* paywall v3 */
+.pw{margin:-16px -18px -30px;color:#2d2147}
+.pwHero{position:relative;overflow:hidden;padding:44px 22px 20px;text-align:center;color:#fff;border-radius:30px 30px 0 0;background:radial-gradient(120% 90% at 50% 0%,#ff8a5c 0%,#ff4d8d 45%,#7b3cff 100%)}
+.pwRays{position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg,rgba(255,255,255,.09) 0 10deg,transparent 10deg 20deg);animation:pwSpin 40s linear infinite}@keyframes pwSpin{to{transform:rotate(360deg)}}
+.pwK{position:absolute;font-style:normal;font-family:"Shippori Mincho B1",serif;font-weight:900;color:rgba(255,255,255,.2);font-size:calc(24px + var(--i)*5px);left:calc(4% + var(--i)*16%);top:calc(6% + var(--i)*13%);animation:lgUp calc(5s + var(--i)*.6s) ease-in-out infinite;animation-delay:calc(var(--i)*-.8s)}
+.pwCat{position:relative;display:block;margin:0 auto;width:78px;height:78px;border-radius:30px;box-shadow:0 14px 30px rgba(0,0,0,.25),0 0 0 4px rgba(255,255,255,.9);animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+.pwBadge{position:relative;display:inline-block;margin:10px 0 4px;background:#fff;color:#2d2147;font-weight:900;font-style:italic;font-size:20px;letter-spacing:.5px;padding:4px 14px;border-radius:10px;transform:skewX(-8deg);box-shadow:0 6px 0 rgba(0,0,0,.15)}.pwBadge span{color:#ff4d8d}
+#sheetBody .pwHero h2{position:relative;color:#fff!important;font-size:23px;line-height:1.15;margin:6px 0 6px;text-shadow:0 2px 12px rgba(0,0,0,.2)}.pwHero p{position:relative;margin:0;font-size:14px;opacity:.95}
+.pwPlans{display:flex;gap:10px;overflow-x:auto;padding:18px 18px 6px;scroll-snap-type:x mandatory;scrollbar-width:none}.pwPlans::-webkit-scrollbar{display:none}
+.pwP{position:relative;flex:0 0 42%;min-height:122px;scroll-snap-align:center;text-align:left;border:2px solid #ece6f7;background:#f7f5fb;border-radius:22px;padding:14px;font:inherit;color:#2d2147;display:flex;flex-direction:column;gap:2px;transition:all .25s cubic-bezier(.3,1.3,.5,1)}
+.pwP b{font-size:18px}.pwP strong{font-size:22px;font-weight:900}.pwP small{font-size:12px;color:#7a7194}
+.pwDot{position:absolute;top:14px;right:14px;width:24px;height:24px;border-radius:50%;border:3px solid #2d2147;background:#fff}
+.pwP.on{background:linear-gradient(160deg,#ffe27a,#ffc94d);border-color:#f2b82e;transform:translateY(-3px);box-shadow:0 12px 24px rgba(242,184,46,.35)}.pwP.on .pwDot{border-width:7px}
+.pwP.lock{opacity:.55}
+.pwPill{margin-top:auto;align-self:flex-start;font-style:normal;font-size:11.5px;font-weight:900;background:#fff;border-radius:99px;padding:5px 10px;box-shadow:0 2px 6px rgba(0,0,0,.06)}.pwPill.hot{background:#2d2147;color:#ffe27a}
+.pwTimer{margin:8px 18px 0;text-align:center;font-size:12.5px;font-weight:700;color:#c2410c;background:#fff4e6;border-radius:12px;padding:8px}
+.pwBenH{padding:16px 22px 4px;font-size:13px;font-weight:900;letter-spacing:.5px;color:#8a7fae;text-transform:uppercase}
+.pwBen{padding:0 18px 8px}.pwB{display:flex;gap:14px;align-items:flex-start;padding:10px 4px;animation:qIn .35s both;animation-delay:var(--d)}
+.pwB>span{flex:none;width:40px;height:40px;border-radius:50%;background:#2d2147;display:grid;place-items:center;font-size:19px}.pwB b{display:block;font-size:16.5px;line-height:1.25}.pwB small{font-size:13.5px;color:#7a7194;line-height:1.35}
+.pwFoot{position:sticky;bottom:-30px;padding:14px 18px 50px;background:#fff;margin-top:6px;border-radius:24px 24px 0 0;box-shadow:0 -12px 24px rgba(45,33,71,.08)}
+.pwFoot p{font-size:12px;line-height:1.45;color:#5d5578;margin:0 0 10px;font-weight:600}
+.pwCta{width:100%;border:0;border-radius:99px;padding:18px;font:inherit;font-size:18px;font-weight:900;color:#fff;background:#1e1838;box-shadow:0 10px 24px rgba(30,24,56,.3);transition:transform .12s}.pwCta:active{transform:scale(.98)}.pwCta:disabled{background:#cfc8e0;box-shadow:none}
+.pwHave{display:block;margin:10px auto 0;border:0;background:none;color:#7b5cff;font:inherit;font-weight:800;font-size:13.5px}
+.pw .pmCode{margin-top:8px}
 </style>
 </head>
 <body>
@@ -3996,6 +4022,7 @@ function openPremium(what){const k=premKind(),l=licNow(),pr=promoLeft(),pc=pr.ms
    <div class="pmHave"><button id="pmHaveB">🎟️ Enter a new code</button><div class="pmCode" id="pmCodeBox" style="display:none"><input id="pmIn" placeholder="KD-…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn shu" id="pmGo">Activate</button></div><div class="pmMsg" id="pmMsg"></div></div></div>`);
   if($("#pmRenew"))$("#pmRenew").onclick=()=>pmPay(l.type==="month"&&pc?"l":"m");
   $("#pmHaveB").onclick=()=>{$("#pmCodeBox").style.display="flex";$("#pmIn").focus()};$("#pmGo").onclick=()=>pmActivate($("#pmIn").value);return}
+ openPaywall(what);return;
  if(PM_PICK==="l"&&!pc)PM_PICK="m";
  openSheet(`<div class="pm"><div class="pmHero sm"><div class="pmStar">⭐</div><small>KANJI DOJO PREMIUM</small><h2>Learn every level</h2>
    <p class="pmWhy">${what?`🔒 <b>${esc(what)}</b> is part of Premium. `:""}N5 stays free forever.</p></div>
@@ -4012,6 +4039,32 @@ function openPremium(what){const k=premKind(),l=licNow(),pr=promoLeft(),pc=pr.ms
  $$(".pmOpt").forEach(b=>b.onclick=()=>{sfx.pop();sel(b.dataset.p)});sel(PM_PICK);
  $("#pmCta").onclick=()=>{sfx.pop();pmPay(PM_PICK)};
  $("#pmHaveB").onclick=()=>{$("#pmCodeBox").style.display="flex";$("#pmHaveB").style.display="none";$("#pmIn").focus()};$("#pmGo").onclick=()=>pmActivate($("#pmIn").value)}
+const PW_BEN={f:[["🗾","N5 kanji, words & grammar","Everything you need for your first JLPT"],["📍","Places & Sound Native","Real-life Japanese and natural speech"],["🧠","Daily Review & flashcards","Spaced repetition for N5"],["📝","N5 mock test","Practice the real exam format"]],
+ m:[["🔓","N4 → N1 unlocked","All 2,000+ JLPT kanji, every word & grammar lesson"],["📝","JLPT mocks for every level","Endless new reading & listening — never the same test twice"],["🗣️","AI voice chat & tutor","Talk with a Japanese tutor anytime"],["🎙️","Kanji Dojo Radio","Podcasts made for your level"],["⚡","Everything, every level","Flashcards, Deep Review, Fusion, Look-alikes"],["🙌","No commitment","Just don't renew when you're done"]],
+ l:[["♾️","Everything in Monthly — forever","Pay once, never again"],["🔓","N4 → N1 + AI + podcast","Every feature, every level"],["🚀","All future updates","New levels, lessons & features included"],["🏅","Founding member badge","A special ♾️ badge on your profile"],["💸","Best value","Costs less than 7 months of Monthly"]]};
+let PW_SEL="m";
+function openPaywall(what){const pr=promoLeft(),pc=pr.ms>0;if(PW_SEL==="l"&&!pc)PW_SEL="m";const save=Math.round((1-pr.price/(pr.mprice*12))*100);
+ openSheet(`<div class="pw"><div class="pwHero"><div class="pwRays"></div>${["学","道","夢","力","心","字"].map((k,i)=>`<i class="pwK" style="--i:${i}">${k}</i>`).join("")}
+   <img class="pwCat" src="${$(".appIco")?$(".appIco").src:""}" alt=""><div class="pwBadge">PREMIUM<span>+</span></div>
+   <h2>Your all-access pass to Japanese</h2><p>${what?`🔒 ${esc(what)} is in Premium`:"Unlock every level, the AI tutor and every mock test"}</p></div>
+  <div class="pwPlans" id="pwPlans">
+   <button class="pwP" data-p="f"><span class="pwDot"></span><b>Free</b><strong>₱0</strong><small>N5 + extras</small></button>
+   <button class="pwP" data-p="m"><span class="pwDot"></span><b>1 month</b><strong>${PAY.cur}${pr.mprice}</strong><small>≈ ${PAY.cur}${Math.round(pr.mprice/30*10)/10}/day</small><em class="pwPill">Most popular</em></button>
+   <button class="pwP ${pc?"":"lock"}" data-p="l"><span class="pwDot"></span><b>Lifetime</b><strong>${pc?PAY.cur+pr.price:"🔒"}</strong><small>${pc?"pay once":"special offers only"}</small>${pc?`<em class="pwPill hot">Save ${save}%</em>`:""}</button></div>
+  ${pc?`<div class="pwTimer">🔥 ${esc(pr.label)} — Lifetime price ends in <b id="pwT">${fmtLeft(pr.ms)}</b></div>`:""}
+  <div class="pwBenH" id="pwBenH"></div><div class="pwBen" id="pwBen"></div>
+  <div class="pwFoot"><p id="pwFine"></p><button class="pwCta" id="pwCta"></button><button class="pwHave" id="pwHave">🎟️ Already have a code?</button>
+   <div class="pmCode" id="pmCodeBox" style="display:none"><input id="pmIn" placeholder="KD-…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn shu" id="pmGo">Activate</button></div><div class="pmMsg" id="pmMsg"></div></div></div>`);
+ const sel=p=>{if(p==="l"&&!pc){toast("♾️ Lifetime comes back during special offers");return}PW_SEL=p;$$(".pwP").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
+  $("#pwBenH").innerHTML=p==="f"?"What you get for free":p==="m"?"Everything in Free, plus:":"The forever plan includes:";
+  $("#pwBen").innerHTML=PW_BEN[p].map((x,i)=>`<div class="pwB" style="--d:${i*45}ms"><span>${x[0]}</span><div><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div></div>`).join("");
+  $("#pwFine").textContent=p==="f"?"N5 stays free forever. Upgrade any time.":p==="m"?`${PAY.cur}${pr.mprice} for 31 days of Premium. Pay with GCash — no auto-charge, renew only if you want.`:`One payment of ${PAY.cur}${pr.price}. Premium on this account forever — no renewals.`;
+  const c=$("#pwCta");c.disabled=p==="f";c.textContent=p==="f"?"You're on Free 🌱":p==="m"?`Get 1 month for ${PAY.cur}${pr.mprice}`:`Get Lifetime for ${PAY.cur}${pr.price}`};
+ $$(".pwP").forEach(b=>b.onclick=()=>{sfx.pop();sel(b.dataset.p)});sel(PW_SEL);
+ setTimeout(()=>{const on=$(".pwP.on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})},60);
+ $("#pwCta").onclick=()=>{sfx.pop();pmPay(PW_SEL)};
+ $("#pwHave").onclick=()=>{$("#pmCodeBox").style.display="flex";$("#pwHave").style.display="none";$("#pmIn").focus()};$("#pmGo").onclick=()=>pmActivate($("#pmIn").value);
+ if(pc){clearInterval(openPaywall.t);openPaywall.t=setInterval(()=>{const t=$("#pwT");if(!t){clearInterval(openPaywall.t);return}t.textContent=fmtLeft(promoLeft().ms)},30000)}}
 function pmPay(p){const pr=promoLeft(),amt=p==="l"?pr.price:pr.mprice,name=p==="l"?"Lifetime":"Monthly";
  const g=PAY.gcash,c=PAY.contact;
  openSheet(`<div class="pm"><button class="cmpBack" id="pmBack" style="margin-top:40px">← Plans</button>
@@ -4020,7 +4073,7 @@ function pmPay(p){const pr=promoLeft(),amt=p==="l"?pr.price:pr.mprice,name=p==="
   <div class="pmStep"><span>2</span><div><b>Send your receipt</b><p>Screenshot the GCash receipt and send it${c?` to <b class="pmSel">${esc(c)}</b>`:""} together with your Device ID:</p><div class="pmDev"><b>${devId()}</b><button class="pmMini" id="pmCopy">📋 Copy</button></div></div></div>
   <div class="pmStep"><span>3</span><div><b>Paste your code</b><p>You'll receive a code that starts with <b>KD-</b>.</p><div class="pmCode"><input id="pmIn" placeholder="KD-…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn shu" id="pmGo">Activate</button></div><div class="pmMsg" id="pmMsg"></div></div></div>
   <p class="tiny muted" style="text-align:center;margin-top:12px">Premium is saved to your progress and your Gmail account, so it moves with you to a new phone.</p></div>`);
- $("#pmBack").onclick=()=>openPremium();$("#pmGo").onclick=()=>pmActivate($("#pmIn").value);
+ $("#pmBack").onclick=()=>openPaywall();$("#pmGo").onclick=()=>pmActivate($("#pmIn").value);
  $("#pmCopy").onclick=()=>{try{navigator.clipboard.writeText(devId())}catch(e){}toast("📋 Device ID copied")};if($("#pmCpG"))$("#pmCpG").onclick=()=>{try{navigator.clipboard.writeText(g)}catch(e){}toast("📋 GCash number copied")}}
 function openOwner(){const log=(S.olog||[]).slice(-20).reverse();
  openSheet(`<div class="pm"><div class="pmHero own"><div class="pmStar">👑</div><small>OWNER · 作者</small><h2>You made this app</h2><p class="pmWhy">Unlimited everything on this device. Paste your owner key on any phone or laptop to unlock it there too.</p></div>

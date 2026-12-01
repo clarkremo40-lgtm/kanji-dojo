@@ -1,12 +1,11 @@
 {
- "build": 74,
- "version": "7.7",
+ "build": 75,
+ "version": "7.8",
  "file": "app.html",
- "size": 1063076,
+ "size": 1071656,
  "minNative": 6,
  "notes": [
-  "⭐ Profile now shows your plan: Free, Premium Monthly (days left), Lifetime",
-  "✨ Gold ring on your avatar when you're Premium"
+  "⭐ All-new Premium screen: swipe plans, see each plan's benefits, one-tap get"
  ],
  "native": {
   "build": 19,
