@@ -1,11 +1,12 @@
 {
- "build": 78,
- "version": "8.1",
+ "build": 79,
+ "version": "8.2",
  "file": "app.html",
- "size": 1089306,
+ "size": 1095397,
  "minNative": 6,
  "notes": [
-  "🌏 Premium prices in your country's currency (15 regions) — tap to change"
+  "⏰ Add as many alarms as you want",
+  "📅 Pick the days: every day, weekdays, weekends, only Saturday… or just once"
  ],
  "native": {
   "build": 19,
