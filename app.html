@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=76,KD_VER="7.9",KD_NATIVE=19;
+var KD_BUILD=77,KD_VER="8.0",KD_NATIVE=19;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -4018,7 +4018,19 @@ function licMake(type,days,dev){isOwnerKey();const kp=OWNER_KP;if(!kp)throw new 
  const ed=type==="life"?0:Math.ceil((Date.now()+days*PDAY-PEPOCH)/PDAY);m[2]=ed>>8;m[3]=ed&255;const dh=dev?devHash(dev):0;m[4]=dh>>>24;m[5]=(dh>>16)&255;m[6]=(dh>>8)&255;m[7]=dh&255;crypto.getRandomValues(m.subarray(8,12));
  const sig=nacl.sign.detached(m,kp.secretKey);const all=new Uint8Array(76);all.set(m);all.set(sig,12);return"KD-"+b64u.enc(all)}
 function licCheck(l){if(!l||l.err)return l&&l.err||"No code";if(l.dh&&l.dh!==devHash(devId()))return"This code was made for another device";if(l.exp&&nowSafe()>l.exp)return"This code has expired";return""}
-function licNow(){if(!S.lic)return null;const l=licParse(S.lic);return licCheck(l)?null:l}
+/* one code = one person: the first account that activates a code claims it in the cloud; nobody else can use it after that */
+function licId(code){try{const b=b64u.dec(String(code).trim().slice(3)).slice(0,12);return Array.from(b,x=>x.toString(16).padStart(2,"0")).join("")}catch(e){return""}}
+async function licClaim(code,type){const a=acct();if(!a)return"login";let tok;try{tok=await fbToken()}catch(e){return"login"}
+ const base=`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents/codes`,id=licId(code),H={"Content-Type":"application/json",Authorization:"Bearer "+tok};
+ try{const r=await withTO(fetch(`${base}?documentId=${id}`,{method:"POST",headers:H,body:JSON.stringify({fields:{uid:{stringValue:a.uid},email:{stringValue:a.email||""},type:{stringValue:type||""},at:{integerValue:String(Date.now())}}})}),12000,null);
+  if(!r)return"offline";if(r.ok)return"ok";
+  if(r.status===409){const g=await withTO(fetch(`${base}/${id}`,{headers:H}),12000,null);if(!g)return"offline";if(g.ok){const j=await g.json();return j.fields&&j.fields.uid&&j.fields.uid.stringValue===a.uid?"ok":"taken"}return g.status===403||g.status===404?"taken":"offline"}
+  if(r.status===403)return"setup";return"offline"}catch(e){return navigator.onLine===false?"offline":"offline"}}
+/* re-check now and then that this account still owns the code */
+async function licVerify(){try{if(!S.lic||!FB_ON())return;const p=licParse(S.lic);if(!p||p.err||p.dh)return;const a=acct();if(!a||S.licUid!==a.uid)return;
+ if(S.licChk&&Date.now()-S.licChk<864e5)return;const r=await licClaim(S.lic,p.type);if(r==="ok"){S.licChk=Date.now();save()}
+ else if(r==="taken"){delete S.lic;delete S.licUid;save();premEnforce();premBadge();toast("⚠️ This premium code belongs to another account")}}catch(e){}}
+function licNow(){if(!S.lic)return null;const l=licParse(S.lic);if(licCheck(l))return null;if(!l.dh){const a=acct();if(!a||!S.licUid||a.uid!==S.licUid)return null}return l}
 function premOK(){if(isOwner())return !PREV_FREE;if(!PAY.on&&!PREV_FREE)return true;return !!licNow()}
 function premKind(){if(isOwner()&&!PREV_FREE)return"owner";const l=licNow();return l?l.type:null}
 function lvOK(l){return l==="N5"||premOK()}
@@ -4033,7 +4045,17 @@ function pmActivate(v){v=String(v||"").trim();const out=t=>{const m=$("#pmMsg");
  if(/^KDOWNER-/i.test(v)){try{localStorage.setItem("kd_owner",v)}catch(e){}OWNER_KP=null;if(isOwner()){sfx.win();confetti(90);toast("👑 Welcome back!");premBadge();try{renderHome()}catch(e){}openOwner()}else{localStorage.removeItem("kd_owner");OWNER_KP=null;out("❌ This code isn't valid")}return}
  const p=licParse(v),e=licCheck(p);if(e){out("❌ "+e);sfx.no();return}
  const cur=licNow();if(cur&&(cur.type==="life"||(p.type!=="life"&&cur.exp>=p.exp))){out(cur.type==="life"?"✅ You already have Lifetime — nothing to add!":"✅ Your current Premium lasts longer than this code.");return}
- S.lic=p.code;save();sfx.win();confetti(100);stamp("合格");toast("⭐ Premium activated!");premBadge();try{if(S.lvPaid){S.lv=S.lvPaid;delete S.lvPaid;save()}renderHeader();renderHome()}catch(e){}openPremium()}
+ if(!p.dh){if(!FB_ON()){out("❌ Online accounts aren't ready yet — try again later");return}
+  if(!acct()){out("🔐 Sign in first — your code will be locked to your account");setTimeout(()=>{closeSheet();setTimeout(()=>{try{openLogin()}catch(e){}},250)},1400);try{localStorage.setItem("kd_pendcode",p.code)}catch(e){}return}
+  const go=$("#pmGo");if(go){go.disabled=true;go.textContent="⏳"}
+  licClaim(p.code,p.type).then(r=>{if(go){go.disabled=false;go.textContent="Activate"}
+   if(r==="ok"){S.licUid=acct().uid;S.licChk=Date.now();pmDone(p)}
+   else if(r==="taken"){out("❌ This code was already used by another account. Each code works for one person only.");sfx.no()}
+   else if(r==="setup"){out("❌ Code check isn't available right now. Please contact us.")}
+   else if(r==="login"){out("🔐 Please sign in again, then try once more")}
+   else out("📶 No internet — connect and try again")});return}
+ pmDone(p)}
+function pmDone(p){S.lic=p.code;save();sfx.win();confetti(100);stamp("合格");toast("⭐ Premium activated!");premBadge();try{if(S.lvPaid){S.lv=S.lvPaid;delete S.lvPaid;save()}renderHeader();renderHome()}catch(e){}openPremium()}
 function openPremium(what){const k=premKind(),l=licNow(),pr=promoLeft(),pc=pr.ms>0;
  if(k==="owner"){openOwner();return}
  if(k){/* already premium: simple status card */
@@ -4092,7 +4114,7 @@ function pmPay(p){const pr=promoLeft(),amt=p==="l"?pr.price:pr.mprice,name=p==="
   <div class="pmSum"><div><small>YOUR PLAN</small><b>${name}</b></div><em>${PAY.cur}${amt}${p==="l"?"<i>once</i>":"<i>/month</i>"}</em></div>
   <div class="pmStep"><span>1</span><div><b>Pay with GCash</b>${g?`<p>Send <b>${PAY.cur}${amt}</b> to <b class="pmSel">${esc(g)}</b>${PAY.gname?` · ${esc(PAY.gname)}`:""}</p><button class="pmMini" id="pmCpG">📋 Copy number</button>`:`<p>Payment details are coming soon. 🙏</p>`}</div></div>
   <div class="pmStep"><span>2</span><div><b>Send your receipt</b><p>Screenshot the GCash receipt and send it${c?` to <b class="pmSel">${esc(c)}</b>`:""} together with your Device ID:</p><div class="pmDev"><b>${devId()}</b><button class="pmMini" id="pmCopy">📋 Copy</button></div></div></div>
-  <div class="pmStep"><span>3</span><div><b>Paste your code</b><p>You'll receive a code that starts with <b>KD-</b>.</p><div class="pmCode"><input id="pmIn" placeholder="KD-…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn shu" id="pmGo">Activate</button></div><div class="pmMsg" id="pmMsg"></div></div></div>
+  <div class="pmStep"><span>3</span><div><b>Paste your code</b><p>You'll receive a code that starts with <b>KD-</b>. Sign in first — each code locks to <b>one account</b> only.</p><div class="pmCode"><input id="pmIn" placeholder="KD-…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn shu" id="pmGo">Activate</button></div><div class="pmMsg" id="pmMsg"></div></div></div>
   <p class="tiny muted" style="text-align:center;margin-top:12px">Premium is saved to your progress and your Gmail account, so it moves with you to a new phone.</p></div>`);
  $("#pmBack").onclick=()=>openPaywall();$("#pmGo").onclick=()=>pmActivate($("#pmIn").value);
  $("#pmCopy").onclick=()=>{try{navigator.clipboard.writeText(devId())}catch(e){}toast("📋 Device ID copied")};if($("#pmCpG"))$("#pmCpG").onclick=()=>{try{navigator.clipboard.writeText(g)}catch(e){}toast("📋 GCash number copied")}}
@@ -4104,7 +4126,7 @@ function openOwner(){const log=(S.olog||[]).slice(-20).reverse();
   ${isOwnerKey()?`<div class="card ownCard"><div class="lsH">🎟️ Make a premium code</div>
    <div class="ownRow">${[["month","📅 Monthly"],["life","♾️ Lifetime"],["trial","🎁 Trial"]].map((t,i)=>`<button data-t="${t[0]}" class="${i?"":"on"}">${t[1]}</button>`).join("")}</div>
    <div class="ownRow" id="ownLen">${[[1,"1 month"],[3,"3 months"],[6,"6 months"],[12,"12 months"]].map((t,i)=>`<button data-m="${t[0]}" class="${i?"":"on"}">${t[1]}</button>`).join("")}</div>
-   <input id="ownDev" placeholder="Customer Device ID (e.g. 7KQ2-M9XA)" autocapitalize="characters"><input id="ownNote" placeholder="Note: name / GCash ref (only you see this)">
+   <input id="ownDev" placeholder="Device ID (optional — codes lock to 1 account anyway)" autocapitalize="characters"><input id="ownNote" placeholder="Note: name / GCash ref (only you see this)">
    <button class="btn shu full" id="ownMake">✨ Create code</button><div id="ownOut"></div></div>`:""}
   <div class="card ownCard"><div class="lsH">👀 Preview</div><button class="btn full" id="ownPrev">${PREV_FREE?"✅ Back to owner mode":"🙈 Use the app as a free user (this session)"}</button>
    <p class="tiny muted" style="margin:8px 0 0">Paywall for users is <b>${PAY.on?"ON":"OFF (everything free until you turn it on)"}</b>.</p></div>
@@ -6008,7 +6030,7 @@ function premProfile(){const el=$("#acPrem");const k=premKind(),l=licNow();const
  else h=`<button class="prBadge free" id="prB"><span>🌱</span><div><b>FREE PLAN</b><small>Upgrade to unlock N4–N1 &amp; more</small></div><em>Upgrade</em></button>`;
  el.innerHTML=h;$("#prB").onclick=()=>{sfx.pop();k==="owner"?openOwner():openPremium()}}
 function navAv(){const a=acct(),el=$("#navAv"),t=$("#navAvT");if(!el)return;if(a&&a.pic){el.innerHTML=`<img src="${esc(a.pic)}" alt="" referrerpolicy="no-referrer">`;el.className="navAv on"}else if(a){el.textContent=(a.name||a.email||"?")[0].toUpperCase();el.className="navAv on"}else{el.textContent="👤";el.className="navAv"}if(t)t.textContent=a?"Me":"Sign in"}
-function renderAcct(){navAv();try{renderAcct0()}catch(e){console.error(e)}const el=$("#acCard");if(el&&!$("#acPrem")){const d=document.createElement("div");d.id="acPrem";el.appendChild(d)}try{premProfile()}catch(e){}}
+function renderAcct(){try{const pc=localStorage.getItem("kd_pendcode");if(pc&&acct()){localStorage.removeItem("kd_pendcode");setTimeout(()=>{openPremium();setTimeout(()=>{const b=$("#pwHave");if(b)b.click();const i=$("#pmIn");if(i){i.value=pc;$("#pmGo").click()}},350)},700)}}catch(e){}navAv();try{renderAcct0()}catch(e){console.error(e)}const el=$("#acCard");if(el&&!$("#acPrem")){const d=document.createElement("div");d.id="acPrem";el.appendChild(d)}try{premProfile()}catch(e){}}
 function renderAcct0(){const el=$("#acCard");if(!el)return;const a=acct();
  if(!FB_ON()){el.innerHTML=`<div class="row"><div class="acIco">👤</div><div class="grow"><b>Sign in with Gmail <span class="soonPill">SOON</span></b><div class="tiny muted">Online sign-in is being switched on. Until then your progress is safe on this phone — make a backup code to move it to another device.</div></div></div><button class="gBtn soon" id="acG" style="margin-top:12px">${GSVG}<span>Google sign-in · coming soon</span></button><button class="btn shu full" id="acBk" style="margin-top:8px">💾 Back up my progress now</button>`;$("#acG").onclick=()=>toast("⏳ Google sign-in will turn on in an update soon");$("#acBk").onclick=()=>{sfx.pop();openBackup()};return}
  if(a){el.innerHTML=`<div class="row"><div class="acIco on">${a.pic?`<img src="${esc(a.pic)}" alt="" referrerpolicy="no-referrer">`:esc((a.name||a.email)[0].toUpperCase())}</div><div class="grow"><b>${esc(a.name||a.email)}</b>${a.name?`<div class="tiny muted">${a.g?"Google · ":""}${esc(a.email)}</div>`:""}<div class="tiny muted" id="acSt"></div></div></div><div class="row" style="gap:8px;margin-top:12px"><button class="btn shu grow" id="acSync">☁️ Sync now</button><button class="btn" id="acOut" style="flex:none">Log out</button></div>`;
@@ -6997,7 +7019,7 @@ function remTick(){if(GATE||STUDY||window.__KD_ASLEEP||ringing)return;const r=re
    if(m.off){if(RUN.on||$("#sheet").classList.contains("on"))toast(m.t);else remPopup(m,true)}else if(!sesCfg().start&&!sesCfg().done[key]){if(RUN.on)toast(m.t);else remPopup(m,false)}break}}}
 setInterval(()=>{try{sesTick();remTick()}catch(e){}},1000);
 
-try{premInit()}catch(e){console.error(e)}try{gLoginBoot()}catch(e){}checkLevelUp();afterBoot();
+try{premInit()}catch(e){console.error(e)}setTimeout(()=>{try{licVerify()}catch(e){}},4000);try{gLoginBoot()}catch(e){}checkLevelUp();afterBoot();
 try{renderRem();remSync();sesTick()}catch(e){}
 try{if(IS_APK&&nativeBuild()>=11&&!GATE&&!STUDY)setTimeout(()=>native("speak"),3000)}catch(e){}
 try{renderAcct();if(!GATE&&!STUDY&&acct())setTimeout(()=>cloudSync(false),2500)}catch(e){}

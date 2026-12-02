@@ -1,12 +1,11 @@
 {
- "build": 76,
- "version": "7.9",
+ "build": 77,
+ "version": "8.0",
  "file": "app.html",
- "size": 1082080,
+ "size": 1085313,
  "minNative": 6,
  "notes": [
-  "🌐 NEW Translator: English ⇄ 日本語 ⇄ Filipino — free, with furigana, romaji, voice & tap-to-learn words",
-  "✂️ Premium list cleaned up"
+  "🔒 Premium codes now lock to ONE account — sharing a code won't work"
  ],
  "native": {
   "build": 19,
