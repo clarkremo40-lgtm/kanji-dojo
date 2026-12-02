@@ -1,11 +1,11 @@
 {
- "build": 77,
- "version": "8.0",
+ "build": 78,
+ "version": "8.1",
  "file": "app.html",
- "size": 1085313,
+ "size": 1089306,
  "minNative": 6,
  "notes": [
-  "🔒 Premium codes now lock to ONE account — sharing a code won't work"
+  "🌏 Premium prices in your country's currency (15 regions) — tap to change"
  ],
  "native": {
   "build": 19,

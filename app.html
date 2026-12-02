@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=77,KD_VER="8.0",KD_NATIVE=19;
+var KD_BUILD=78,KD_VER="8.1",KD_NATIVE=19;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1165,6 +1165,9 @@ nav button.on .navAv{box-shadow:0 0 0 2px #ff5c7a}
 .trAlt{margin-top:10px;border-top:1px dashed #d8eaf5;padding-top:8px}.trAlt b{display:block;font-size:12px;color:#5a7f95;margin-bottom:6px}.trA{border:0;background:#eef7fd;border-radius:12px;padding:7px 10px;margin:0 6px 6px 0;font:inherit;font-size:14px;color:#1f4d66}
 .trSrc{font-size:11px;color:#9a93b3;margin-top:6px}.trErr{margin-top:12px;text-align:center;background:#fff0f3;color:#c9264a;border-radius:16px;padding:12px;font-weight:800;font-size:13.5px}
 .trHist{margin-top:16px}.trH{display:block;width:100%;text-align:left;border:0;background:#fff;border-radius:14px;padding:10px 12px;margin-top:6px;font:inherit;box-shadow:0 2px 0 #eef4f8}.trH span{display:block;font-size:12.5px;color:#7a7194;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.trH b{display:block;font-size:15px;color:#2d2147;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.pwReg{display:block;margin:6px auto 0;border:0;background:#f4f1fb;color:#5b4b8a;border-radius:99px;padding:7px 14px;font:inherit;font-weight:800;font-size:12.5px}.pwReg u{color:#7b5cff}
+.regMenu{max-height:70vh;overflow:auto}.regMenu>b{display:block;text-align:center;padding:6px 0 8px;font-size:14px}.regMenu button{text-align:left;display:flex;justify-content:space-between}.regMenu button i{font-style:normal;font-size:12px;color:#8a83a3}.regMenu button.on{background:#fff1c2}
 </style>
 </head>
 <body>
@@ -3998,7 +4001,7 @@ function openSRS(){srsSeed();const st=srsStats(),due=srsDue();
  if($("#srsGo"))$("#srsGo").onclick=()=>drRun("SRS",shuffle(due.slice(0,30)).map(it=>({it})))}
 /* ================= PREMIUM: owner key, signed premium codes, paywall (N5 free · N4–N1 + AI = Premium) ================= */
 /* Codes are signed with the owner's private key (Ed25519). The app only has the PUBLIC key, so nobody can fake a code. */
-const PAY={on:false,price:{m:149,l:999},cur:"₱",gcash:"",gname:"",contact:"",promoDays:7};
+const PAY={on:false,price:{m:149,l:999},cur:"₱",gcash:"",gname:"",contact:"",paypal:"",promoDays:7};
 const OWNER_PUB="FDqJgti5ssLbp6oKpDZ83uhMaQ2Rd215_wxAJyy2l4c";
 const PEPOCH=Date.UTC(2024,0,1),PDAY=864e5;
 const b64u={enc:a=>btoa(String.fromCharCode(...a)).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),dec:s=>{s=String(s).replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";const b=atob(s);return Uint8Array.from(b,c=>c.charCodeAt(0))}};
@@ -4034,7 +4037,24 @@ function licNow(){if(!S.lic)return null;const l=licParse(S.lic);if(licCheck(l))r
 function premOK(){if(isOwner())return !PREV_FREE;if(!PAY.on&&!PREV_FREE)return true;return !!licNow()}
 function premKind(){if(isOwner()&&!PREV_FREE)return"owner";const l=licNow();return l?l.type:null}
 function lvOK(l){return l==="N5"||premOK()}
-function promoLeft(){if(!S.born)S.born=Date.now();const g=(window.KD_PROMO||{});let end=S.born+PAY.promoDays*PDAY,label="First-week offer";if(g.until&&Date.parse(g.until)>Date.now()){end=Math.max(end,Date.parse(g.until));label=g.label||label}return{ms:end-Date.now(),label,price:g.lifetime||PAY.price.l,mprice:g.monthly||PAY.price.m}}
+/* ---- prices by country: detected from the phone's time zone / language; user can change it ---- */
+const REG={PH:["🇵🇭","Philippines","PHP",149,999],JP:["🇯🇵","Japan","JPY",680,4800],US:["🇺🇸","United States","USD",4.99,34.99],EU:["🇪🇺","Europe","EUR",4.99,34.99],GB:["🇬🇧","United Kingdom","GBP",3.99,29.99],
+ KR:["🇰🇷","South Korea","KRW",6900,49000],TW:["🇹🇼","Taiwan","TWD",150,990],ID:["🇮🇩","Indonesia","IDR",39000,269000],VN:["🇻🇳","Vietnam","VND",99000,699000],TH:["🇹🇭","Thailand","THB",129,899],
+ MY:["🇲🇾","Malaysia","MYR",14.9,99],SG:["🇸🇬","Singapore","SGD",6.9,46.9],IN:["🇮🇳","India","INR",149,999],AU:["🇦🇺","Australia","AUD",7.99,54.99],CA:["🇨🇦","Canada","CAD",6.99,47.99]};
+const REG_TZ={"Asia/Manila":"PH","Asia/Tokyo":"JP","Asia/Seoul":"KR","Asia/Taipei":"TW","Asia/Jakarta":"ID","Asia/Makassar":"ID","Asia/Jayapura":"ID","Asia/Pontianak":"ID","Asia/Ho_Chi_Minh":"VN","Asia/Saigon":"VN","Asia/Bangkok":"TH","Asia/Kuala_Lumpur":"MY","Asia/Kuching":"MY","Asia/Singapore":"SG","Asia/Kolkata":"IN","Asia/Calcutta":"IN","Europe/London":"GB",
+ "America/Toronto":"CA","America/Vancouver":"CA","America/Edmonton":"CA","America/Winnipeg":"CA","America/Halifax":"CA","America/St_Johns":"CA","America/Regina":"CA"};
+const REG_EU=["DE","FR","ES","IT","NL","BE","AT","IE","PT","FI","GR","LU","SK","SI","EE","LV","LT","MT","CY","HR"];
+function regDetect(){let tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}
+ if(REG_TZ[tz])return REG_TZ[tz];if(/^Australia\//.test(tz))return"AU";if(/^Europe\//.test(tz))return"EU";
+ const lr=((navigator.language||"").split("-")[1]||"").toUpperCase();if(REG[lr])return lr;if(REG_EU.includes(lr))return"EU";if(/^America\//.test(tz))return"US";return"US"}
+function regCode(){const c=S.region;return REG[c]?c:regDetect()}
+function reg(){return REG[regCode()]}
+function fmtP(n){const r=reg(),cur=r[2],z=["JPY","KRW","VND","IDR","TWD"].includes(cur)||Number.isInteger(n)&&cur!=="USD"&&cur!=="EUR"&&cur!=="GBP"&&cur!=="AUD"&&cur!=="CAD"&&cur!=="SGD"&&cur!=="MYR";
+ try{return new Intl.NumberFormat(navigator.language||"en",{style:"currency",currency:cur,currencyDisplay:"narrowSymbol",minimumFractionDigits:z?0:2,maximumFractionDigits:z?0:2}).format(n)}catch(e){return cur+" "+n}}
+function regPick(cb){const box=document.createElement("div");box.className="trMenu regMenu";const cur=regCode();
+ box.innerHTML=`<b>Choose your country</b>`+Object.keys(REG).map(k=>`<button data-c="${k}" class="${k===cur?"on":""}">${REG[k][0]} ${REG[k][1]} <i>${REG[k][2]}</i></button>`).join("");document.body.appendChild(box);
+ box.onclick=e=>{const b=e.target.closest("button");if(b){S.region=b.dataset.c;save();box.remove();cb&&cb()}};setTimeout(()=>document.addEventListener("click",function f(e){if(!box.contains(e.target)){box.remove();document.removeEventListener("click",f)}}),10)}
+function promoLeft(){if(!S.born)S.born=Date.now();const g=(window.KD_PROMO||{});let end=S.born+PAY.promoDays*PDAY,label="First-week offer";if(g.until&&Date.parse(g.until)>Date.now()){end=Math.max(end,Date.parse(g.until));label=g.label||label}const r=reg(),ph=regCode()==="PH";return{ms:end-Date.now(),label,price:ph&&g.lifetime||r[4],mprice:ph&&g.monthly||r[3]}}
 function fmtLeft(ms){const d=Math.floor(ms/PDAY),h=Math.floor(ms%PDAY/36e5),m=Math.floor(ms%36e5/6e4);return d?`${d}d ${h}h`:h?`${h}h ${m}m`:`${m}m`}
 function paywall(what){if(premOK())return false;sfx.pop();openPremium(what);return true}
 function lvGuard(l,what){if(lvOK(l))return true;paywall(what||l+" lessons");return false}
@@ -4084,7 +4104,7 @@ function openPremium(what){const k=premKind(),l=licNow(),pr=promoLeft(),pc=pr.ms
  $("#pmHaveB").onclick=()=>{$("#pmCodeBox").style.display="flex";$("#pmHaveB").style.display="none";$("#pmIn").focus()};$("#pmGo").onclick=()=>pmActivate($("#pmIn").value)}
 const PW_BEN={f:[["🗾","N5 kanji, words & grammar","Everything you need for your first JLPT"],["📍","Places & Sound Native","Real-life Japanese and natural speech"],["🧠","Daily Review & flashcards","Spaced repetition for N5"],["📝","N5 mock test","Practice the real exam format"]],
  m:[["🔓","N4 → N1 unlocked","All 2,000+ JLPT kanji, every word & grammar lesson"],["📝","JLPT mocks for every level","Endless new reading & listening — never the same test twice"],["🎙️","Kanji Dojo Radio","Podcasts made for your level"],["⚡","Everything, every level","Flashcards, Deep Review, Fusion, Look-alikes"],["🙌","No commitment","Just don't renew when you're done"]],
- l:[["♾️","Everything in Monthly — forever","Pay once, never again"],["🔓","N4 → N1 + podcast","Every feature, every level"],["🚀","All future updates","New levels, lessons & features included"],["🏅","Founding member badge","A special ♾️ badge on your profile"],["💸","Best value","Costs less than 7 months of Monthly"]]};
+ l:[["♾️","Everything in Monthly — forever","Pay once, never again"],["🔓","N4 → N1 + podcast","Every feature, every level"],["🚀","All future updates","New levels, lessons & features included"],["🏅","Founding member badge","A special ♾️ badge on your profile"],["💸","Best value","Costs about the same as 7 months of Monthly"]]};
 let PW_SEL="m";
 function openPaywall(what){const pr=promoLeft(),pc=pr.ms>0;if(PW_SEL==="l"&&!pc)PW_SEL="m";const save=Math.round((1-pr.price/(pr.mprice*12))*100);
  openSheet(`<div class="pw"><div class="pwHero"><div class="pwRays"></div>${["学","道","夢","力","心","字"].map((k,i)=>`<i class="pwK" style="--i:${i}">${k}</i>`).join("")}
@@ -4092,8 +4112,9 @@ function openPaywall(what){const pr=promoLeft(),pc=pr.ms>0;if(PW_SEL==="l"&&!pc)
    <h2>Your all-access pass to Japanese</h2><p>${what?`🔒 ${esc(what)} is in Premium`:"Unlock every level, the podcast and every mock test"}</p></div>
   <div class="pwPlans" id="pwPlans">
    <button class="pwP" data-p="f"><span class="pwDot"></span><b>Free</b><strong>₱0</strong><small>N5 + extras</small></button>
-   <button class="pwP" data-p="m"><span class="pwDot"></span><b>1 month</b><strong>${PAY.cur}${pr.mprice}</strong><small>≈ ${PAY.cur}${Math.round(pr.mprice/30*10)/10}/day</small><em class="pwPill">Most popular</em></button>
-   <button class="pwP ${pc?"":"lock"}" data-p="l"><span class="pwDot"></span><b>Lifetime</b><strong>${pc?PAY.cur+pr.price:"🔒"}</strong><small>${pc?"pay once":"special offers only"}</small>${pc?`<em class="pwPill hot">Save ${save}%</em>`:""}</button></div>
+   <button class="pwP" data-p="m"><span class="pwDot"></span><b>1 month</b><strong>${fmtP(pr.mprice)}</strong><small>≈ ${fmtP(Math.round(pr.mprice/30*100)/100)}/day</small><em class="pwPill">Most popular</em></button>
+   <button class="pwP ${pc?"":"lock"}" data-p="l"><span class="pwDot"></span><b>Lifetime</b><strong>${pc?fmtP(pr.price):"🔒"}</strong><small>${pc?"pay once":"special offers only"}</small>${pc?`<em class="pwPill hot">Save ${save}%</em>`:""}</button></div>
+  <button class="pwReg" id="pwReg">${reg()[0]} Prices for ${esc(reg()[1])} · <u>change</u></button>
   ${pc?`<div class="pwTimer">🔥 ${esc(pr.label)} — Lifetime price ends in <b id="pwT">${fmtLeft(pr.ms)}</b></div>`:""}
   <div class="pwBenH" id="pwBenH"></div><div class="pwBen" id="pwBen"></div>
   <div class="pwFoot"><p id="pwFine"></p><button class="pwCta" id="pwCta"></button><button class="pwHave" id="pwHave">🎟️ Already have a code?</button>
@@ -4101,19 +4122,20 @@ function openPaywall(what){const pr=promoLeft(),pc=pr.ms>0;if(PW_SEL==="l"&&!pc)
  const sel=p=>{if(p==="l"&&!pc){toast("♾️ Lifetime comes back during special offers");return}PW_SEL=p;$$(".pwP").forEach(b=>b.classList.toggle("on",b.dataset.p===p));
   $("#pwBenH").innerHTML=p==="f"?"What you get for free":p==="m"?"Everything in Free, plus:":"The forever plan includes:";
   $("#pwBen").innerHTML=PW_BEN[p].map((x,i)=>`<div class="pwB" style="--d:${i*45}ms"><span>${x[0]}</span><div><b>${esc(x[1])}</b><small>${esc(x[2])}</small></div></div>`).join("");
-  $("#pwFine").textContent=p==="f"?"N5 stays free forever. Upgrade any time.":p==="m"?`${PAY.cur}${pr.mprice} for 31 days of Premium. Pay with GCash — no auto-charge, renew only if you want.`:`One payment of ${PAY.cur}${pr.price}. Premium on this account forever — no renewals.`;
-  const c=$("#pwCta");c.disabled=p==="f";c.textContent=p==="f"?"You're on Free 🌱":p==="m"?`Get 1 month for ${PAY.cur}${pr.mprice}`:`Get Lifetime for ${PAY.cur}${pr.price}`};
+  $("#pwFine").textContent=p==="f"?"N5 stays free forever. Upgrade any time.":p==="m"?`${fmtP(pr.mprice)} for 31 days of Premium. ${regCode()==="PH"?"Pay with GCash":"Pay once"} — no auto-charge, renew only if you want.`:`One payment of ${fmtP(pr.price)}. Premium on this account forever — no renewals.`;
+  const c=$("#pwCta");c.disabled=p==="f";c.textContent=p==="f"?"You're on Free 🌱":p==="m"?`Get 1 month for ${fmtP(pr.mprice)}`:`Get Lifetime for ${fmtP(pr.price)}`};
  $$(".pwP").forEach(b=>b.onclick=()=>{sfx.pop();sel(b.dataset.p)});sel(PW_SEL);
  setTimeout(()=>{const on=$(".pwP.on");if(on)on.scrollIntoView({inline:"center",block:"nearest"})},60);
- $("#pwCta").onclick=()=>{sfx.pop();pmPay(PW_SEL)};
+ $("#pwCta").onclick=()=>{sfx.pop();pmPay(PW_SEL)};$("#pwReg").onclick=e=>{e.stopPropagation();regPick(()=>openPaywall(what))};
  $("#pwHave").onclick=()=>{$("#pmCodeBox").style.display="flex";$("#pwHave").style.display="none";$("#pmIn").focus()};$("#pmGo").onclick=()=>pmActivate($("#pmIn").value);
  if(pc){clearInterval(openPaywall.t);openPaywall.t=setInterval(()=>{const t=$("#pwT");if(!t){clearInterval(openPaywall.t);return}t.textContent=fmtLeft(promoLeft().ms)},30000)}}
 function pmPay(p){const pr=promoLeft(),amt=p==="l"?pr.price:pr.mprice,name=p==="l"?"Lifetime":"Monthly";
  const g=PAY.gcash,c=PAY.contact;
  openSheet(`<div class="pm"><button class="cmpBack" id="pmBack" style="margin-top:40px">← Plans</button>
-  <div class="pmSum"><div><small>YOUR PLAN</small><b>${name}</b></div><em>${PAY.cur}${amt}${p==="l"?"<i>once</i>":"<i>/month</i>"}</em></div>
-  <div class="pmStep"><span>1</span><div><b>Pay with GCash</b>${g?`<p>Send <b>${PAY.cur}${amt}</b> to <b class="pmSel">${esc(g)}</b>${PAY.gname?` · ${esc(PAY.gname)}`:""}</p><button class="pmMini" id="pmCpG">📋 Copy number</button>`:`<p>Payment details are coming soon. 🙏</p>`}</div></div>
-  <div class="pmStep"><span>2</span><div><b>Send your receipt</b><p>Screenshot the GCash receipt and send it${c?` to <b class="pmSel">${esc(c)}</b>`:""} together with your Device ID:</p><div class="pmDev"><b>${devId()}</b><button class="pmMini" id="pmCopy">📋 Copy</button></div></div></div>
+  <div class="pmSum"><div><small>YOUR PLAN</small><b>${name}</b></div><em>${fmtP(amt)}${p==="l"?"<i>once</i>":"<i>/month</i>"}</em></div>
+  ${regCode()==="PH"?`<div class="pmStep"><span>1</span><div><b>Pay with GCash</b>${g?`<p>Send <b>${fmtP(amt)}</b> to <b class="pmSel">${esc(g)}</b>${PAY.gname?` · ${esc(PAY.gname)}`:""}</p><button class="pmMini" id="pmCpG">📋 Copy number</button>`:`<p>Payment details are coming soon. 🙏</p>`}</div></div>`
+  :`<div class="pmStep"><span>1</span><div><b>Pay ${fmtP(amt)}</b>${PAY.paypal?`<p>Pay securely with PayPal (card or PayPal balance).</p><a class="pmMini" href="${esc(PAY.paypal)}" target="_blank" rel="noopener">💳 Pay with PayPal</a>`:`<p>International payment (PayPal / card) is coming soon. 🙏</p>`}</div></div>`}
+  <div class="pmStep"><span>2</span><div><b>Send your receipt</b><p>Screenshot the ${regCode()==="PH"?"GCash":"payment"} receipt and send it${c?` to <b class="pmSel">${esc(c)}</b>`:""} together with your Device ID:</p><div class="pmDev"><b>${devId()}</b><button class="pmMini" id="pmCopy">📋 Copy</button></div></div></div>
   <div class="pmStep"><span>3</span><div><b>Paste your code</b><p>You'll receive a code that starts with <b>KD-</b>. Sign in first — each code locks to <b>one account</b> only.</p><div class="pmCode"><input id="pmIn" placeholder="KD-…" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="btn shu" id="pmGo">Activate</button></div><div class="pmMsg" id="pmMsg"></div></div></div>
   <p class="tiny muted" style="text-align:center;margin-top:12px">Premium is saved to your progress and your Gmail account, so it moves with you to a new phone.</p></div>`);
  $("#pmBack").onclick=()=>openPaywall();$("#pmGo").onclick=()=>pmActivate($("#pmIn").value);
