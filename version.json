@@ -1,12 +1,12 @@
 {
- "build": 79,
- "version": "8.2",
+ "build": 80,
+ "version": "8.3",
  "file": "app.html",
- "size": 1095397,
+ "size": 1122652,
  "minNative": 6,
  "notes": [
-  "⏰ Add as many alarms as you want",
-  "📅 Pick the days: every day, weekdays, weekends, only Saturday… or just once"
+  "▶ NEW Dojo Reels: swipe-up funny mini anime scenes with voice & tappable subtitles",
+  "🧭 Simpler menu: Learn · JLPT · Reels · Routine · Profile (Game is in Learn, Radio is in Reels)"
  ],
  "native": {
   "build": 19,

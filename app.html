@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=79,KD_VER="8.2",KD_NATIVE=19;
+var KD_BUILD=80,KD_VER="8.3",KD_NATIVE=19;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1178,6 +1178,40 @@ nav button.on .navAv{box-shadow:0 0 0 2px #ff5c7a}
 .alPre{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}.alPre button{flex:1;border:0;background:#f2edff;color:#5b3fd6;border-radius:12px;padding:9px 4px;font:inherit;font-weight:800;font-size:12.5px}
 .alRep{font-size:13px;font-weight:800;color:#7a7194;margin-top:10px;text-align:center}
 .alLab{display:block;width:100%;box-sizing:border-box;margin-top:12px;border:2px solid #e9e1fb;border-radius:14px;padding:12px;font:inherit;font-size:15px;background:#fff;color:var(--ink9)}
+
+/* dojo reels */
+nav button.navReel i{font-family:inherit;font-size:18px;width:34px;height:26px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#ff4d8d,#7b5cff);color:#fff;margin-bottom:1px}
+body.reelMode header{display:none}
+#v-reels.on{position:fixed;inset:0;z-index:4;background:#0e0a1f;display:block;padding:0;margin:0;max-width:none}
+.rlHead{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(env(safe-area-inset-top) + 12px) 14px 10px;background:linear-gradient(rgba(0,0,0,.45),transparent);pointer-events:none}
+.rlTabs{display:flex;gap:4px;pointer-events:auto}.rlTabs button{border:0;background:none;color:rgba(255,255,255,.65);font:inherit;font-weight:900;font-size:15px;padding:6px 8px;border-bottom:3px solid transparent}.rlTabs button.on{color:#fff;border-color:#fff}
+.rlLv{pointer-events:auto;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font:inherit;font-weight:800;font-size:12.5px;border-radius:99px;padding:7px 12px}
+.rlFeed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;overscroll-behavior:contain}.rlFeed::-webkit-scrollbar{display:none}
+.reel{position:relative;height:100%;min-height:100%;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;color:#fff;background:radial-gradient(120% 70% at 50% 25%,var(--b2,#3a2a63),var(--b1,#140f2a));display:flex;flex-direction:column;align-items:center}
+.rBgE{position:absolute;top:13%;font-size:180px;opacity:.12;filter:blur(1px);animation:rFloat 7s ease-in-out infinite}@keyframes rFloat{50%{transform:translateY(-14px) rotate(4deg)}}
+.rTop{position:absolute;top:calc(env(safe-area-inset-top) + 60px);left:14px;display:flex;gap:6px}.rLv,.rPlace{font-size:11.5px;font-weight:900;background:rgba(0,0,0,.3);border-radius:99px;padding:5px 10px}.rLv{background:#ffcf5c;color:#2d2147}
+.rCast{position:absolute;top:22%;display:flex;gap:26px;justify-content:center;width:100%}
+.rCh{display:flex;flex-direction:column;align-items:center;gap:6px;transition:transform .3s cubic-bezier(.3,1.5,.5,1),opacity .3s;opacity:.55}.rCh span{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;font-size:54px;background:radial-gradient(circle at 35% 30%,#fff,color-mix(in srgb,var(--c) 35%,#fff));box-shadow:0 0 0 4px var(--c),0 14px 30px rgba(0,0,0,.35)}
+.rCh b{font-size:12.5px;background:var(--c);border-radius:99px;padding:3px 10px}
+.rCh.talk{opacity:1;transform:scale(1.14) translateY(-6px)}.reel.playing .rCh.talk span{animation:rTalk .32s ease-in-out infinite alternate}@keyframes rTalk{to{transform:translateY(-4px) scale(1.03)}}
+.rPlay{position:absolute;top:44%;width:74px;height:74px;border-radius:50%;background:rgba(0,0,0,.35);display:none;place-items:center;font-size:30px}.reel.paused .rPlay{display:grid}
+.rSub{position:absolute;left:12px;right:74px;bottom:calc(env(safe-area-inset-bottom) + 112px);background:rgba(10,6,25,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.12);border-radius:22px;padding:12px 14px}
+.rTitle{font-size:12px;font-weight:800;opacity:.75;margin-bottom:6px}.rWho span{font-size:12px;font-weight:900;color:#fff;background:var(--c);border-radius:99px;padding:3px 10px}
+.rJa{font-size:22px;font-weight:800;line-height:1.75;margin-top:6px;min-height:1.75em}.rJa.in{animation:qIn .3s both}.rJa .jw{border-bottom:2px dotted rgba(255,255,255,.45);cursor:pointer}
+.rJa ruby.fu rt,.rQj ruby.fu rt{color:#ffd76a!important}
+.rEn{font-size:13.5px;opacity:.85;margin-top:2px}.noEn .rEn{filter:blur(6px);opacity:.5}
+.rDots{display:flex;gap:4px;margin-top:8px}.rDots i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.2)}.rDots i.on{background:#fff}
+.rRail{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 118px);display:flex;flex-direction:column;gap:14px}
+.rRail button{border:0;background:none;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}.rRail span{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;font-size:23px}.rRail small{font-size:10.5px;font-weight:800}
+.rRail button.on span{background:rgba(255,77,141,.45)}.rRail button.pop span{animation:snPop .45s}
+.reel.ended .rSub::after{content:"🔁 Tap to replay · ⬆ swipe for next";display:block;text-align:center;font-size:11.5px;font-weight:800;opacity:.7;margin-top:8px}
+.rQz,.rYT,.rEmpty{background:radial-gradient(120% 80% at 50% 20%,#7b3cff,#1a1035);justify-content:center}.rYT{background:radial-gradient(120% 80% at 50% 20%,#e62117,#2a0a0a)}
+.rQin,.rYTin{width:86%;max-width:420px;text-align:center}.rQin small,.rYTin small{font-size:11px;font-weight:900;letter-spacing:1.6px;opacity:.85}.rQin h3,.rYTin h3{font-size:24px;margin:6px 0 14px}
+.rQj{font-size:24px;font-weight:800;line-height:1.8;background:rgba(255,255,255,.1);border-radius:18px;padding:12px}
+.rQo{display:grid;gap:8px;margin-top:14px}.rQo button{border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;border-radius:16px;padding:13px;font:inherit;font-weight:800;font-size:14.5px}.rQo .ok{background:#21b889;border-color:#21b889}.rQo .no{background:#e0435f;border-color:#e0435f}
+.rYTi{font-size:60px}.rYTin p{opacity:.9;line-height:1.5;font-size:14px}.rYTb{display:block;width:100%;border:0;background:#fff;color:#c4140c;border-radius:16px;padding:14px;font:inherit;font-weight:900;font-size:15px;margin-top:10px}.rYTl{display:block;width:100%;border:2px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:16px;padding:12px;font:inherit;font-weight:800;margin-top:8px}
+.rHint{margin-top:22px;font-size:12px;font-weight:800;opacity:.65;animation:rFloat 2s ease-in-out infinite}
+.rScr{color:var(--ink9)}.rScL{display:flex;gap:10px;background:#fff;border-radius:18px;padding:10px 12px;margin-top:8px;box-shadow:0 3px 0 #eee6ff}.rScL>span{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;box-shadow:0 0 0 3px var(--c)}.rScL b{font-size:12px;color:#8a7fae}.rScL .cmpJa{font-size:17px;font-weight:800;line-height:1.7}.rScL small{font-size:12.5px;color:var(--mut)}
 </style>
 </head>
 <body>
@@ -1317,6 +1351,7 @@ nav button.on .navAv{box-shadow:0 0 0 2px #ff5c7a}
 
     <!-- ALARM -->
     <section class="view" id="v-jlpt"><div class="card" id="jTrack"></div><div id="jHub"></div></section>
+    <section class="view" id="v-reels"></section>
     <section class="view" id="v-pod"><div id="podB"></div></section>
     <section class="view" id="v-alarm" data-tab="rt">
       <h2><small>ROUTINE &amp; ALARM</small>一日の計画</h2>
@@ -1390,8 +1425,7 @@ nav button.on .navAv{box-shadow:0 0 0 2px #ff5c7a}
   <nav id="nav">
     <button data-v="home" class="on"><i>学</i>Learn</button>
     <button data-v="jlpt"><i>験</i>JLPT</button>
-    <button data-v="pod"><i>聴</i>Podcast</button>
-    <button data-v="game"><i>遊</i>Game</button>
+    <button data-v="reels" class="navReel"><i>▶</i>Reels</button>
     <button data-v="alarm"><i>時</i>Routine</button>
     <button data-v="prog"><i class="navAv" id="navAv">👤</i><span id="navAvT">Profile</span></button>
   </nav>
@@ -5041,7 +5075,7 @@ $("#sSound").onclick=()=>{S.sound=!S.sound;save();renderProg()};
 $("#sReset").onclick=e=>{const b=e.target;if(b.dataset.c){const keep={lockOpen:S.lockOpen,sound:S.sound,music:S.music,phoneLock:S.phoneLock,study:S.study,lv:S.lv,alarm:Object.assign({},DEF.alarm,{t:S.alarm.t,on:S.alarm.on,fired:S.alarm.fired}),alarms:S.alarms,alFired:S.alFired};S=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);save();renderAll();toast("Progress reset");b.dataset.c="";b.textContent="Reset"}else{b.dataset.c=1;b.textContent="Tap again to confirm";setTimeout(()=>{b.dataset.c="";b.textContent="Reset"},3000)}};
 
 /* ================= NAV ================= */
-function go(v){const nv=(v==="write"||v==="gram")?"home":v;$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===nv));if(v==="jlpt")setTimeout(()=>{try{jHome()}catch(e){}},0);if(v==="pod")setTimeout(()=>{try{podHome()}catch(e){}},0);else if(typeof podStop==="function")podStop();$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#main").scrollTop=0;
+function go(v){const nv={write:"home",gram:"home",game:"home",pod:"reels"}[v]||v;if(v!=="reels")try{rlStop()}catch(e){}document.body.classList.toggle("reelMode",v==="reels");if(v==="reels")setTimeout(()=>{try{renderReels()}catch(e){console.error(e)}},0);$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===nv));if(v==="jlpt")setTimeout(()=>{try{jHome()}catch(e){}},0);if(v==="pod")setTimeout(()=>{try{podHome()}catch(e){}},0);else if(typeof podStop==="function")podStop();$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#main").scrollTop=0;
  if(v==="home")renderHome();if(v==="write")requestAnimationFrame(()=>{sizePad();renderWrite()});if(v==="gram")renderGram();if(v==="alarm"){renderAlarm();renderRoutine();keepAwake()}if(v==="prog")renderProg();if(v==="game"){requestAnimationFrame(()=>{if(!RUN.on)runPreview()});musStart()}else musStop();
  if(v!=="game"&&$("#v-game").classList.contains("fs"))setFs(false);
  if(v!=="game"&&RUN.on){RUN.on=false;const st=$("#rStart");st.style.display="flex";st.innerHTML=`<div style="font-size:50px">⏸</div><div style="font-size:24px;font-weight:900">Paused</div><button class="btn shu" id="rGo">Run again</button>`;$("#rGo").onclick=runStart}}
@@ -5598,6 +5632,98 @@ function openTranslator(prefill){sfx.pop();const hist=(()=>{try{return JSON.pars
  $("#trGo").onclick=run;q.onkeydown=e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();run()}};
  $$(".trH").forEach(b=>b.onclick=()=>{const h=hist[+b.dataset.i];q.value=h.q;q.oninput();run()});
  if(prefill){q.value=prefill;q.oninput();run()}else setTimeout(()=>{try{q.focus({preventScroll:true})}catch(e){}},300)}
+/* ================= DOJO REELS: swipe-up mini anime scenes with tappable subtitles ================= */
+const RC={ren:["👦","Ren","#5b8cff"],yuki:["👧","Yuki","#ff6fa8"],neko:["🐱","Neko-sensei","#ffb938"],mom:["👩","Mom","#3ecf8e"],tanaka:["👨‍💼","Tanaka","#7b5cff"],clerk:["🧑‍🍳","Clerk","#ff8a5c"],sensei:["👨‍🏫","Sensei","#22a9c9"],doc:["🧑‍⚕️","Doctor","#22a9c9"],oji:["👴","Old man","#a0785a"]};
+const RBG={cafe:["☕","Café","#3b2416","#8a5a3b"],school:["🏫","Classroom","#1d3557","#457b9d"],home:["🏠","Home","#2b2d42","#6d597a"],street:["🚏","Street","#283618","#606c38"],office:["🏢","Office","#1b263b","#415a77"],shop:["🏪","Konbini","#3d0066","#7b2cbf"],park:["🌸","Park","#5e1f45","#c05299"],station:["🚉","Station","#14213d","#3a506b"],clinic:["🏥","Clinic","#0b3c49","#2a7f62"]};
+const REELS=[
+{id:"r1",lv:"N5",bg:"cafe",t:"Lukewarm, please",l:[["ren","すみません、コーヒーを一つください。","Excuse me, one coffee please."],["clerk","ホットですか、アイスですか。","Hot or iced?"],["ren","えっと…ぬるいのをください。","Um… a lukewarm one, please."],["clerk","ぬるい…？","Lukewarm…?"]]},
+{id:"r2",lv:"N5",bg:"school",t:"The dog ate it",l:[["sensei","宿題はどこですか。","Where is your homework?"],["ren","犬が食べました。","My dog ate it."],["sensei","レンくん、犬はいませんよね？","Ren, you don't have a dog, right?"],["ren","…今日から飼います。","…I'm getting one starting today."]]},
+{id:"r3",lv:"N5",bg:"home",t:"Five more minutes",l:[["mom","起きて！もう八時だよ！","Wake up! It's already eight!"],["yuki","あと五分…。","Five more minutes…"],["mom","それ、三回目だよ。","That's the third time."]]},
+{id:"r4",lv:"N5",bg:"cafe",t:"Diet starts today",l:[["yuki","今日からダイエットします！","I'm starting a diet today!"],["ren","いいね。がんばって。","Nice. Good luck."],["yuki","…でも、ケーキは別です。","…But cake doesn't count."]]},
+{id:"r5",lv:"N5",bg:"street",t:"Umbrella",l:[["yuki","傘、持ってる？","Do you have an umbrella?"],["ren","うん、家にある。","Yeah, it's at home."],["yuki","…それ、意味ないよ。","…That's no use."]]},
+{id:"r6",lv:"N5",bg:"school",t:"How was the test?",l:[["ren","テスト、どうだった？","How was the test?"],["yuki","名前は書けたよ！","I wrote my name!"],["ren","…それだけ？","…That's it?"]]},
+{id:"r7",lv:"N5",bg:"home",t:"Unknown number",l:[["mom","電話、だれから？","Who's calling?"],["ren","知らない番号。","A number I don't know."],["mom","出ないの？","You're not answering?"],["ren","こわいから、出ません。","It's scary, so no."]]},
+{id:"r8",lv:"N5",bg:"park",t:"Lend me money",l:[["ren","お金、貸して。","Lend me some money."],["yuki","いくら？","How much?"],["ren","一万円。","Ten thousand yen."],["yuki","…じゃあね！","…See you!"]]},
+{id:"r9",lv:"N5",bg:"school",t:"Studying every day",l:[["sensei","毎日日本語を勉強していますか。","Do you study Japanese every day?"],["ren","はい！毎日アプリを開きます。","Yes! I open the app every day."],["sensei","開くだけ？","Just open it?"],["ren","…開くだけです。","…Just open it."]]},
+{id:"r10",lv:"N5",bg:"home",t:"I made dinner",l:[["ren","晩ご飯を作りました！","I made dinner!"],["yuki","わあ、何？","Wow, what is it?"],["ren","カップラーメンです。","Cup noodles."],["yuki","それは料理じゃないよ。","That's not cooking."]]},
+{id:"r11",lv:"N5",bg:"shop",t:"It looks good on you",l:[["yuki","この服、高いですね。","These clothes are expensive."],["clerk","でも、とても似合いますよ。","But they look great on you."],["yuki","…じゃあ、買います。","…Okay, I'll buy them."]]},
+{id:"r12",lv:"N5",bg:"street",t:"Directions",l:[["ren","すみません、駅はどこですか。","Excuse me, where is the station?"],["oji","まっすぐ行って、右です。","Go straight, then right."],["ren","ありがとうございます！","Thank you very much!"],["oji","…あ、左だった。","…Oh, it was left."]]},
+{id:"r13",lv:"N5",bg:"home",t:"Cat alarm",l:[["neko","ニャー！ニャー！","Meow! Meow!"],["ren","まだ五時だよ…。","It's only five o'clock…"],["neko","ご飯！","Food!"],["ren","猫がしゃべった！？","The cat talked!?"]]},
+{id:"r14",lv:"N5",bg:"street",t:"I run every morning",l:[["yuki","毎朝走っています。","I run every morning."],["ren","すごい！どこまで？","Amazing! How far?"],["yuki","駅まで。電車に遅れるから。","To the station. Because I'm late for the train."]]},
+{id:"r15",lv:"N4",bg:"office",t:"Plans tomorrow",l:[["tanaka","明日の会議、来られますか。","Can you come to tomorrow's meeting?"],["ren","すみません、明日はちょっと…。","Sorry, tomorrow is a bit…"],["tanaka","何か予定がありますか。","Do you have plans?"],["ren","はい、寝る予定です。","Yes, I plan to sleep."]]},
+{id:"r16",lv:"N4",bg:"park",t:"Movie date",l:[["ren","今度の土曜日、映画を見に行かない？","Want to go see a movie this Saturday?"],["yuki","いいよ！何を見る？","Sure! What should we watch?"],["ren","ホラー映画。","A horror movie."],["yuki","…あ、用事を思い出した。","…Oh, I just remembered I'm busy."]]},
+{id:"r17",lv:"N4",bg:"street",t:"Even the map is lost",l:[["yuki","道に迷っちゃった。","I got lost."],["ren","地図アプリを使えば？","Why not use a map app?"],["yuki","使ってるよ。アプリも迷ってる。","I am. The app is lost too."]]},
+{id:"r18",lv:"N4",bg:"clinic",t:"Headache",l:[["doc","どうしましたか。","What seems to be the problem?"],["ren","頭が痛いんです。","My head hurts."],["doc","いつからですか。","Since when?"],["ren","数学の授業が始まってからです。","Since math class started."]]},
+{id:"r19",lv:"N4",bg:"home",t:"A boring gift",l:[["yuki","これ、つまらないものですが…。","This is just a little something… (lit. a boring thing)"],["ren","ありがとう！…本当につまらない。","Thanks! …It really is boring."],["yuki","ちょっと！","Hey!"]]},
+{id:"r20",lv:"N4",bg:"park",t:"Weather forecast",l:[["ren","天気予報によると、明日は晴れるそうです。","According to the forecast, it'll be sunny tomorrow."],["yuki","よかった！","Great!"],["ren","…でも、それ、先週の予報だった。","…But that was last week's forecast."]]},
+{id:"r21",lv:"N4",bg:"home",t:"Gaming in bed",l:[["mom","早く寝なさい！","Go to bed now!"],["ren","もう少しだけゲームしてもいい？","Can I play games a little longer?"],["mom","だめ。","No."],["ren","じゃあ、ゲームしながら寝ます。","Then I'll sleep while gaming."]]},
+{id:"r22",lv:"N4",bg:"office",t:"Late again",l:[["tanaka","また遅刻ですか。","Late again?"],["ren","電車が遅れたんです。","The train was late."],["tanaka","歩いて来るって言ってましたよね？","Didn't you say you walk here?"],["ren","…足が遅れたんです。","…My legs were late."]]},
+{id:"r23",lv:"N4",bg:"shop",t:"Half price",l:[["yuki","半額だったから、三つも買っちゃった！","It was half price, so I bought three!"],["ren","全部いるの？","Do you need all of them?"],["yuki","いらない。でも、安かった。","No. But they were cheap."]]},
+{id:"r24",lv:"N4",bg:"shop",t:"Need a bag?",l:[["clerk","袋はご利用ですか。","Would you like a bag?"],["ren","いいえ、大丈夫です。","No, I'm fine."],["clerk","…十個もありますけど、本当に大丈夫ですか。","…You have ten items. Are you really sure?"]]},
+{id:"r25",lv:"N3",bg:"office",t:"Deadline",l:[["tanaka","この資料、明日までにまとめてくれる？","Can you put this report together by tomorrow?"],["ren","明日までですか…。","By tomorrow…?"],["tanaka","無理なら、今日まででもいいよ。","If that's too hard, today is fine too."],["ren","…明日までにやります！","…I'll have it done by tomorrow!"]]},
+{id:"r26",lv:"N3",bg:"park",t:"Something to tell you",l:[["ren","ずっと前から言いたかったことがあるんだけど…。","There's something I've wanted to tell you for a long time…"],["yuki","え、何？","Huh, what?"],["ren","歯にのりがついてるよ。","You've got seaweed on your teeth."]]},
+{id:"r27",lv:"N3",bg:"home",t:"Not forgotten",l:[["ren","昨日はごめん。言いすぎた。","Sorry about yesterday. I said too much."],["yuki","もういいよ。気にしてない。","It's fine. I don't mind."],["ren","よかった…。","Phew…"],["yuki","でも、忘れてもいない。","But I haven't forgotten either."]]},
+{id:"r28",lv:"N3",bg:"cafe",t:"If I can make it",l:[["yuki","来週のパーティー、来られそう？","Think you can come to the party next week?"],["ren","行けたら行く。","I'll go if I can."],["yuki","それ、来ない人のセリフだよね。","That's what people say when they're not coming."]]},
+{id:"r29",lv:"N3",bg:"office",t:"Job interview",l:[["tanaka","あなたの短所は何ですか。","What is your weakness?"],["ren","正直すぎるところです。","Being too honest."],["tanaka","それは短所じゃないと思いますが。","I don't think that's a weakness."],["ren","あなたの意見はどうでもいいです。","I don't care what you think."]]},
+{id:"r30",lv:"N3",bg:"home",t:"A unique taste",l:[["yuki","初めて料理してみたんだけど、どう？","I tried cooking for the first time. How is it?"],["ren","…個性的な味だね。","…It's a unique taste."],["yuki","それ、まずいってこと？","You mean it's bad?"],["ren","言ってないよ。思ってるだけ。","I didn't say that. I'm only thinking it."]]},
+{id:"r31",lv:"N3",bg:"station",t:"Last train",l:[["ren","終電、何時だっけ？","What time was the last train?"],["yuki","十二時半。","Twelve thirty."],["ren","今は？","And now?"],["yuki","十二時三十五分。","Twelve thirty-five."],["ren","…タクシー代、貸してくれない？","…Could you lend me taxi money?"]]},
+{id:"r32",lv:"N3",bg:"cafe",t:"New hairstyle",l:[["yuki","新しい髪型、どう？","How's my new hairstyle?"],["ren","まあまあかな。","It's so-so."],["yuki","三時間もかかったのに！","It took three whole hours!"],["ren","…すごく似合ってるよ！","…It looks amazing on you!"]]},
+{id:"r33",lv:"N3",bg:"school",t:"Word of the day",l:[["neko","今日の単語は「眠い」です。","Today's word is “nemui”."],["ren","意味は？","What does it mean?"],["neko","今のわたしです。おやすみ。","It's me right now. Good night."]]},
+{id:"r34",lv:"N4",bg:"station",t:"Which exit?",l:[["yuki","東口で会おうね。","Let's meet at the east exit."],["ren","了解！","Got it!"],["ren","…ところで、東ってどっち？","…By the way, which way is east?"]]},
+{id:"r35",lv:"N5",bg:"cafe",t:"Big appetite",l:[["clerk","ご注文は？","Your order?"],["yuki","ケーキを一つください。","One cake, please."],["clerk","お一つですね。","Just one, right?"],["yuki","…やっぱり、三つください。","…Actually, make it three."]]},
+{id:"r36",lv:"N4",bg:"school",t:"Sleeping in class",l:[["sensei","授業中に寝ないでください。","Please don't sleep during class."],["ren","寝ていません。目を休ませているんです。","I'm not sleeping. I'm resting my eyes."],["sensei","いびきも休ませてください。","Please rest your snoring too."]]}];
+const RYT=[["アニメ 日常会話 日本語字幕","Anime daily conversation (JP subs)"],["anime funny scenes japanese subtitles","Funny anime scenes"],["Crunchyroll clips anime","Official Crunchyroll clips"],["Muse Asia anime","Official Muse Asia anime"],["日本語 アニメ 名シーン","Famous anime scenes"]];
+let RL={lv:"all",tab:"fy",feed:[],obs:null,cur:null,timer:null,slow:false,en:true,seen:0};
+function rlSaved(){S.rlSave=S.rlSave||[];return S.rlSave}
+function rlPool(){const L=RL.lv==="all"?REELS:REELS.filter(r=>r.lv===RL.lv);return L.length?L:REELS}
+function rlMore(n){const out=[];for(let i=0;i<n;i++){RL.seen++;if(RL.seen%7===0){const done=RL.feed.filter(x=>x.r);if(done.length>=3){out.push({quiz:1});continue}}if(RL.seen%11===0){out.push({yt:rnd(RYT)});continue}
+ const pool=rlPool(),recent=RL.feed.slice(-6).map(x=>x.r&&x.r.id);const r=QH.order("reel",pool.filter(x=>!recent.includes(x.id)),x=>x.id)[0]||rnd(pool);QH.add("reel",r.id);out.push({r})}return out}
+function rlCard(it,i){if(it.yt)return`<section class="reel rYT" data-i="${i}"><div class="rYTin"><div class="rYTi">📺</div><small>REAL ANIME PRACTICE</small><h3>Watch real anime on YouTube</h3><p>Turn on Japanese subtitles (CC), pause on a line, then tap 🔍 below to look it up here.</p>
+  <button class="rYTb" data-q="${esc(it.yt[0])}">▶ ${esc(it.yt[1])}</button><button class="rYTl" data-look="1">🔍 Look up a line</button><div class="rHint">Swipe up for more ⬆</div></div></section>`;
+ if(it.quiz){const pool=RL.feed.filter(x=>x.r).map(x=>x.r),r=rnd(pool),ln=rnd(r.l),others=shuffle(REELS.flatMap(x=>x.l).filter(x=>x[2]!==ln[2])).slice(0,2).map(x=>x[2]);it.q={ln,opts:shuffle([ln[2],...others])};
+  return`<section class="reel rQz" data-i="${i}"><div class="rQin"><small>⚡ QUICK CHECK</small><h3>What does this mean?</h3><div class="rQj cmpJa">${jlink(ln[1])}</div><div class="rQo">${it.q.opts.map(o=>`<button data-a="${o===ln[2]?1:0}">${esc(o)}</button>`).join("")}</div><div class="rHint">Swipe up to continue ⬆</div></div></section>`}
+ const r=it.r,bg=RBG[r.bg],who=[...new Set(r.l.map(x=>x[0]))],sv=rlSaved().includes(r.id);
+ return`<section class="reel" data-i="${i}" style="--b1:${bg[2]};--b2:${bg[3]}"><div class="rBgE">${bg[0]}</div><div class="rTop"><span class="rLv">${r.lv}</span><span class="rPlace">${bg[0]} ${bg[1]}</span></div>
+  <div class="rCast">${who.map(w=>`<div class="rCh" data-w="${w}" style="--c:${RC[w][2]}"><span>${RC[w][0]}</span><b>${RC[w][1]}</b></div>`).join("")}</div>
+  <div class="rPlay">▶</div>
+  <div class="rSub"><div class="rTitle">🎬 ${esc(r.t)}</div><div class="rWho"></div><div class="rJa"></div><div class="rEn"></div><div class="rDots">${r.l.map(()=>`<i></i>`).join("")}</div></div>
+  <div class="rRail"><button data-act="like" class="${sv?"on":""}"><span>${sv?"❤️":"🤍"}</span><small>Save</small></button><button data-act="replay"><span>🔁</span><small>Replay</small></button><button data-act="slow"><span>🐢</span><small>Slow</small></button><button data-act="en"><span>💬</span><small>EN</small></button><button data-act="all"><span>📜</span><small>Script</small></button></div></section>`}
+function rlRender(reset){const box=$("#rlFeed");if(!box)return;if(reset){RL.feed=[];RL.seen=0;box.innerHTML="";box.scrollTop=0}
+ const items=RL.tab==="saved"?rlSaved().map(id=>({r:REELS.find(x=>x.id===id)})).filter(x=>x.r):rlMore(reset?6:4);
+ if(RL.tab==="saved"&&!items.length){box.innerHTML=`<section class="reel rEmpty"><div class="rQin"><div style="font-size:54px">🤍</div><h3>No saved reels yet</h3><p>Tap 🤍 on a reel to save it here.</p></div></section>`;return}
+ const start=RL.feed.length;RL.feed.push(...items);box.insertAdjacentHTML("beforeend",items.map((it,k)=>rlCard(it,start+k)).join(""));
+ box.querySelectorAll(".reel:not([data-b])").forEach(el=>{el.dataset.b=1;RL.obs.observe(el);rlBind(el)});
+ try{furiDOM&&box.querySelectorAll(".rQj").forEach(x=>furiDOM(x))}catch(e){}}
+function rlBind(el){const it=RL.feed[+el.dataset.i];
+ if(it&&it.yt){el.querySelector(".rYTb").onclick=e=>{const u="https://www.youtube.com/results?search_query="+encodeURIComponent(e.currentTarget.dataset.q);if(IS_APK)native("open/"+u);else window.open(u,"_blank")};el.querySelector(".rYTl").onclick=()=>openTranslator();return}
+ if(it&&it.quiz){el.querySelectorAll(".rQo button").forEach(b=>b.onclick=()=>{if(el.querySelector(".rQo .ok"))return;el.querySelectorAll(".rQo button").forEach(x=>{if(x.dataset.a==="1")x.classList.add("ok");else if(x===b)x.classList.add("no")});if(b.dataset.a==="1"){sfx.ok();addXP(3)}else sfx.no()});return}
+ if(!it||!it.r)return;
+ el.addEventListener("click",e=>{if(e.target.closest(".rRail,.jw,.rJa"))return;if(RL.cur===el&&RL.timer){rlStop(true)}else rlPlay(el,RL.cur===el&&el.dataset.li?+el.dataset.li:0)});
+ el.querySelectorAll(".rRail button").forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.act,r=it.r;sfx.pop();
+  if(a==="like"){const L=rlSaved(),on=!L.includes(r.id);S.rlSave=on?L.concat(r.id):L.filter(x=>x!==r.id);save();b.classList.toggle("on",on);b.querySelector("span").textContent=on?"❤️":"🤍";if(on){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");toast("❤️ Saved")}}
+  if(a==="replay")rlPlay(el,0);
+  if(a==="slow"){RL.slow=!RL.slow;$$(".rRail [data-act=slow]").forEach(x=>x.classList.toggle("on",RL.slow));toast(RL.slow?"🐢 Slow mode on":"Normal speed");rlPlay(el,0)}
+  if(a==="en"){RL.en=!RL.en;$("#rlFeed").classList.toggle("noEn",!RL.en);$$(".rRail [data-act=en]").forEach(x=>x.classList.toggle("on",!RL.en));toast(RL.en?"English on":"English hidden — challenge mode! 💪")}
+  if(a==="all"){rlStop(true);openSheet(`<div class="rScr"><h2><small>SCRIPT · ${r.lv}</small>🎬 ${esc(r.t)}</h2>${r.l.map(x=>`<div class="rScL"><span style="--c:${RC[x[0]][2]}">${RC[x[0]][0]}</span><div><b>${RC[x[0]][1]}</b><div class="cmpJa">${jlink(x[1])}</div><small>${esc(x[2])}</small></div></div>`).join("")}<p class="tiny muted" style="text-align:center">Tap any word for its meaning</p></div>`)}})}
+function rlShow(el,i){const it=RL.feed[+el.dataset.i],ln=it.r.l[i];el.dataset.li=i;
+ el.querySelectorAll(".rCh").forEach(c=>c.classList.toggle("talk",c.dataset.w===ln[0]));
+ el.querySelector(".rWho").innerHTML=`<span style="--c:${RC[ln[0]][2]}">${RC[ln[0]][0]} ${RC[ln[0]][1]}</span>`;
+ const ja=el.querySelector(".rJa");ja.innerHTML=jlink(ln[1]);ja.classList.remove("in");void ja.offsetWidth;ja.classList.add("in");try{furiDOM(ja)}catch(e){}
+ el.querySelector(".rEn").textContent=ln[2];el.querySelectorAll(".rDots i").forEach((d,k)=>d.classList.toggle("on",k<=i))}
+function rlPlay(el,from){rlStop();const it=RL.feed[+el.dataset.i];if(!it||!it.r)return;RL.cur=el;el.classList.add("playing");let i=from||0;
+ const step=()=>{if(RL.cur!==el)return;if(i>=it.r.l.length){el.classList.remove("playing");el.classList.add("ended");RL.timer=null;return}
+  el.classList.remove("ended");const ln=it.r.l[i];rlShow(el,i);if(canSay())rlSay(ln[1]);const ms=(700+[...ln[1]].length*175)*(RL.slow?1.45:1);i++;RL.timer=setTimeout(step,ms)};step()}
+function rlSay(t){try{if(IS_APK&&nativeBuild()>=11){native("speak?t="+encodeURIComponent(t));return}if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=RL.slow?.62:.9;speechSynthesis.speak(u)}catch(e){}}
+function rlStop(paused){clearTimeout(RL.timer);RL.timer=null;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(RL.cur){RL.cur.classList.remove("playing");if(paused)RL.cur.classList.add("paused")}}
+function renderReels(){const v=$("#v-reels");if(!v.dataset.ok){v.dataset.ok=1;
+  v.innerHTML=`<div class="rlHead"><div class="rlTabs"><button data-t="fy" class="on">For you</button><button data-t="saved">❤️ Saved</button><button data-t="radio">🎙️ Radio</button></div>
+   <button class="rlLv" id="rlLv">All levels ▾</button></div><div class="rlFeed" id="rlFeed"></div>`;
+  RL.obs=new IntersectionObserver(es=>es.forEach(e=>{const el=e.target;if(e.isIntersecting&&e.intersectionRatio>.6){el.classList.remove("paused");const it=RL.feed[+el.dataset.i];if(it&&it.r)rlPlay(el,0);else rlStop();
+   if(+el.dataset.i>=RL.feed.length-2&&RL.tab==="fy")rlRender(false)}else if(RL.cur===el&&!e.isIntersecting){rlStop()}}),{root:$("#rlFeed"),threshold:[0,.6,1]});
+  $$(".rlTabs button").forEach(b=>b.onclick=()=>{sfx.pop();if(b.dataset.t==="radio"){rlStop();go("pod");return}RL.tab=b.dataset.t;$$(".rlTabs button").forEach(x=>x.classList.toggle("on",x===b));rlStop();rlRender(true)});
+  $("#rlLv").onclick=()=>{const opts=["all","N5","N4","N3"];RL.lv=opts[(opts.indexOf(RL.lv)+1)%opts.length];$("#rlLv").textContent=(RL.lv==="all"?"All levels":RL.lv)+" ▾";sfx.pop();rlStop();rlRender(true)};
+  rlRender(true)}
+ else{const el=RL.cur||$("#rlFeed .reel");if(el&&RL.feed[+el.dataset.i]&&RL.feed[+el.dataset.i].r)rlPlay(el,0)}}
 function openNative(){sfx.pop();
  openSheet(`<div class="sn"><div class="snHero"><div class="snHeroW">${[0,1,2,3,4].map(i=>`<i style="--i:${i}"></i>`).join("")}</div><small>SOUND NATIVE · ネイティブっぽく</small><h2>Talk like a real Japanese</h2><p>How people actually speak — casual forms, reactions, natural endings — plus a pronunciation lab. Tap 🔊 on anything.</p></div>
   <div class="snTabs" id="snTabs">${SN_TABS.map(t=>`<button data-t="${t[0]}" class="${t[0]===SN_TAB?"on":""}"><span>${t[1]}</span>${t[2]}</button>`).join("")}</div><div id="snBody"></div></div>`);
@@ -6630,8 +6756,9 @@ const TOUR=[
  
  {s:"#v-home .tlGrid",v:"home",t:"📚 Ways to learn",b:"Flashcards, Quick Quiz, Grammar Dojo (145 lessons), Writing practice, the Lock Screen quiz and Kanji Rush. Tip: tap any underlined word to see its meaning and a memory trick."},
  {s:'nav button[data-v="jlpt"]',t:"験 JLPT",b:"Real-format JLPT mock tests from N5 to N1 with a timer, listening, scoring like the real exam, a review mode for your mistakes and a certificate when you pass."},
- {s:'nav button[data-v="pod"]',t:"聴 Podcast",b:"Natural Japanese conversations for your level with a live transcript, tap-to-translate and English. It keeps playing in the background, plus links to great free podcasts."},
- {s:'nav button[data-v="game"]',t:"遊 Game",b:"Kanji Rush: a runner game where you answer kanji to keep going. Learning that feels like playing!"},
+ {s:'nav button[data-v="reels"]',t:"▶ Reels",b:"Dojo Reels: swipe up through funny mini anime scenes. Every word in the subtitles is tappable, ❤️ save your favorites, 🐢 slow mode, and a 🎙️ Radio tab for the podcast."},
+ {s:'nav button[data-v="reels"]',t:"🎙️ Radio",b:"Natural Japanese conversations for your level with a live transcript, tap-to-translate and English. It keeps playing in the background, plus links to great free podcasts."},
+ 
  {s:'nav button[data-v="alarm"]',t:"時 Routine",b:"Plan your day with the Routine Checker, set the Kanji Alarm (answer 10 questions to stop it), study reminders, and Study Lock that pops up quizzes over other apps."},
  {s:'nav button[data-v="prog"]',t:"👤 Profile",b:"Sign in with Gmail here to save your progress online. Your rank, streak, stats, Premium and settings are here too."},
  {s:"#hUpd",t:"🔄 Updates",b:"Tap to check for new features. Updates install right inside the app."},
