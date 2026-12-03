@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=80,KD_VER="8.3",KD_NATIVE=19;
+var KD_BUILD=81,KD_VER="8.4",KD_NATIVE=20;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1212,6 +1212,14 @@ body.reelMode header{display:none}
 .rYTi{font-size:60px}.rYTin p{opacity:.9;line-height:1.5;font-size:14px}.rYTb{display:block;width:100%;border:0;background:#fff;color:#c4140c;border-radius:16px;padding:14px;font:inherit;font-weight:900;font-size:15px;margin-top:10px}.rYTl{display:block;width:100%;border:2px solid rgba(255,255,255,.4);background:none;color:#fff;border-radius:16px;padding:12px;font:inherit;font-weight:800;margin-top:8px}
 .rHint{margin-top:22px;font-size:12px;font-weight:800;opacity:.65;animation:rFloat 2s ease-in-out infinite}
 .rScr{color:var(--ink9)}.rScL{display:flex;gap:10px;background:#fff;border-radius:18px;padding:10px 12px;margin-top:8px;box-shadow:0 3px 0 #eee6ff}.rScL>span{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:22px;box-shadow:0 0 0 3px var(--c)}.rScL b{font-size:12px;color:#8a7fae}.rScL .cmpJa{font-size:17px;font-weight:800;line-height:1.7}.rScL small{font-size:12.5px;color:var(--mut)}
+
+.rw{cursor:pointer;border-bottom:2px dotted rgba(255,255,255,.4);border-radius:4px;padding:0 1px;transition:background .15s}.rw:active{background:rgba(255,215,106,.3)}
+.rScL .rw,.rGlPop .rw{border-bottom-color:#c9bdf5}
+.rGlBox{position:absolute;left:12px;right:74px;bottom:calc(env(safe-area-inset-bottom) + 260px);z-index:3;display:none}.rGlBox.on{display:block;animation:qIn .25s both}
+.rGl{background:#fff;color:#2d2147;border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.35)}.rGlH{display:flex;align-items:center;justify-content:space-between}.rGlH b{font-size:26px}.rGlS{border:0;background:#f2edff;border-radius:50%;width:38px;height:38px;font-size:17px}
+.rGlR{font-size:14px;color:#7b5cff;font-weight:800}.rGlM{font-size:16px;font-weight:800;margin-top:4px}.rGlN{font-size:13px;line-height:1.5;color:#5a4e7a;background:#fff8e1;border-radius:12px;padding:8px 10px;margin-top:8px}
+.rGlX{position:absolute;top:-10px;right:-6px;width:30px;height:30px;border-radius:50%;border:0;background:#2d2147;color:#fff;font-weight:900}
+.rGlPop{position:fixed;left:16px;right:16px;bottom:110px;z-index:70;animation:qIn .25s both}
 </style>
 </head>
 <body>
@@ -5681,7 +5689,7 @@ function rlMore(n){const out=[];for(let i=0;i<n;i++){RL.seen++;if(RL.seen%7===0)
 function rlCard(it,i){if(it.yt)return`<section class="reel rYT" data-i="${i}"><div class="rYTin"><div class="rYTi">📺</div><small>REAL ANIME PRACTICE</small><h3>Watch real anime on YouTube</h3><p>Turn on Japanese subtitles (CC), pause on a line, then tap 🔍 below to look it up here.</p>
   <button class="rYTb" data-q="${esc(it.yt[0])}">▶ ${esc(it.yt[1])}</button><button class="rYTl" data-look="1">🔍 Look up a line</button><div class="rHint">Swipe up for more ⬆</div></div></section>`;
  if(it.quiz){const pool=RL.feed.filter(x=>x.r).map(x=>x.r),r=rnd(pool),ln=rnd(r.l),others=shuffle(REELS.flatMap(x=>x.l).filter(x=>x[2]!==ln[2])).slice(0,2).map(x=>x[2]);it.q={ln,opts:shuffle([ln[2],...others])};
-  return`<section class="reel rQz" data-i="${i}"><div class="rQin"><small>⚡ QUICK CHECK</small><h3>What does this mean?</h3><div class="rQj cmpJa">${jlink(ln[1])}</div><div class="rQo">${it.q.opts.map(o=>`<button data-a="${o===ln[2]?1:0}">${esc(o)}</button>`).join("")}</div><div class="rHint">Swipe up to continue ⬆</div></div></section>`}
+  return`<section class="reel rQz" data-i="${i}"><div class="rQin"><small>⚡ QUICK CHECK</small><h3>What does this mean?</h3><div class="rQj cmpJa">${rlTok(ln[1])}</div><div class="rQo">${it.q.opts.map(o=>`<button data-a="${o===ln[2]?1:0}">${esc(o)}</button>`).join("")}</div><div class="rHint">Swipe up to continue ⬆</div></div></section>`}
  const r=it.r,bg=RBG[r.bg],who=[...new Set(r.l.map(x=>x[0]))],sv=rlSaved().includes(r.id);
  return`<section class="reel" data-i="${i}" style="--b1:${bg[2]};--b2:${bg[3]}"><div class="rBgE">${bg[0]}</div><div class="rTop"><span class="rLv">${r.lv}</span><span class="rPlace">${bg[0]} ${bg[1]}</span></div>
   <div class="rCast">${who.map(w=>`<div class="rCh" data-w="${w}" style="--c:${RC[w][2]}"><span>${RC[w][0]}</span><b>${RC[w][1]}</b></div>`).join("")}</div>
@@ -5698,23 +5706,116 @@ function rlBind(el){const it=RL.feed[+el.dataset.i];
  if(it&&it.yt){el.querySelector(".rYTb").onclick=e=>{const u="https://www.youtube.com/results?search_query="+encodeURIComponent(e.currentTarget.dataset.q);if(IS_APK)native("open/"+u);else window.open(u,"_blank")};el.querySelector(".rYTl").onclick=()=>openTranslator();return}
  if(it&&it.quiz){el.querySelectorAll(".rQo button").forEach(b=>b.onclick=()=>{if(el.querySelector(".rQo .ok"))return;el.querySelectorAll(".rQo button").forEach(x=>{if(x.dataset.a==="1")x.classList.add("ok");else if(x===b)x.classList.add("no")});if(b.dataset.a==="1"){sfx.ok();addXP(3)}else sfx.no()});return}
  if(!it||!it.r)return;
- el.addEventListener("click",e=>{if(e.target.closest(".rRail,.jw,.rJa"))return;if(RL.cur===el&&RL.timer){rlStop(true)}else rlPlay(el,RL.cur===el&&el.dataset.li?+el.dataset.li:0)});
+ el.addEventListener("click",e=>{if(e.target.closest(".rRail,.jw,.rw,.rGlBox"))return;if(RL.cur===el&&RL.timer){rlStop(true)}else rlPlay(el,RL.cur===el&&el.dataset.li?+el.dataset.li:0)});
  el.querySelectorAll(".rRail button").forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.act,r=it.r;sfx.pop();
   if(a==="like"){const L=rlSaved(),on=!L.includes(r.id);S.rlSave=on?L.concat(r.id):L.filter(x=>x!==r.id);save();b.classList.toggle("on",on);b.querySelector("span").textContent=on?"❤️":"🤍";if(on){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");toast("❤️ Saved")}}
   if(a==="replay")rlPlay(el,0);
   if(a==="slow"){RL.slow=!RL.slow;$$(".rRail [data-act=slow]").forEach(x=>x.classList.toggle("on",RL.slow));toast(RL.slow?"🐢 Slow mode on":"Normal speed");rlPlay(el,0)}
   if(a==="en"){RL.en=!RL.en;$("#rlFeed").classList.toggle("noEn",!RL.en);$$(".rRail [data-act=en]").forEach(x=>x.classList.toggle("on",!RL.en));toast(RL.en?"English on":"English hidden — challenge mode! 💪")}
-  if(a==="all"){rlStop(true);openSheet(`<div class="rScr"><h2><small>SCRIPT · ${r.lv}</small>🎬 ${esc(r.t)}</h2>${r.l.map(x=>`<div class="rScL"><span style="--c:${RC[x[0]][2]}">${RC[x[0]][0]}</span><div><b>${RC[x[0]][1]}</b><div class="cmpJa">${jlink(x[1])}</div><small>${esc(x[2])}</small></div></div>`).join("")}<p class="tiny muted" style="text-align:center">Tap any word for its meaning</p></div>`)}})}
+  if(a==="all"){rlStop(true);openSheet(`<div class="rScr"><h2><small>SCRIPT · ${r.lv}</small>🎬 ${esc(r.t)}</h2>${r.l.map(x=>`<div class="rScL"><span style="--c:${RC[x[0]][2]}">${RC[x[0]][0]}</span><div><b>${RC[x[0]][1]}</b><div class="cmpJa">${rlTok(x[1])}</div><small>${esc(x[2])}</small></div></div>`).join("")}<p class="tiny muted" style="text-align:center">Tap any word — even よ, ね, やっぱり — for its meaning &amp; how to use it</p></div>`)}})}
 function rlShow(el,i){const it=RL.feed[+el.dataset.i],ln=it.r.l[i];el.dataset.li=i;
  el.querySelectorAll(".rCh").forEach(c=>c.classList.toggle("talk",c.dataset.w===ln[0]));
  el.querySelector(".rWho").innerHTML=`<span style="--c:${RC[ln[0]][2]}">${RC[ln[0]][0]} ${RC[ln[0]][1]}</span>`;
- const ja=el.querySelector(".rJa");ja.innerHTML=jlink(ln[1]);ja.classList.remove("in");void ja.offsetWidth;ja.classList.add("in");try{furiDOM(ja)}catch(e){}
+ const ja=el.querySelector(".rJa");ja.innerHTML=rlTok(ln[1]);const gb=el.querySelector(".rGlBox");if(gb)gb.classList.remove("on");ja.classList.remove("in");void ja.offsetWidth;ja.classList.add("in");try{furiDOM(ja)}catch(e){}
  el.querySelector(".rEn").textContent=ln[2];el.querySelectorAll(".rDots i").forEach((d,k)=>d.classList.toggle("on",k<=i))}
 function rlPlay(el,from){rlStop();const it=RL.feed[+el.dataset.i];if(!it||!it.r)return;RL.cur=el;el.classList.add("playing");let i=from||0;
- const step=()=>{if(RL.cur!==el)return;if(i>=it.r.l.length){el.classList.remove("playing");el.classList.add("ended");RL.timer=null;return}
+ const step=()=>{if(RL.cur!==el)return;if(document.hidden){rlStop(true);return}if(i>=it.r.l.length){el.classList.remove("playing");el.classList.add("ended");RL.timer=null;return}
   el.classList.remove("ended");const ln=it.r.l[i];rlShow(el,i);if(canSay())rlSay(ln[1]);const ms=(700+[...ln[1]].length*175)*(RL.slow?1.45:1);i++;RL.timer=setTimeout(step,ms)};step()}
 function rlSay(t){try{if(IS_APK&&nativeBuild()>=11){native("speak?t="+encodeURIComponent(t));return}if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=RL.slow?.62:.9;speechSynthesis.speak(u)}catch(e){}}
 function rlStop(paused){clearTimeout(RL.timer);RL.timer=null;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(RL.cur){RL.cur.classList.remove("playing");if(paused)RL.cur.classList.add("paused")}}
+/* every word in Dojo Reels: [reading, meaning, how to use (optional)] — longest match wins */
+const RLX={
+"すみません":["すみません","excuse me / sorry","Use it to get attention (in shops, on the street) and to say sorry. Also a soft “thank you” when someone helps you."],
+"コーヒー":["コーヒー","coffee"],"を":["を (o)","object marker","Marks the thing that receives the action: コーヒーを飲む = drink coffee."],
+"一つ":["ひとつ","one (thing)","Counter for general things: 一つ・二つ・三つ. お一つ is the polite version shop staff use."],"お一つ":["おひとつ","one (polite)","Polite 一つ — shop staff say this to customers."],
+"三つ":["みっつ","three (things)"],
+"ください":["ください","please give me / please (do)","Noun + をください = “… please” (ordering). て-form + ください = “please do …”."],
+"ホット":["ホット","hot (drink)"],"アイス":["アイス","iced / ice cream"],
+"ですか":["ですか","is it…? (polite question)","です + か turns a sentence into a polite question."],"です":["です","is / am / are (polite)","Polite ending for nouns and adjectives."],
+"えっと":["えっと","umm… (thinking)","A filler while you think — sounds much more natural than English “umm”."],
+"ぬるい":["ぬるい","lukewarm","For drinks/water that are neither hot nor cold. ぬるいの = a lukewarm one (の = one)."],
+"の":["の","'s / one / soft question","Many jobs: 私の本 = my book · ぬるいの = a lukewarm one · 出ないの？ = soft casual question."],
+"宿題":["しゅくだい","homework"],"は":["は (wa)","topic marker","“As for…” — marks what you're talking about. Written は, read “wa”."],
+"どこ":["どこ","where"],"犬":["いぬ","dog"],"が":["が","subject marker / but","Marks who does it (犬が食べた = the DOG ate). At the end of a clause it means “but”."],
+"食べました":["たべました","ate (polite)","Past polite of 食べる (to eat)."],"くん":["くん","(name suffix)","Friendly suffix for boys/younger people: レンくん."],"レン":["レン","Ren (name)"],
+"いません":["いません","isn't there / don't have (living thing)","Negative of いる (exists, for people & animals)."],"よね":["よね","…right?","Checking something you think the other person agrees with."],
+"今日":["きょう","today"],"から":["から","from / because","今日から = from today · 遅れるから = because I'll be late."],"飼います":["かいます","(will) keep a pet","飼う = to keep/raise an animal."],
+"起きて":["おきて","wake up!","て-form of 起きる used as a casual command."],"もう":["もう","already / anymore / more","もう八時 = already 8 · もう少し = a little more · もういい = that's enough."],
+"八時":["はちじ","eight o'clock"],"だよ":["だよ","it is! (casual)","だ (casual です) + よ (telling you)."],"あと":["あと","…more / after","あと五分 = five more minutes."],
+"五分":["ごふん","five minutes"],"それ":["それ","that"],"三回目":["さんかいめ","the third time","〜回目 = the …th time."],
+"ダイエット":["ダイエット","diet"],"します":["します","(I) will do","Polite form of する (to do)."],"いいね":["いいね","nice! / sounds good!","Casual reaction to plans or ideas."],
+"がんばって":["がんばって","good luck! / do your best!","From 頑張る. Japanese people say this all the time to encourage someone."],
+"でも":["でも","but / even","At the start of a sentence: “but…”."],"ケーキ":["ケーキ","cake"],"別":["べつ","separate / another thing","〜は別 = “… is a different story / doesn't count”."],
+"傘":["かさ","umbrella"],"持ってる":["もってる","have / carry","Casual 持っている."],"うん":["うん","yeah","Casual yes."],"家":["いえ","house / home"],"に":["に","at / to / in","Place where something is (家にある), time (五時に), or destination."],
+"ある":["ある","there is / have (things)","For non-living things. For people/animals use いる."],"意味":["いみ","meaning"],"ない":["ない","isn't / doesn't have","Casual negative of ある."],"意味ない":["いみない","pointless / no use","Casual: “that's meaningless”."],
+"テスト":["テスト","test"],"どうだった":["どうだった","how was it?","Casual past of どうですか."],"名前":["なまえ","name"],"書けた":["かけた","could write","Past potential of 書く (to write)."],
+"それだけ":["それだけ","that's all? / only that","だけ = only."],"電話":["でんわ","phone (call)"],"だれ":["だれ","who"],"知らない":["しらない","don't know / unknown","Negative of 知る. 知らない番号 = an unknown number."],
+"番号":["ばんごう","number"],"出ない":["でない","won't answer / not go out","出る = go out / answer (the phone)."],"こわい":["こわい","scary"],"出ません":["でません","won't answer (polite)"],
+"お金":["おかね","money"],"貸して":["かして","lend me","貸す = to lend. 貸して = casual “lend me”."],"いくら":["いくら","how much"],"一万円":["いちまんえん","10,000 yen"],
+"じゃあね":["じゃあね","see you! / bye","Casual goodbye."],"毎日":["まいにち","every day"],"日本語":["にほんご","Japanese (language)"],"勉強して":["べんきょうして","studying","勉強する = to study."],
+"いますか":["いますか","are (you) …ing?","て-form + いますか = polite “are you doing…?”"],"はい":["はい","yes"],"アプリ":["アプリ","app"],"開きます":["ひらきます","(I) open","Polite of 開く."],
+"開く":["ひらく","open"],"だけ":["だけ","only / just","開くだけ = just open it."],"晩ご飯":["ばんごはん","dinner"],"作りました":["つくりました","made","Past polite of 作る (to make)."],
+"わあ":["わあ","wow"],"何":["なに / なん","what"],"カップラーメン":["カップラーメン","cup noodles"],"料理":["りょうり","cooking / dish"],"じゃない":["じゃない","isn't","Casual negative of だ/です."],
+"よ":["よ","(I'm telling you)","Sentence ending that tells new info or emphasizes."],"この":["この","this (…)"],"服":["ふく","clothes"],"高い":["たかい","expensive / tall"],"ですね":["ですね","isn't it? (polite)","です + ね = sharing a feeling."],
+"とても":["とても","very"],"似合います":["にあいます","suits you / looks good","似合う = to look good on someone."],"じゃあ":["じゃあ","well then / okay","Used to move to a decision: じゃあ、買います = okay then, I'll buy it."],
+"買います":["かいます","(I'll) buy","Polite of 買う."],"駅":["えき","station"],"まっすぐ":["まっすぐ","straight"],"行って":["いって","go (and…)","て-form of 行く — links actions: 行って、右 = go and (turn) right."],
+"右":["みぎ","right"],"ありがとうございます":["ありがとうございます","thank you very much"],"あ":["あ","oh!"],"左":["ひだり","left"],"だった":["だった","was (casual)","Past of だ."],
+"ニャー":["ニャー","meow"],"まだ":["まだ","still / not yet","まだ五時 = it's only five."],"五時":["ごじ","five o'clock"],"ご飯":["ごはん","meal / rice / food"],"猫":["ねこ","cat"],"しゃべった":["しゃべった","talked","しゃべる = to talk/chat."],
+"毎朝":["まいあさ","every morning"],"走っています":["はしっています","(I) run (regularly)","て-form + います for habits."],"すごい":["すごい","amazing!"],"どこまで":["どこまで","how far / up to where"],"まで":["まで","until / up to"],
+"電車":["でんしゃ","train"],"遅れる":["おくれる","be late"],"明日":["あした","tomorrow"],"会議":["かいぎ","meeting"],"来られますか":["こられますか","can you come?","Potential of 来る, polite question."],
+"ちょっと":["ちょっと","a little / (polite no)","明日はちょっと… = “tomorrow is a bit…” = a soft NO. Japanese people rarely say no directly."],
+"何か":["なにか","something / any"],"予定":["よてい","plan / schedule"],"ありますか":["ありますか","do you have?"],"寝る":["ねる","sleep"],
+"今度":["こんど","this coming / next time"],"土曜日":["どようび","Saturday"],"映画":["えいが","movie"],"見に行かない":["みにいかない","want to go see?","Verb stem + に行く = go (to do). Negative question = invitation."],
+"いいよ":["いいよ","sure! / okay","Casual yes."],"見る":["みる","watch / see"],"ホラー":["ホラー","horror"],"用事":["ようじ","errand / something to do"],"思い出した":["おもいだした","remembered","思い出す = recall."],
+"道":["みち","road / way"],"迷っちゃった":["まよっちゃった","got lost (oops)","迷う + ちゃった (= てしまった, oops/regret)."],"地図":["ちず","map"],"使えば":["つかえば","if you use…?","ば-form: “why don't you use…?”"],
+"使ってる":["つかってる","am using","Casual 使っている."],"も":["も","also / too / even","アプリも = the app too. 三つも = as many as three!"],"迷ってる":["まよってる","is lost","Casual 迷っている."],
+"どうしましたか":["どうしましたか","what's wrong?","What doctors and helpers ask."],"頭":["あたま","head"],"痛い":["いたい","hurts / painful"],"んです":["んです","(explaining)","Adds a feeling of explaining a reason or situation."],
+"いつ":["いつ","when"],"数学":["すうがく","math"],"授業":["じゅぎょう","class / lesson"],"始まって":["はじまって","started","始まる = to begin."],"てから":["てから","since / after …ing"],
+"これ":["これ","this"],"つまらない":["つまらない","boring / trivial","つまらないものですが = a humble phrase when giving a gift (“it's nothing much”). Ren takes it literally — that's the joke!"],
+"もの":["もの","thing"],"ですが":["ですが","but… (polite)","Soft, polite ending."],"ありがとう":["ありがとう","thanks"],"本当に":["ほんとうに","really"],
+"天気予報":["てんきよほう","weather forecast"],"によると":["によると","according to"],"晴れる":["はれる","to be sunny"],"そうです":["そうです","I heard that…","Plain form + そうです = hearsay."],
+"よかった":["よかった","great! / what a relief","Past of いい — said when something turns out well."],"先週":["せんしゅう","last week"],"予報":["よほう","forecast"],
+"早く":["はやく","quickly / early"],"寝なさい":["ねなさい","go to sleep! (order)","〜なさい = parent/teacher command."],"もう少し":["もうすこし","a little more"],
+"ゲーム":["ゲーム","game"],"しても":["しても","even if (I) do","+いい？ = may I…?"],"いい":["いい","good / okay"],"だめ":["だめ","no / not allowed"],"しながら":["しながら","while doing","Stem + ながら = two actions at once."],
+"寝ます":["ねます","(I'll) sleep"],"また":["また","again"],"遅刻":["ちこく","being late"],"遅れた":["おくれた","was late"],"歩いて":["あるいて","on foot / walking"],
+"来る":["くる","come"],"って":["って","(quoting) / called","Casual quote: 来るって言ってた = you said you'd come."],"言ってました":["いってました","was saying"],"足":["あし","foot / leg"],
+"半額":["はんがく","half price"],"だったから":["だったから","because it was"],"買っちゃった":["かっちゃった","ended up buying","ちゃった = oops / couldn't help it."],
+"全部":["ぜんぶ","all"],"いる":["いる","need / be (living)","Here: 要る (to need)."],"いらない":["いらない","don't need"],"安かった":["やすかった","was cheap"],
+"袋":["ふくろ","bag"],"ご利用":["ごりよう","use (polite)","Shop staff keigo: 袋はご利用ですか = do you need a bag?"],"いいえ":["いいえ","no"],"大丈夫":["だいじょうぶ","okay / fine","大丈夫です can mean “no thanks” when offered something."],
+"十個":["じゅっこ","ten pieces"],"けど":["けど","but… / and…","Soft ending that leaves room."],
+"資料":["しりょう","documents / materials"],"までに":["までに","by (deadline)","明日までに = by tomorrow."],"まとめて":["まとめて","put together / summarize"],"くれる":["くれる","(do it) for me","てくれる？ = will you do it for me?"],
+"無理":["むり","impossible / too hard"],"なら":["なら","if (that's the case)"],"でもいい":["でもいい","… is fine too"],"やります":["やります","(I'll) do it"],
+"ずっと":["ずっと","all along / the whole time"],"前":["まえ","before"],"言いたかった":["いいたかった","wanted to say"],"こと":["こと","thing (abstract)"],"んだけど":["んだけど","…but / so…","Casual opener: “there's something…”"],
+"え":["え","huh?"],"歯":["は","tooth / teeth"],"のり":["のり","seaweed (nori)"],"ついてる":["ついてる","is stuck on"],
+"昨日":["きのう","yesterday"],"ごめん":["ごめん","sorry (casual)"],"言いすぎた":["いいすぎた","said too much","Stem + すぎる = too much."],"もういい":["もういい","it's fine now / enough"],"気にしてない":["きにしてない","I don't mind"],
+"忘れても":["わすれても","even forgotten"],"いない":["いない","not (…ing)"],"来週":["らいしゅう","next week"],"パーティー":["パーティー","party"],"来られそう":["こられそう","looks like you can come?","Potential + そう = seems."],
+"行けたら":["いけたら","if I can go"],"行く":["いく","go"],"来ない":["こない","not come"],"人":["ひと","person"],"セリフ":["セリフ","line (what someone says)"],"だよね":["だよね","…right?"],
+"あなた":["あなた","you","Careful: Japanese people usually use names instead of あなた."],"短所":["たんしょ","weak point"],"正直":["しょうじき","honest"],"すぎる":["すぎる","too (much)"],"ところ":["ところ","point / part / place"],
+"じゃない":["じゃない","isn't"],"と思います":["とおもいます","I think (that)"],"意見":["いけん","opinion"],"どうでもいい":["どうでもいい","don't care / doesn't matter"],
+"初めて":["はじめて","for the first time"],"料理して":["りょうりして","cooking"],"みた":["みた","tried (doing)","て-form + みる = try doing."],"どう":["どう","how"],"個性的":["こせいてき","unique / individual","Often a polite way to say something is… strange."],
+"な":["な","(na-adjective link)"],"味":["あじ","taste"],"だね":["だね","…isn't it"],"まずい":["まずい","tastes bad"],"ってこと":["ってこと","you mean…?"],"言ってない":["いってない","didn't say"],"思ってる":["おもってる","am thinking"],
+"終電":["しゅうでん","last train"],"何時":["なんじ","what time"],"だっけ":["だっけ","…was it again?","Trying to remember something."],"十二時半":["じゅうにじはん","12:30"],"今":["いま","now"],"十二時三十五分":["じゅうにじさんじゅうごふん","12:35"],
+"タクシー代":["タクシーだい","taxi fare"],"くれない":["くれない","won't you … for me?","Soft request."],"新しい":["あたらしい","new"],"髪型":["かみがた","hairstyle"],"まあまあ":["まあまあ","so-so"],"かな":["かな","I wonder / maybe","Softens what you say."],
+"三時間":["さんじかん","three hours"],"かかった":["かかった","took (time)"],"のに":["のに","even though!","Frustration: 三時間もかかったのに！ = even though it took three hours!"],"すごく":["すごく","really / super"],"似合ってる":["にあってる","looks good on you"],
+"単語":["たんご","word (vocabulary)"],"「":["「","quote"],"」":["」","quote"],"眠い":["ねむい","sleepy"],"わたし":["わたし","I / me"],"おやすみ":["おやすみ","good night"],
+"東口":["ひがしぐち","east exit"],"で":["で","at (place of action)","東口で会う = meet AT the east exit."],"会おう":["あおう","let's meet","Volitional of 会う."],"ね":["ね","…okay? / right?"],"了解":["りょうかい","got it!"],
+"ところです":["ところです","the part where… / it's that","ところ = point/part. 正直すぎるところです = (my weak point is) that I'm too honest."],"あります":["あります","there is / have (polite)"],"はいません":["は いません","(as for…) there isn't / you don't have","は (topic) + いません (not there — for people/animals)."],"ところで":["ところで","by the way"],"東":["ひがし","east"],"どっち":["どっち","which way / which one"],"ご注文":["ごちゅうもん","your order (polite)"],
+"やっぱり":["やっぱり","after all / actually… / as expected","① Changing your mind: やっぱり、三つください = actually, make it three. ② As expected: やっぱり高い = expensive, just as I thought. Casual form of やはり."],
+"授業中":["じゅぎょうちゅう","during class"],"寝ないで":["ねないで","don't sleep","ない-form + でください = please don't."],"寝ていません":["ねていません","I'm not sleeping"],"目":["め","eyes"],
+"休ませて":["やすませて","letting rest"],"いる":["いる","(…ing)"],"いびき":["いびき","snoring"],"ません":["ません","(polite not)"],"ました":["ました","(polite past)"],"ます":["ます","(polite)"],
+"か":["か","(question)"],"は？":["は？","…and? (what about)"],"ない？":["ない？","won't you?"],"た":["た","(past)"],"て":["て","(and/please)"],
+"ちゃう":["ちゃう","(oops)"],"ん":["ん","(explaining)"],"だ":["だ","is (casual)"],"と":["と","and / with / (quote)"],"へ":["へ","to"],"や":["や","and"]
+};
+
+const RLK=Object.keys(RLX).sort((a,b)=>b.length-a.length),RLP=/[、。！？…「」\s!?.,]/;
+function rlTok(t){let h="",i=0;while(i<t.length){if(RLP.test(t[i])){h+=esc(t[i]);i++;continue}const k=RLK.find(k=>t.startsWith(k,i));if(k){h+=`<span class="rw" data-k="${esc(k)}">${esc(k)}</span>`;i+=k.length}else{h+=esc(t[i]);i++}}return h}
+function rlGloss(k,host){const g=RLX[k];if(!g)return;const card=`<div class="rGl"><div class="rGlH"><b>${esc(k)}</b><button class="rGlS">🔊</button></div><div class="rGlR">${esc(g[0])}</div><div class="rGlM">${esc(g[1])}</div>${g[2]?`<div class="rGlN">💡 ${esc(g[2])}</div>`:""}</div>`;
+ if(host){let c=host.querySelector(".rGlBox");if(!c){c=document.createElement("div");c.className="rGlBox";host.appendChild(c)}c.innerHTML=card+`<button class="rGlX">✕</button>`;c.classList.add("on");c.querySelector(".rGlX").onclick=e=>{e.stopPropagation();c.classList.remove("on")};c.onclick=e=>e.stopPropagation()}
+ else{const d=document.createElement("div");d.className="rGlPop";d.innerHTML=card;document.body.appendChild(d);setTimeout(()=>document.addEventListener("click",function f(){d.remove();document.removeEventListener("click",f)}),10)}
+ const sb=(host||document).querySelector(".rGlS");if(sb)sb.onclick=e=>{e.stopPropagation();speakJP(k)};sfx.pop()}
+function kdBg(){try{rlStop(true)}catch(e){}try{if(IS_APK&&nativeBuild()>=11)native("speak?t="+encodeURIComponent(" "))}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)kdBg()});window.addEventListener("pagehide",kdBg);
+document.addEventListener("click",e=>{const w=e.target.closest&&e.target.closest(".rw");if(!w)return;e.stopPropagation();const reel=w.closest(".reel");if(reel){rlStop(true);rlGloss(w.dataset.k,reel)}else rlGloss(w.dataset.k,null)},true);
 function renderReels(){const v=$("#v-reels");if(!v.dataset.ok){v.dataset.ok=1;
   v.innerHTML=`<div class="rlHead"><div class="rlTabs"><button data-t="fy" class="on">For you</button><button data-t="saved">❤️ Saved</button><button data-t="radio">🎙️ Radio</button></div>
    <button class="rlLv" id="rlLv">All levels ▾</button></div><div class="rlFeed" id="rlFeed"></div>`;

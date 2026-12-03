@@ -1,16 +1,16 @@
 {
- "build": 80,
- "version": "8.3",
+ "build": 81,
+ "version": "8.4",
  "file": "app.html",
- "size": 1122652,
+ "size": 1143715,
  "minNative": 6,
  "notes": [
-  "▶ NEW Dojo Reels: swipe-up funny mini anime scenes with voice & tappable subtitles",
-  "🧭 Simpler menu: Learn · JLPT · Reels · Routine · Profile (Game is in Learn, Radio is in Reels)"
+  "🔇 Reels sound stops when you leave the app",
+  "📖 Tap ANY word in Reels (not just kanji) — meaning + how to use it, e.g. やっぱり"
  ],
  "native": {
-  "build": 19,
-  "version": "7.2",
+  "build": 20,
+  "version": "8.4",
   "url": "https://github.com/clarkremo40-lgtm/kanji-dojo/raw/main/KanjiDojo.apk",
   "direct": "https://raw.githubusercontent.com/clarkremo40-lgtm/kanji-dojo/main/KanjiDojo.apk"
  },
