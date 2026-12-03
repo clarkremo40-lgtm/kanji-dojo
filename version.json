@@ -1,12 +1,13 @@
 {
- "build": 81,
- "version": "8.4",
+ "build": 82,
+ "version": "8.4.1",
  "file": "app.html",
- "size": 1143715,
+ "size": 1151659,
  "minNative": 6,
  "notes": [
-  "🔇 Reels sound stops when you leave the app",
-  "📖 Tap ANY word in Reels (not just kanji) — meaning + how to use it, e.g. やっぱり"
+  "🎬 Reels loop like TikTok — plays again until you stop or swipe",
+  "🔢 Tap 1–4 to jump to any part · 🔂 Repeat one part",
+  "✨ New anime/manga look: speech bubbles, speed lines, live progress"
  ],
  "native": {
   "build": 20,

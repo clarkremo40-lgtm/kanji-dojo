@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=81,KD_VER="8.4",KD_NATIVE=20;
+var KD_BUILD=82,KD_VER="8.4.1",KD_NATIVE=20;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1200,7 +1200,7 @@ body.reelMode header{display:none}
 .rJa{font-size:22px;font-weight:800;line-height:1.75;margin-top:6px;min-height:1.75em}.rJa.in{animation:qIn .3s both}.rJa .jw{border-bottom:2px dotted rgba(255,255,255,.45);cursor:pointer}
 .rJa ruby.fu rt,.rQj ruby.fu rt{color:#ffd76a!important}
 .rEn{font-size:13.5px;opacity:.85;margin-top:2px}.noEn .rEn{filter:blur(6px);opacity:.5}
-.rDots{display:flex;gap:4px;margin-top:8px}.rDots i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.2)}.rDots i.on{background:#fff}
+.rDots{display:flex;gap:6px;margin-top:8px}.rDots b{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0 6px;cursor:pointer;-webkit-tap-highlight-color:transparent}.rDots b small{font-size:11px;font-weight:800;line-height:1;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:rgba(255,255,255,.75);transition:.2s}.rDots b.cur small{background:#fff;color:#2a1b3d;transform:scale(1.12)}.rDots b:active small{transform:scale(.9)}.rDots i{width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.2)}.rDots i.on{background:#fff}.rPHint{font-size:10.5px;color:rgba(255,255,255,.5);text-align:center;margin-top:2px}
 .rRail{position:absolute;right:8px;bottom:calc(env(safe-area-inset-bottom) + 118px);display:flex;flex-direction:column;gap:14px}
 .rRail button{border:0;background:none;color:#fff;font:inherit;display:flex;flex-direction:column;align-items:center;gap:2px}.rRail span{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.35);display:grid;place-items:center;font-size:23px}.rRail small{font-size:10.5px;font-weight:800}
 .rRail button.on span{background:rgba(255,77,141,.45)}.rRail button.pop span{animation:snPop .45s}
@@ -1219,6 +1219,41 @@ body.reelMode header{display:none}
 .rGl{background:#fff;color:#2d2147;border-radius:20px;padding:14px 16px;box-shadow:0 14px 34px rgba(0,0,0,.35)}.rGlH{display:flex;align-items:center;justify-content:space-between}.rGlH b{font-size:26px}.rGlS{border:0;background:#f2edff;border-radius:50%;width:38px;height:38px;font-size:17px}
 .rGlR{font-size:14px;color:#7b5cff;font-weight:800}.rGlM{font-size:16px;font-weight:800;margin-top:4px}.rGlN{font-size:13px;line-height:1.5;color:#5a4e7a;background:#fff8e1;border-radius:12px;padding:8px 10px;margin-top:8px}
 .rGlX{position:absolute;top:-10px;right:-6px;width:30px;height:30px;border-radius:50%;border:0;background:#2d2147;color:#fff;font-weight:900}
+/* v8.4.1 reels: anime/manga look */
+.reel{background:radial-gradient(90% 55% at 50% 30%,color-mix(in srgb,var(--b2,#3a2a63) 80%,#fff 20%),transparent 70%),linear-gradient(165deg,var(--b2,#3a2a63),var(--b1,#140f2a) 70%);background-size:100% 100%,200% 200%;animation:rGrad 14s ease-in-out infinite alternate}@keyframes rGrad{to{background-position:0 0,100% 100%}}
+.rHalf{position:absolute;inset:0;pointer-events:none;opacity:.13;background:radial-gradient(circle,#fff 1.1px,transparent 1.4px) 0 0/9px 9px;-webkit-mask:linear-gradient(180deg,#000,transparent 45%,transparent 70%,#000);mask:linear-gradient(180deg,#000,transparent 45%,transparent 70%,#000)}
+.rSpeed{position:absolute;left:50%;top:30%;width:240vmax;height:240vmax;transform:translate(-50%,-50%);pointer-events:none;opacity:0;background:repeating-conic-gradient(rgba(255,255,255,.22) 0 1.2deg,transparent 1.2deg 7deg);-webkit-mask:radial-gradient(circle,transparent 16%,#000 34%);mask:radial-gradient(circle,transparent 16%,#000 34%)}
+.reel.burst .rSpeed{animation:rBurst .7s ease-out}@keyframes rBurst{0%{opacity:.9;transform:translate(-50%,-50%) scale(.9) rotate(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.15) rotate(6deg)}}
+.rFx{position:absolute;inset:0;pointer-events:none;overflow:hidden}.rFx i{position:absolute;bottom:-40px;font-style:normal;opacity:.35;filter:saturate(.8);animation:rRise 11s linear infinite}@keyframes rRise{0%{transform:translateY(0) rotate(0)}100%{transform:translateY(-115vh) rotate(260deg);opacity:0}}
+.rBgE{opacity:.09;filter:blur(3px)}
+.rTop{align-items:center}.rLv{box-shadow:0 3px 0 #c7951e}.rPlace{background:rgba(255,255,255,.14);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.18)}
+.rLoop{font-size:11px;font-weight:900;border-radius:99px;padding:5px 9px;background:linear-gradient(90deg,#ff4d8d,#7b5cff);opacity:0;transition:.3s}.reel.playing .rLoop,.reel.paused .rLoop{opacity:1}.rLoop.pop{animation:snPop .5s}
+.rEp{position:absolute;top:calc(env(safe-area-inset-top) + 92px);left:14px;right:80px;transform:rotate(-2deg);transform-origin:left}.rEp small{display:inline-block;font-size:9.5px;font-weight:900;letter-spacing:2px;background:#1b1230;color:#ffcf5c;padding:3px 8px;border-radius:4px}
+.rEp b{display:block;font-size:24px;font-weight:900;font-style:italic;line-height:1.1;margin-top:4px;color:#fff;-webkit-text-stroke:1px #1b1230;text-shadow:3px 3px 0 #1b1230,0 0 18px rgba(255,255,255,.25)}
+.rCast{top:27%}
+.rCh span{position:relative;border:4px solid #1b1230;box-shadow:0 0 0 4px var(--c),6px 8px 0 rgba(0,0,0,.35)}
+.rCh{animation:rIdle 3.2s ease-in-out infinite}.rCh:nth-child(2){animation-delay:-1.6s}@keyframes rIdle{50%{translate:0 -5px}}
+.rCh:not(.talk){filter:grayscale(.35)}.rCh.talk{filter:none}
+.reel.playing .rCh.talk span::before,.reel.playing .rCh.talk span::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:3px solid var(--c);animation:rWave 1.3s ease-out infinite;pointer-events:none}.reel.playing .rCh.talk span::after{animation-delay:.65s}@keyframes rWave{from{transform:scale(1);opacity:.9}to{transform:scale(1.55);opacity:0}}
+.rCh b{border:2px solid #1b1230;box-shadow:2px 2px 0 #1b1230}
+.rPlay{width:86px;height:86px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:2px solid rgba(255,255,255,.5);box-shadow:0 0 0 10px rgba(255,255,255,.08);animation:rPulse 1.6s ease-in-out infinite}@keyframes rPulse{50%{box-shadow:0 0 0 18px rgba(255,255,255,0)}}
+.rSub{z-index:2;background:#fffdf7;color:#1b1230;border:3px solid #1b1230;border-radius:28px;box-shadow:7px 7px 0 rgba(0,0,0,.4);backdrop-filter:none;-webkit-backdrop-filter:none;padding:12px 15px 8px}
+.rSub::before{content:"";position:absolute;top:-17px;left:var(--tx,40px);width:26px;height:20px;background:#fffdf7;clip-path:polygon(30% 0,100% 100%,0 100%);transition:left .35s cubic-bezier(.3,1.4,.5,1)}
+.rSub::after{content:"";position:absolute;top:-21px;left:calc(var(--tx,40px) - 4px);width:34px;height:22px;background:#1b1230;clip-path:polygon(30% 0,100% 100%,0 100%);z-index:-1;transition:left .35s cubic-bezier(.3,1.4,.5,1)}
+.rTitle{display:none}
+.rWho span{border:2px solid #1b1230;box-shadow:2px 2px 0 #1b1230}
+.rJa{color:#1b1230;font-size:23px;font-weight:900}.rJa .rw{border-bottom:2.5px dotted #b3a4e6}.rJa .rw:active{background:#ffe98a;border-radius:6px}
+.rJa ruby.fu rt{color:#ff4d8d!important;font-weight:800}
+.rEn{color:#6a5c8c;font-weight:700}
+.rDots{gap:5px;margin-top:6px}.rDots b small{background:#efeaff;color:#7b6aa8;border:2px solid transparent}.rDots b.cur small{background:#1b1230;color:#ffcf5c;border-color:#1b1230}
+.rDots i{height:5px;background:#e8e2f7;position:relative;overflow:hidden}.rDots i.on{background:linear-gradient(90deg,#ff4d8d,#7b5cff)}
+.rDots i.run::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#ff4d8d,#7b5cff);transform-origin:left;animation:rFill var(--d,2s) linear forwards}@keyframes rFill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.reel.paused .rDots i.run::after{animation-play-state:paused}
+.rPHint{color:#a397c4;font-weight:700}
+.reel.ended .rSub::after{content:""}
+.rRail span{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1.5px solid rgba(255,255,255,.28);transition:transform .15s}.rRail button:active span{transform:scale(.88)}.rRail small{text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.rRail button.on span{background:linear-gradient(135deg,#ff4d8d,#7b5cff);border-color:#fff;box-shadow:0 0 16px rgba(255,77,141,.6)}
+.rRail{gap:10px}
 .rGlPop{position:fixed;left:16px;right:16px;bottom:110px;z-index:70;animation:qIn .25s both}
 </style>
 </head>
@@ -5681,7 +5716,7 @@ const REELS=[
 {id:"r35",lv:"N5",bg:"cafe",t:"Big appetite",l:[["clerk","ご注文は？","Your order?"],["yuki","ケーキを一つください。","One cake, please."],["clerk","お一つですね。","Just one, right?"],["yuki","…やっぱり、三つください。","…Actually, make it three."]]},
 {id:"r36",lv:"N4",bg:"school",t:"Sleeping in class",l:[["sensei","授業中に寝ないでください。","Please don't sleep during class."],["ren","寝ていません。目を休ませているんです。","I'm not sleeping. I'm resting my eyes."],["sensei","いびきも休ませてください。","Please rest your snoring too."]]}];
 const RYT=[["アニメ 日常会話 日本語字幕","Anime daily conversation (JP subs)"],["anime funny scenes japanese subtitles","Funny anime scenes"],["Crunchyroll clips anime","Official Crunchyroll clips"],["Muse Asia anime","Official Muse Asia anime"],["日本語 アニメ 名シーン","Famous anime scenes"]];
-let RL={lv:"all",tab:"fy",feed:[],obs:null,cur:null,timer:null,slow:false,en:true,seen:0};
+let RL={part:false,lv:"all",tab:"fy",feed:[],obs:null,cur:null,timer:null,slow:false,en:true,seen:0};
 function rlSaved(){S.rlSave=S.rlSave||[];return S.rlSave}
 function rlPool(){const L=RL.lv==="all"?REELS:REELS.filter(r=>r.lv===RL.lv);return L.length?L:REELS}
 function rlMore(n){const out=[];for(let i=0;i<n;i++){RL.seen++;if(RL.seen%7===0){const done=RL.feed.filter(x=>x.r);if(done.length>=3){out.push({quiz:1});continue}}if(RL.seen%11===0){out.push({yt:rnd(RYT)});continue}
@@ -5691,11 +5726,11 @@ function rlCard(it,i){if(it.yt)return`<section class="reel rYT" data-i="${i}"><d
  if(it.quiz){const pool=RL.feed.filter(x=>x.r).map(x=>x.r),r=rnd(pool),ln=rnd(r.l),others=shuffle(REELS.flatMap(x=>x.l).filter(x=>x[2]!==ln[2])).slice(0,2).map(x=>x[2]);it.q={ln,opts:shuffle([ln[2],...others])};
   return`<section class="reel rQz" data-i="${i}"><div class="rQin"><small>⚡ QUICK CHECK</small><h3>What does this mean?</h3><div class="rQj cmpJa">${rlTok(ln[1])}</div><div class="rQo">${it.q.opts.map(o=>`<button data-a="${o===ln[2]?1:0}">${esc(o)}</button>`).join("")}</div><div class="rHint">Swipe up to continue ⬆</div></div></section>`}
  const r=it.r,bg=RBG[r.bg],who=[...new Set(r.l.map(x=>x[0]))],sv=rlSaved().includes(r.id);
- return`<section class="reel" data-i="${i}" style="--b1:${bg[2]};--b2:${bg[3]}"><div class="rBgE">${bg[0]}</div><div class="rTop"><span class="rLv">${r.lv}</span><span class="rPlace">${bg[0]} ${bg[1]}</span></div>
+ return`<section class="reel" data-i="${i}" style="--b1:${bg[2]};--b2:${bg[3]}"><div class="rBgE">${bg[0]}</div><div class="rHalf"></div><div class="rSpeed"></div><div class="rFx">${[0,1,2,3,4,5,6,7].map(k=>`<i style="left:${(k*13+7)%96}%;animation-delay:-${k*1.7}s;animation-duration:${9+k%4*2}s;font-size:${14+k%3*6}px">${bg[0]}</i>`).join("")}</div><div class="rTop"><span class="rLv">${r.lv}</span><span class="rPlace">${bg[0]} ${bg[1]}</span><span class="rLoop">🔁 1×</span></div><div class="rEp"><small>DOJO REELS · EP.${(REELS.indexOf(r)+1+"").padStart(2,"0")}</small><b>${esc(r.t)}</b></div>
   <div class="rCast">${who.map(w=>`<div class="rCh" data-w="${w}" style="--c:${RC[w][2]}"><span>${RC[w][0]}</span><b>${RC[w][1]}</b></div>`).join("")}</div>
   <div class="rPlay">▶</div>
-  <div class="rSub"><div class="rTitle">🎬 ${esc(r.t)}</div><div class="rWho"></div><div class="rJa"></div><div class="rEn"></div><div class="rDots">${r.l.map(()=>`<i></i>`).join("")}</div></div>
-  <div class="rRail"><button data-act="like" class="${sv?"on":""}"><span>${sv?"❤️":"🤍"}</span><small>Save</small></button><button data-act="replay"><span>🔁</span><small>Replay</small></button><button data-act="slow"><span>🐢</span><small>Slow</small></button><button data-act="en"><span>💬</span><small>EN</small></button><button data-act="all"><span>📜</span><small>Script</small></button></div></section>`}
+  <div class="rSub"><div class="rTitle">🎬 ${esc(r.t)}</div><div class="rWho"></div><div class="rJa"></div><div class="rEn"></div><div class="rDots">${r.l.map((x,k)=>`<b data-p="${k}" title="Replay part ${k+1}"><small>${k+1}</small><i></i></b>`).join("")}</div><div class="rPHint">Tap 1–${r.l.length} to jump · 🔂 to repeat one part</div></div>
+  <div class="rRail"><button data-act="like" class="${sv?"on":""}"><span>${sv?"❤️":"🤍"}</span><small>Save</small></button><button data-act="replay"><span>⏮</span><small>Restart</small></button><button data-act="part" class="${RL.part?"on":""}"><span>🔂</span><small>Repeat</small></button><button data-act="slow"><span>🐢</span><small>Slow</small></button><button data-act="en"><span>💬</span><small>EN</small></button><button data-act="all"><span>📜</span><small>Script</small></button></div></section>`}
 function rlRender(reset){const box=$("#rlFeed");if(!box)return;if(reset){RL.feed=[];RL.seen=0;box.innerHTML="";box.scrollTop=0}
  const items=RL.tab==="saved"?rlSaved().map(id=>({r:REELS.find(x=>x.id===id)})).filter(x=>x.r):rlMore(reset?6:4);
  if(RL.tab==="saved"&&!items.length){box.innerHTML=`<section class="reel rEmpty"><div class="rQin"><div style="font-size:54px">🤍</div><h3>No saved reels yet</h3><p>Tap 🤍 on a reel to save it here.</p></div></section>`;return}
@@ -5706,21 +5741,26 @@ function rlBind(el){const it=RL.feed[+el.dataset.i];
  if(it&&it.yt){el.querySelector(".rYTb").onclick=e=>{const u="https://www.youtube.com/results?search_query="+encodeURIComponent(e.currentTarget.dataset.q);if(IS_APK)native("open/"+u);else window.open(u,"_blank")};el.querySelector(".rYTl").onclick=()=>openTranslator();return}
  if(it&&it.quiz){el.querySelectorAll(".rQo button").forEach(b=>b.onclick=()=>{if(el.querySelector(".rQo .ok"))return;el.querySelectorAll(".rQo button").forEach(x=>{if(x.dataset.a==="1")x.classList.add("ok");else if(x===b)x.classList.add("no")});if(b.dataset.a==="1"){sfx.ok();addXP(3)}else sfx.no()});return}
  if(!it||!it.r)return;
- el.addEventListener("click",e=>{if(e.target.closest(".rRail,.jw,.rw,.rGlBox"))return;if(RL.cur===el&&RL.timer){rlStop(true)}else rlPlay(el,RL.cur===el&&el.dataset.li?+el.dataset.li:0)});
+ el.addEventListener("click",e=>{const pb=e.target.closest(".rDots b");if(pb){e.stopPropagation();sfx.pop();rlPlay(el,+pb.dataset.p);return}if(e.target.closest(".rRail,.jw,.rw,.rGlBox"))return;if(RL.cur===el&&RL.timer){rlStop(true)}else rlPlay(el,RL.cur===el&&el.dataset.li?+el.dataset.li:0)});
  el.querySelectorAll(".rRail button").forEach(b=>b.onclick=e=>{e.stopPropagation();const a=b.dataset.act,r=it.r;sfx.pop();
   if(a==="like"){const L=rlSaved(),on=!L.includes(r.id);S.rlSave=on?L.concat(r.id):L.filter(x=>x!==r.id);save();b.classList.toggle("on",on);b.querySelector("span").textContent=on?"❤️":"🤍";if(on){b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");toast("❤️ Saved")}}
   if(a==="replay")rlPlay(el,0);
+  if(a==="part"){RL.part=!RL.part;$$(".rRail [data-act=part]").forEach(x=>x.classList.toggle("on",RL.part));toast(RL.part?"🔂 Repeating this part — tap a number to pick another":"🔁 Playing whole reel on loop");rlPlay(el,+(el.dataset.li||0))}
   if(a==="slow"){RL.slow=!RL.slow;$$(".rRail [data-act=slow]").forEach(x=>x.classList.toggle("on",RL.slow));toast(RL.slow?"🐢 Slow mode on":"Normal speed");rlPlay(el,0)}
   if(a==="en"){RL.en=!RL.en;$("#rlFeed").classList.toggle("noEn",!RL.en);$$(".rRail [data-act=en]").forEach(x=>x.classList.toggle("on",!RL.en));toast(RL.en?"English on":"English hidden — challenge mode! 💪")}
   if(a==="all"){rlStop(true);openSheet(`<div class="rScr"><h2><small>SCRIPT · ${r.lv}</small>🎬 ${esc(r.t)}</h2>${r.l.map(x=>`<div class="rScL"><span style="--c:${RC[x[0]][2]}">${RC[x[0]][0]}</span><div><b>${RC[x[0]][1]}</b><div class="cmpJa">${rlTok(x[1])}</div><small>${esc(x[2])}</small></div></div>`).join("")}<p class="tiny muted" style="text-align:center">Tap any word — even よ, ね, やっぱり — for its meaning &amp; how to use it</p></div>`)}})}
-function rlShow(el,i){const it=RL.feed[+el.dataset.i],ln=it.r.l[i];el.dataset.li=i;
+function rlShow(el,i,ms){const it=RL.feed[+el.dataset.i],ln=it.r.l[i];el.dataset.li=i;el.style.setProperty("--d",(ms||2000)+"ms");
  el.querySelectorAll(".rCh").forEach(c=>c.classList.toggle("talk",c.dataset.w===ln[0]));
  el.querySelector(".rWho").innerHTML=`<span style="--c:${RC[ln[0]][2]}">${RC[ln[0]][0]} ${RC[ln[0]][1]}</span>`;
  const ja=el.querySelector(".rJa");ja.innerHTML=rlTok(ln[1]);const gb=el.querySelector(".rGlBox");if(gb)gb.classList.remove("on");ja.classList.remove("in");void ja.offsetWidth;ja.classList.add("in");try{furiDOM(ja)}catch(e){}
- el.querySelector(".rEn").textContent=ln[2];el.querySelectorAll(".rDots i").forEach((d,k)=>d.classList.toggle("on",k<=i))}
-function rlPlay(el,from){rlStop();const it=RL.feed[+el.dataset.i];if(!it||!it.r)return;RL.cur=el;el.classList.add("playing");let i=from||0;
- const step=()=>{if(RL.cur!==el)return;if(document.hidden){rlStop(true);return}if(i>=it.r.l.length){el.classList.remove("playing");el.classList.add("ended");RL.timer=null;return}
-  el.classList.remove("ended");const ln=it.r.l[i];rlShow(el,i);if(canSay())rlSay(ln[1]);const ms=(700+[...ln[1]].length*175)*(RL.slow?1.45:1);i++;RL.timer=setTimeout(step,ms)};step()}
+ el.querySelector(".rEn").textContent=ln[2];el.querySelectorAll(".rDots b").forEach((d,k)=>{const f=d.querySelector("i");f.classList.toggle("on",k<i);f.classList.remove("run");d.classList.toggle("cur",k===i);if(k===i){void f.offsetWidth;f.classList.add("run")}});
+ el.classList.remove("burst");void el.offsetWidth;el.classList.add("burst");
+ const ch=el.querySelector(`.rCh[data-w="${ln[0]}"]`),sb=el.querySelector(".rSub");if(ch&&sb){const a=ch.getBoundingClientRect(),b=sb.getBoundingClientRect();if(b.width)sb.style.setProperty("--tx",Math.max(26,Math.min(b.width-40,a.left+a.width/2-b.left-12))+"px")}}
+function rlMs(t){return(700+[...t].length*175)*(RL.slow?1.45:1)}
+function rlPlay(el,from,_x){rlStop();const it=RL.feed[+el.dataset.i];if(!it||!it.r)return;RL.cur=el;el.classList.remove("paused","ended");el.classList.add("playing");let i=from||0;const n=it.r.l.length;
+ const step=()=>{if(RL.cur!==el)return;if(document.hidden){rlStop(true);return}
+  if(i>=n){i=0;el.dataset.loop=(+el.dataset.loop||0)+1;const lc=el.querySelector(".rLoop");if(lc){lc.textContent="🔁 "+(+el.dataset.loop+1)+"×";lc.classList.remove("pop");void lc.offsetWidth;lc.classList.add("pop")}RL.timer=setTimeout(step,900);return}
+  const ln=it.r.l[i],ms=rlMs(ln[1]);rlShow(el,i,ms);if(canSay())rlSay(ln[1]);if(!RL.part)i++;RL.timer=setTimeout(step,ms+(RL.part?500:0))};step()}
 function rlSay(t){try{if(IS_APK&&nativeBuild()>=11){native("speak?t="+encodeURIComponent(t));return}if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="ja-JP";u.rate=RL.slow?.62:.9;speechSynthesis.speak(u)}catch(e){}}
 function rlStop(paused){clearTimeout(RL.timer);RL.timer=null;try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}if(RL.cur){RL.cur.classList.remove("playing");if(paused)RL.cur.classList.add("paused")}}
 /* every word in Dojo Reels: [reading, meaning, how to use (optional)] — longest match wins */
