@@ -1,12 +1,12 @@
 {
- "build": 83,
- "version": "8.4.2",
+ "build": 84,
+ "version": "8.4.3",
  "file": "app.html",
- "size": 1152653,
+ "size": 1152920,
  "minNative": 6,
  "notes": [
-  "🔀 Study pop-up & quizzes: no more repeated questions — every kanji/word comes up before any repeats",
-  "🧠 Pop-up and app now share one question history"
+  "⭐ Study Time: 3-star kanji/words never come back — always new questions",
+  "➕ When almost everything is mastered, the next level's words join in"
  ],
  "native": {
   "build": 20,

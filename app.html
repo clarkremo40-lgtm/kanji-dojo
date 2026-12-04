@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=83,KD_VER="8.4.2",KD_NATIVE=20;
+var KD_BUILD=84,KD_VER="8.4.3",KD_NATIVE=20;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -3963,10 +3963,12 @@ function f(){x.clearRect(0,0,W,H);P.forEach(p=>{p.y+=p.v*devicePixelRatio;p.x+=M
 /* ================= QUESTIONS ================= */
 let lastQ=[];
 let QFORCE=[];
-function pickItem(level){{const fi=QFORCE.findIndex(x=>x.l===level);if(fi>=0){const k=QFORCE.splice(fi,1)[0];lastQ.push(k.id);if(lastQ.length>4)lastQ.shift();return k}}const all=ITEMS(level).filter(x=>!lastQ.includes(x.id));const un=all.filter(x=>!isM(x));
- /* focus on items not yet answered right 3 times; mastered ones come back sometimes for review */
- /* no-repeat: only the 30% least-recently-seen items (never-seen first) can come up, so every item is shown before any repeats; inside that window, not-yet-mastered ones get priority */
- const pool=all.length?all:ITEMS(level),ord=QH.order("qi",pool,x=>x.id),win=ord.slice(0,Math.max(1,Math.ceil(ord.length*.3)));const wu=win.filter(x=>!isM(x));const src=wu.length&&Math.random()<0.85?wu:win;const sm=QH.order("qi",src,x=>x.id);const k=sm[0];QH.add("qi",k.id);lastQ.push(k.id);if(lastQ.length>4)lastQ.shift();return k}
+function pickItem(level){{QFORCE=QFORCE.filter(x=>!isM(x));const fi=QFORCE.findIndex(x=>x.l===level);if(fi>=0){const k=QFORCE.splice(fi,1)[0];lastQ.push(k.id);if(lastQ.length>4)lastQ.shift();return k}}const all=ITEMS(level).filter(x=>!lastQ.includes(x.id));const un=all.filter(x=>!isM(x));
+ /* no-repeat: 3-star (mastered) items never come back; unmastered ones go least-recently-seen first (never-seen first), so all are shown before any repeat.
+    When few unmastered are left, the next open level's unmastered items join in; if everything is mastered, the oldest-seen items come back as review. */
+ let pool=un;if(pool.length<10){const li=LEVELS.indexOf(level);for(let x=li+1;x<LEVELS.length&&pool.length<10;x++){if(!lvOK(LEVELS[x]))break;pool=pool.concat(ITEMS(LEVELS[x]).filter(y=>!isM(y)&&!lastQ.includes(y.id)))}}
+ if(!pool.length)pool=all.length?all:ITEMS(level);
+ const ord=QH.order("qi",pool,x=>x.id),win=ord.slice(0,Math.max(1,Math.ceil(ord.length*.2)));const k=rnd(win.filter(x=>!QH.seen("qi",x.id)).length?win.filter(x=>!QH.seen("qi",x.id)):[ord[0]]);QH.add("qi",k.id);lastQ.push(k.id);if(lastQ.length>4)lastQ.shift();return k}
 function kanjiQ(level,force){const k=pickItem(level);const pool=k.v?V[level]:K[level];const type=force||QH.order("qt",["meaning","meaning2","reading","kanji"],x=>k.id+":"+x)[0].replace("2","");if(!force)QH.add("qt",k.id+":"+type);const others=shuffle(pool.filter(o=>o.c!==k.c&&o.m!==k.m&&o.r!==k.r)).slice(0,3);
  const w=k.v?"word":"kanji",cnt=Math.min(MASTER_N,(S.ks[k.id]||{}).c||0),tag=`<span class="qtag ${k.v?"vw":""}">${k.v?"単語 VOCAB":"漢字 KANJI"}</span><span class="qstar">${"★".repeat(cnt)}${"☆".repeat(MASTER_N-cnt)}</span><br>`,vc=k.v?" voc":"";
  if(type==="meaning")return{k,type,prompt:k.c,pcls:vc,hint:tag+`What does this ${w} mean?`,ans:k.m,opts:shuffle([k.m,...others.map(o=>o.m)])};
