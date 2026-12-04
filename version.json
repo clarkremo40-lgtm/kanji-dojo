@@ -1,13 +1,12 @@
 {
- "build": 82,
- "version": "8.4.1",
+ "build": 83,
+ "version": "8.4.2",
  "file": "app.html",
- "size": 1151659,
+ "size": 1152653,
  "minNative": 6,
  "notes": [
-  "🎬 Reels loop like TikTok — plays again until you stop or swipe",
-  "🔢 Tap 1–4 to jump to any part · 🔂 Repeat one part",
-  "✨ New anime/manga look: speech bubbles, speed lines, live progress"
+  "🔀 Study pop-up & quizzes: no more repeated questions — every kanji/word comes up before any repeats",
+  "🧠 Pop-up and app now share one question history"
  ],
  "native": {
   "build": 20,

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=82,KD_VER="8.4.1",KD_NATIVE=20;
+var KD_BUILD=83,KD_VER="8.4.2",KD_NATIVE=20;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -3965,7 +3965,8 @@ let lastQ=[];
 let QFORCE=[];
 function pickItem(level){{const fi=QFORCE.findIndex(x=>x.l===level);if(fi>=0){const k=QFORCE.splice(fi,1)[0];lastQ.push(k.id);if(lastQ.length>4)lastQ.shift();return k}}const all=ITEMS(level).filter(x=>!lastQ.includes(x.id));const un=all.filter(x=>!isM(x));
  /* focus on items not yet answered right 3 times; mastered ones come back sometimes for review */
- const src=un.length&&(Math.random()<0.85||un.length===all.length)?un:all;const sm=shuffle((src.length?src:ITEMS(level)).slice()).slice(0,14);const k=QH.order("qi",sm,x=>x.id)[0];QH.add("qi",k.id);lastQ.push(k.id);if(lastQ.length>4)lastQ.shift();return k}
+ /* no-repeat: only the 30% least-recently-seen items (never-seen first) can come up, so every item is shown before any repeats; inside that window, not-yet-mastered ones get priority */
+ const pool=all.length?all:ITEMS(level),ord=QH.order("qi",pool,x=>x.id),win=ord.slice(0,Math.max(1,Math.ceil(ord.length*.3)));const wu=win.filter(x=>!isM(x));const src=wu.length&&Math.random()<0.85?wu:win;const sm=QH.order("qi",src,x=>x.id);const k=sm[0];QH.add("qi",k.id);lastQ.push(k.id);if(lastQ.length>4)lastQ.shift();return k}
 function kanjiQ(level,force){const k=pickItem(level);const pool=k.v?V[level]:K[level];const type=force||QH.order("qt",["meaning","meaning2","reading","kanji"],x=>k.id+":"+x)[0].replace("2","");if(!force)QH.add("qt",k.id+":"+type);const others=shuffle(pool.filter(o=>o.c!==k.c&&o.m!==k.m&&o.r!==k.r)).slice(0,3);
  const w=k.v?"word":"kanji",cnt=Math.min(MASTER_N,(S.ks[k.id]||{}).c||0),tag=`<span class="qtag ${k.v?"vw":""}">${k.v?"単語 VOCAB":"漢字 KANJI"}</span><span class="qstar">${"★".repeat(cnt)}${"☆".repeat(MASTER_N-cnt)}</span><br>`,vc=k.v?" voc":"";
  if(type==="meaning")return{k,type,prompt:k.c,pcls:vc,hint:tag+`What does this ${w} mean?`,ans:k.m,opts:shuffle([k.m,...others.map(o=>o.m)])};
@@ -5854,7 +5855,7 @@ function rlGloss(k,host){const g=RLX[k];if(!g)return;const card=`<div class="rGl
  else{const d=document.createElement("div");d.className="rGlPop";d.innerHTML=card;document.body.appendChild(d);setTimeout(()=>document.addEventListener("click",function f(){d.remove();document.removeEventListener("click",f)}),10)}
  const sb=(host||document).querySelector(".rGlS");if(sb)sb.onclick=e=>{e.stopPropagation();speakJP(k)};sfx.pop()}
 function kdBg(){try{rlStop(true)}catch(e){}try{if(IS_APK&&nativeBuild()>=11)native("speak?t="+encodeURIComponent(" "))}catch(e){}}
-document.addEventListener("visibilitychange",()=>{if(document.hidden)kdBg()});window.addEventListener("pagehide",kdBg);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)kdBg()});window.addEventListener("pagehide",kdBg);document.addEventListener("visibilitychange",()=>{if(document.hidden)try{QH.d&&QH.flush()}catch(e){}});
 document.addEventListener("click",e=>{const w=e.target.closest&&e.target.closest(".rw");if(!w)return;e.stopPropagation();const reel=w.closest(".reel");if(reel){rlStop(true);rlGloss(w.dataset.k,reel)}else rlGloss(w.dataset.k,null)},true);
 function renderReels(){const v=$("#v-reels");if(!v.dataset.ok){v.dataset.ok=1;
   v.innerHTML=`<div class="rlHead"><div class="rlTabs"><button data-t="fy" class="on">For you</button><button data-t="saved">❤️ Saved</button><button data-t="radio">🎙️ Radio</button></div>
@@ -6487,9 +6488,12 @@ function jGenListen(lv,n){const T=JG_TIER[lv],out=[];JCONT[lv].listen.forEach((x
 function qREAD(lv){return jGenRead(lv,2).flatMap(p=>p.q.slice(0,2).map(q=>({t:"read",passage:p.t,pen:p.en,prompt:esc(q[0]),opts:shuffle(q.slice(1)),ans:q[1],expl:"Passage: "+p.en})))}
 function qLISTEN(lv){return jGenListen(lv,3).map(x=>({t:"listen",id:x.id,roles:x.roles,lines:x.s,prompt:esc(x.q[0]),opts:shuffle(x.q.slice(1)),ans:x.q[1],expl:x.en,script:x.s}))}
 /* ================= NO-REPEAT ENGINE: remembers what you were asked, always serves the least-recent first ================= */
-const QH={d:null,_t:0,load(){if(this.d)return;try{this.d=JSON.parse(localStorage.getItem("kd_qh")||"{}")}catch(e){this.d={}}},
+const QH={d:null,_t:0,_r:0,
+ /* re-read storage and merge (newest wins) so the Study Lock pop-up, the app and other screens never overwrite each other's history */
+ load(){const now=Date.now();if(this.d&&now-this._r<1500)return;this._r=now;let st={};try{st=JSON.parse(localStorage.getItem("kd_qh")||"{}")||{}}catch(e){}if(!this.d){this.d=st;return}for(const c in st){const m=this.d[c]||(this.d[c]={}),o=st[c];for(const k in o)if(!(m[k]>=o[k]))m[k]=o[k]}},
+ flush(){try{let st={};try{st=JSON.parse(localStorage.getItem("kd_qh")||"{}")||{}}catch(e){}for(const c in st){const m=this.d[c]||(this.d[c]={}),o=st[c];for(const k in o)if(!(m[k]>=o[k]))m[k]=o[k]}localStorage.setItem("kd_qh",JSON.stringify(this.d))}catch(e){}},
  seen(ctx,k){this.load();return(this.d[ctx]||{})[k]||0},
- add(ctx,k){this.load();const m=this.d[ctx]||(this.d[ctx]={});m[k]=Date.now()+(this._t++);const ks=Object.keys(m);if(ks.length>900){ks.sort((a,b)=>m[a]-m[b]).slice(0,200).forEach(x=>delete m[x])}clearTimeout(this._s);this._s=setTimeout(()=>{try{localStorage.setItem("kd_qh",JSON.stringify(this.d))}catch(e){}},400)},
+ add(ctx,k){this.load();const m=this.d[ctx]||(this.d[ctx]={});m[k]=Date.now()+(this._t++);const ks=Object.keys(m);if(ks.length>6000){ks.sort((a,b)=>m[a]-m[b]).slice(0,500).forEach(x=>delete m[x])}clearTimeout(this._s);if((typeof STUDY!=="undefined"&&STUDY)||(typeof GATE!=="undefined"&&GATE))this.flush();else this._s=setTimeout(()=>this.flush(),300)},
  order(ctx,arr,kf){this.load();const m=this.d[ctx]||{};return shuffle(arr.slice()).sort((a,b)=>(m[kf(a)]||0)-(m[kf(b)]||0))},
  pick(ctx,arr,kf,n){const o=this.order(ctx,arr,kf).slice(0,n);o.forEach(x=>this.add(ctx,kf(x)));return o}};
 function hsh(s){let h=0;s=String(s);for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return(h>>>0).toString(36)}
