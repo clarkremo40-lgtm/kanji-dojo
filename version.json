@@ -1,14 +1,15 @@
 {
- "build": 86,
- "version": "8.6",
+ "build": 87,
+ "version": "8.7",
  "file": "app.html",
- "size": 1299772,
+ "size": 1343062,
  "minNative": 6,
  "notes": [
-  "🇬🇧 NEW: English Dojo — tap “Learn English” at the top of Learn",
-  "🗣️ Pronunciation Lab (L/R, TH, V/B…) with ear tests + mic check",
-  "🎙️ Speak & Check, 💯 Filler Killer drills, vocab, grammar, native phrases",
-  "🎌 Japanese: Pronunciation & Confidence (long vowels, っ, pitch, えーと-free drills)"
+  "🎯 NEW: English Mock Test — CEFR level + TOEIC®-style estimate (Test tab in English mode)",
+  "🎧📖✍️📚 Endless section practice, never repeats",
+  "🔁 English Daily Review (spaced repetition) + 🔀 Confusing words",
+  "⏰ Study pop-up asks English questions in English mode",
+  "🇺🇸 American English everywhere"
  ],
  "native": {
   "build": 20,
