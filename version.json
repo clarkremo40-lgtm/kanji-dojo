@@ -1,12 +1,13 @@
 {
- "build": 84,
- "version": "8.4.3",
+ "build": 85,
+ "version": "8.5",
  "file": "app.html",
- "size": 1152920,
+ "size": 1206101,
  "minNative": 6,
  "notes": [
-  "⭐ Study Time: 3-star kanji/words never come back — always new questions",
-  "➕ When almost everything is mastered, the next level's words join in"
+  "🧩 NEW: Explain It — type what you heard (like tabenaishi) and see every piece explained: 食べ + ない + し",
+  "🤔 Misheard a sound? It guesses what you meant",
+  "🌐 Translator: “Explain the grammar” button"
  ],
  "native": {
   "build": 20,
