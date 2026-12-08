@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=85,KD_VER="8.5",KD_NATIVE=20;
+var KD_BUILD=86,KD_VER="8.6",KD_NATIVE=20;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1147,6 +1147,68 @@ nav button.on .navAv{box-shadow:0 0 0 2px #ff5c7a}
 .pw .pmCode{margin-top:8px}
 
 /* translator */
+.trk{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#efeaff;border-radius:18px;padding:4px;margin:2px 0 14px;isolation:isolate}
+.trk button{position:relative;z-index:1;border:0;background:none;border-radius:14px;padding:9px 6px;font-weight:900;font-size:13.5px;color:#7b6aa8;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;transition:color .25s}.trk button span{font-size:18px}.trk button small{font-size:10px;font-weight:800;opacity:.7;width:100%;text-align:center;margin-top:-3px}
+.trk button.on{color:#fff}.trkPill{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:14px;transition:transform .35s cubic-bezier(.3,1.3,.5,1),background .3s;background:linear-gradient(135deg,#ff4d6d,#ff8a3d);box-shadow:0 6px 14px rgba(255,77,109,.35)}.trkPill.en{transform:translateX(100%);background:linear-gradient(135deg,#2563eb,#7c3aed);box-shadow:0 6px 14px rgba(37,99,235,.35)}
+.enHero{display:flex;align-items:center;gap:12px;border-radius:24px;padding:18px 16px;color:#fff;background:radial-gradient(120% 120% at 100% 0,#ef4444 0,transparent 45%),linear-gradient(135deg,#1e3a8a,#2563eb 55%,#7c3aed);box-shadow:0 14px 30px rgba(37,99,235,.35);position:relative;overflow:hidden}
+.enHero::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,rgba(255,255,255,.06) 0 10px,transparent 10px 22px)}.enHeroT{position:relative;z-index:1;flex:1}.enHeroT small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.6px;opacity:.9}.enHeroT b{display:block;font-size:21px;line-height:1.2;margin:3px 0}.enHeroT span{font-size:12.5px;opacity:.92}
+.enFlag{position:relative;z-index:1;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-weight:900;font-size:24px;background:#fff;color:#1e3a8a;box-shadow:4px 4px 0 #ef4444;transform:rotate(6deg)}
+.enWotd{margin-top:12px;background:#fff;border-radius:20px;padding:14px 16px;box-shadow:0 6px 18px rgba(37,99,235,.1);border:2px solid #dbe6ff}.enWotd small{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#5b7bd8}.enWT{display:flex;align-items:center;gap:10px;margin-top:4px}.enWT b{font-size:28px;color:#1e3a8a}.enSp{border:0;background:#eef3ff;border-radius:50%;width:38px;height:38px;font-size:17px;flex:none}
+.enWP{font-size:13px;color:#6b7aa8}.enWP u{text-decoration:none;font-weight:900;color:#2563eb;letter-spacing:.5px}.enWM{margin-top:6px;font-weight:800;font-size:14px;color:#2a1b3d}.enWE{margin-top:6px;font-size:13.5px;color:#4f4668;font-style:italic;cursor:pointer}
+.etile{cursor:pointer;width:100%;text-align:left;font-family:inherit}
+.tile.feat.enP{background:linear-gradient(135deg,#2563eb,#06b6d4)!important;box-shadow:0 12px 28px rgba(37,99,235,.3)!important}.tile.feat.enS{background:linear-gradient(135deg,#7c3aed,#ec4899)!important;box-shadow:0 12px 28px rgba(124,58,237,.3)!important;margin-top:10px}
+.tile.feat.enF{background:linear-gradient(135deg,#ef4444,#f59e0b)!important;box-shadow:0 12px 28px rgba(239,68,68,.3)!important;margin-top:10px}.tile.feat.enN{background:linear-gradient(135deg,#0ea5e9,#22c55e)!important;box-shadow:0 12px 28px rgba(14,165,233,.3)!important}
+.tile.feat.enR{background:linear-gradient(135deg,#f97316,#db2777)!important;box-shadow:0 12px 28px rgba(249,115,22,.3)!important;margin-top:10px}.tile.feat.jpT{background:linear-gradient(135deg,#ff4d6d,#7c3aed)!important;box-shadow:0 12px 28px rgba(255,77,109,.3)!important;margin-top:10px}
+#v-eng .tile.feat.trT{margin-top:10px}
+.pr{padding-bottom:18px}.prHero{display:flex;align-items:center;gap:12px;margin-top:38px;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(135deg,#2563eb,#06b6d4);box-shadow:0 12px 26px rgba(37,99,235,.28)}.prHero.ja{background:linear-gradient(135deg,#ff4d6d,#7c3aed)}.prHero.sp{background:linear-gradient(135deg,#7c3aed,#ec4899)}.prHero.vo{background:linear-gradient(135deg,#1e3a8a,#2563eb)}.prHero.gr{background:linear-gradient(135deg,#0f766e,#2563eb)}.prHero.na{background:linear-gradient(135deg,#0ea5e9,#22c55e)}.prHero.re{background:linear-gradient(135deg,#f97316,#db2777)}.prHero.cf{background:linear-gradient(135deg,#ef4444,#f59e0b)}.prHero.cf.ja{background:linear-gradient(135deg,#ff4d6d,#f59e0b)}
+.prHero>span{font-size:36px}.prHero small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.5px;opacity:.9}.prHero b{display:block;font-size:18px;line-height:1.25}.prHero em{display:block;font-style:normal;font-size:12px;opacity:.92;margin-top:3px}
+.prList{margin-top:12px;display:flex;flex-direction:column;gap:8px}.prIt{display:flex;align-items:center;gap:12px;border:0;background:#fff;border-radius:18px;padding:12px 14px;text-align:left;box-shadow:0 4px 14px rgba(80,50,160,.07);font-family:inherit}
+.prE{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:#f1f5ff;flex:none}.prE.num{font-weight:900;color:#2563eb;font-size:18px}.prT{flex:1;min-width:0}.prT b{display:block;font-size:15.5px;color:#2a1b3d}.prT small{font-size:12.5px;color:#8a82a3}.prSc{font-weight:900;font-size:13px;color:#2563eb}
+.prBack{margin-top:38px;border:0;background:#f1f5ff;color:#2563eb;font-weight:900;border-radius:99px;padding:7px 13px;font-family:inherit}
+.snd{text-align:center;margin-top:10px}.sndE{font-size:46px}.snd b{display:block;font-size:24px;color:#1e3a8a}.snd small{font-size:14px;color:#6b7aa8;font-weight:800}
+.prCard{margin-top:12px;background:#fff;border-radius:20px;padding:14px;box-shadow:0 4px 14px rgba(80,50,160,.07)}.prH{font-weight:900;font-size:15px;color:#2a1b3d;margin-bottom:6px}.prH em{font-style:normal;font-weight:700;font-size:12px;color:#9a93ad;margin-left:6px}.prCard p{margin:6px 0 0;font-size:14px;line-height:1.6;color:#3f3658}.prJa{background:#fff5f7;border-radius:12px;padding:8px 10px;color:#7a2741!important;font-size:13px!important}
+.prPairs{display:flex;flex-direction:column;gap:7px}.prPair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px}.prPair button{border:0;border-radius:12px;padding:10px 6px;font-weight:900;font-size:15px;background:#eef3ff;color:#1e3a8a;font-family:inherit}.prPair button:active{transform:scale(.95)}.prPair i{font-style:normal;font-size:11px;font-weight:900;color:#b9b0d4}
+.prQ{text-align:center;font-weight:800;color:#8a82a3;font-size:13px}.prPlay{display:block;margin:8px auto;border:0;border-radius:99px;padding:10px 18px;font-weight:900;background:#eef3ff;color:#2563eb;font-family:inherit}.prPlay.big{width:72px;height:72px;border-radius:50%;font-size:30px;padding:0}
+.prOpts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}.prOpts button,.enOpts button{border:2.5px solid #e3e9ff;background:#fff;border-radius:14px;padding:13px 8px;font-weight:900;font-size:16px;color:#2a1b3d;font-family:inherit;transition:.15s}
+.prOpts button.ok,.enOpts button.ok{background:#22c55e;border-color:#22c55e;color:#fff}.prOpts button.no,.enOpts button.no{background:#ef4444;border-color:#ef4444;color:#fff;animation:shake .35s}
+.prDone{text-align:center;font-weight:900;font-size:18px;color:#2a1b3d;margin:6px 0 10px}.prDone.big{font-size:34px;margin:60px 0 18px}
+.prSay{display:flex;flex-wrap:wrap;gap:7px}.prSay button{border:2px solid #e3e9ff;background:#fff;border-radius:99px;padding:9px 14px;font-weight:900;font-size:15px;color:#1e3a8a;font-family:inherit}.prSay button.rec{background:#ef4444;color:#fff;border-color:#ef4444;animation:recP 1s infinite}.prSay button.done{border-color:#22c55e;background:#effdf4}
+@keyframes recP{50%{box-shadow:0 0 0 8px rgba(239,68,68,.2)}}
+.prRes{margin-top:10px;font-size:13.5px;color:#4f4668;background:#f8f9ff;border-radius:12px;padding:9px 11px;line-height:1.5}
+.prCard.tw{background:linear-gradient(135deg,#fff,#f4f0ff)}.prTw{font-size:17px;font-weight:900;color:#4c1d95;line-height:1.4}.prTwB,.spB{display:flex;gap:8px;margin-top:10px}.prTwB button,.spB button{flex:1;border:0;border-radius:12px;padding:10px;font-weight:900;background:#eef3ff;color:#2563eb;font-family:inherit}
+.spCard{margin-top:14px;background:#fff;border-radius:22px;padding:18px 16px;box-shadow:0 8px 24px rgba(124,58,237,.12)}.spT{font-size:22px;font-weight:900;line-height:1.45;color:#2a1b3d}.spT span{border-radius:6px;padding:0 2px;transition:.3s}.spT span.ok{background:#dcfce7;color:#15803d}.spT span.no{background:#fee2e2;color:#b91c1c}.spJ{margin-top:6px;font-size:13px;color:#8a82a3}
+.spMic{display:flex;flex-direction:column;align-items:center;gap:2px;margin:16px auto 0;border:0;width:118px;height:118px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 12px 26px rgba(124,58,237,.4),0 0 0 8px rgba(124,58,237,.12);font-family:inherit;justify-content:center}.spMic span{font-size:36px}.spMic b{font-size:12.5px}.spMic.rec{animation:recP 1s infinite;background:linear-gradient(135deg,#ef4444,#f59e0b)}
+.spRes{margin-top:14px;text-align:center;font-size:14px;color:#4f4668;line-height:1.5}.spSc{font-size:44px;font-weight:900}.spSc.g{color:#16a34a}.spSc.m{color:#f59e0b}.spSc.b{color:#ef4444}.spHeard{margin-top:6px;font-size:12.5px;color:#9a93ad;font-style:italic}
+.voLv{margin-top:12px;background:#fff;border-radius:20px;padding:14px;box-shadow:0 4px 14px rgba(37,99,235,.08)}.voLvH{display:flex;justify-content:space-between;align-items:baseline}.voLvH b{font-size:17px;color:#1e3a8a}.voLvH small{font-weight:800;color:#8a82a3;font-size:12px}.voBar{height:7px;border-radius:9px;background:#eef3ff;margin-top:8px;overflow:hidden}.voBar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#22c55e);border-radius:9px}
+.voB{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}.voB button{border:0;border-radius:12px;padding:10px 4px;font-weight:900;font-size:12.5px;background:#eef3ff;color:#1e3a8a;font-family:inherit}
+.voTitle{font-size:22px;font-weight:900;color:#1e3a8a;margin:10px 0 4px}.voRow{display:flex;gap:10px;align-items:flex-start;background:#fff;border-radius:16px;padding:11px 12px;margin-top:7px}.voRow>div{flex:1;min-width:0}.voRow b{font-size:16px;color:#2a1b3d}.voRow u{text-decoration:none;font-size:12px;color:#2563eb;font-weight:800}.voRow small{display:block;font-size:12.5px;color:#6f6688;margin-top:2px}.voRow em{display:block;font-size:12.5px;color:#8a82a3;margin-top:3px;cursor:pointer}.voRow>span{font-size:11px}
+.fcTop{display:flex;justify-content:space-between;align-items:center}.fcTop small{font-weight:900;color:#8a82a3;margin-top:38px}.qKind{color:#2563eb!important}
+.enFc{margin-top:16px;height:250px;position:relative;perspective:900px;cursor:pointer}.enFc>div{position:absolute;inset:0;border-radius:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:18px;text-align:center;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .5s cubic-bezier(.3,1.2,.5,1)}
+.fcF{background:linear-gradient(135deg,#1e3a8a,#2563eb 60%,#7c3aed);color:#fff;box-shadow:0 14px 30px rgba(37,99,235,.35)}.fcF b{font-size:38px}.fcF u{text-decoration:none;font-weight:800;opacity:.85}.fcF small{opacity:.7;font-size:12px}
+.fcB{background:#fff;transform:rotateY(180deg);box-shadow:0 14px 30px rgba(37,99,235,.15);border:3px solid #dbe6ff}.fcB b{font-size:20px;color:#2a1b3d}.fcB em{color:#6f6688;font-size:14px}.enFc.flip .fcF{transform:rotateY(-180deg)}.enFc.flip .fcB{transform:rotateY(0)}
+.fcAns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}.fcAns button{border:0;border-radius:16px;padding:14px;font-weight:900;font-size:15px;font-family:inherit}.fcAns .no{background:#fee2e2;color:#b91c1c}.fcAns .ok{background:#dcfce7;color:#15803d}
+.qBar{height:6px;border-radius:9px;background:#eef3ff;margin-top:8px;overflow:hidden}.qBar i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#7c3aed);transition:width .4s}
+.enQ{margin-top:20px;text-align:center}.enQ b{display:block;font-size:21px;line-height:1.4;color:#2a1b3d}.enOpts{display:flex;flex-direction:column;gap:8px;margin-top:16px}.enOpts.sm{margin-top:8px;flex-direction:row;flex-wrap:wrap}.enOpts.sm button{flex:1;min-width:30%;padding:10px 6px;font-size:14.5px}
+.enWhy{margin-top:12px;border-radius:14px;padding:10px 44px 10px 12px;position:relative;font-weight:800;font-size:14px;line-height:1.5}.enWhy.ok{background:#effdf4;color:#15803d}.enWhy.no{background:#fff1f1;color:#b91c1c}.enWhy small{display:block;font-weight:700;color:#4f4668;margin-top:2px}.enWhy button{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:#fff;border-radius:50%;width:32px;height:32px}
+#qNx{margin-top:10px}
+.grT{margin-top:10px}.grT small{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#2563eb}.grT b{display:block;font-size:24px;color:#1e3a8a;line-height:1.2}.grT span{font-size:14px;color:#8a82a3;font-weight:800}
+.grEx{display:block;width:100%;text-align:left;border:0;background:#f8f9ff;border-radius:12px;padding:9px 38px 9px 11px;margin-top:6px;position:relative;font-family:inherit}.grEx b{display:block;font-size:15px;color:#2a1b3d}.grEx small{font-size:12.5px;color:#8a82a3}.grEx em{position:absolute;right:10px;top:50%;transform:translateY(-50%);font-style:normal}
+.grQ{margin-top:12px}.grQ>b{font-size:15px;color:#2a1b3d}
+.naTip{margin-top:10px;background:#ecfeff;border-radius:14px;padding:10px 12px;font-size:13.5px;color:#0e7490;line-height:1.5}
+.naIt{margin-top:9px;background:#fff;border-radius:16px;padding:12px;box-shadow:0 3px 10px rgba(14,165,233,.08)}.naH{display:flex;justify-content:space-between;align-items:center;gap:8px}.naH b{font-size:17px;color:#0c4a6e}.naH button{border:0;background:#eef3ff;border-radius:50%;width:34px;height:34px;flex:none}
+.naM{font-size:13.5px;color:#4f4668;margin-top:3px}.naEx{display:block;border:0;background:none;padding:0;margin-top:5px;font-style:italic;color:#6f6688;font-size:13.5px;text-align:left;font-family:inherit}.naPr{margin-top:8px;border:0;border-radius:99px;padding:6px 12px;font-weight:900;font-size:12.5px;background:#f5f0ff;color:#7c3aed;font-family:inherit}
+.cfDrill{margin-top:14px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 24px rgba(239,68,68,.12);text-align:center}.cfDT{font-weight:900;color:#ef4444;font-size:13px;letter-spacing:1px}.cfTopic{font-size:19px;font-weight:900;color:#2a1b3d;margin-top:6px;line-height:1.35}
+.cfTB{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.cfTB button{border:0;background:#fff4ed;color:#c2410c;font-weight:900;border-radius:99px;padding:6px 12px;font-family:inherit}.cfTB span{font-size:12.5px;font-weight:800;color:#8a82a3}
+.cfLen{display:inline-flex;background:#f6f3ff;border-radius:99px;padding:3px;margin-top:12px}.cfLen button{border:0;background:none;border-radius:99px;padding:6px 14px;font-weight:900;color:#8a82a3;font-family:inherit}.cfLen button.on{background:#fff;color:#ef4444;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+#cfGo{background:linear-gradient(135deg,#ef4444,#f59e0b);box-shadow:0 12px 26px rgba(239,68,68,.35),0 0 0 8px rgba(239,68,68,.12)}
+.cfRing{position:relative;width:120px;height:120px;margin:14px auto 0}.cfRing svg{width:100%;height:100%;transform:rotate(-90deg)}.cfRing circle{fill:none;stroke-width:8}.cfRing .bg{stroke:#fde7dd}.cfRing .fg{stroke:#ef4444;stroke-linecap:round;transition:stroke-dashoffset 1s linear}.cfRing b{position:absolute;inset:0;display:grid;place-items:center;font-size:34px;font-weight:900;color:#2a1b3d}
+.cfHint{margin-top:8px;font-weight:800;color:#8a82a3;font-size:13px}.cfTx{margin-top:10px;min-height:40px;background:#fafafa;border-radius:12px;padding:9px;font-size:14px;color:#3f3658;text-align:left;line-height:1.5}.cfTx.done{max-height:160px;overflow:auto}
+.cfTap{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-top:10px}.cfTap button{border:0;border-radius:14px;padding:11px;font-weight:900;font-family:inherit}.cfTap button:first-child{background:#fff4ed;color:#c2410c}.cfTap button:last-child{background:#2a1b3d;color:#fff}.cfNote{display:block;margin-top:6px;color:#a39bb8;font-size:11px}
+.cfOut{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}.cfBig{border-radius:18px;padding:12px;font-size:36px;font-weight:900}.cfBig small{display:block;font-size:12px;font-weight:800;opacity:.8}.cfBig.g{background:#dcfce7;color:#15803d}.cfBig.m{background:#fef3c7;color:#b45309}.cfBig.b{background:#fee2e2;color:#b91c1c}.cfBig.n{background:#eef3ff;color:#1e3a8a}
+.cfVerdict{margin-top:10px;font-weight:800;font-size:14px;color:#2a1b3d;line-height:1.5}.cfF{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:8px}.cfF span{background:#fee2e2;color:#b91c1c;border-radius:99px;padding:4px 10px;font-weight:900;font-size:12.5px}
+.cfSw{padding:9px 0;border-top:1px dashed #eee6ff}.cfSw:first-of-type{border-top:0}.cfSw>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cfSw s{color:#ef4444;font-weight:800;text-decoration-thickness:2px}.cfSw i{font-style:normal;color:#b9b0d4;font-weight:900}.cfSw b{color:#15803d}.cfSw small{display:block;font-size:12.5px;color:#6f6688;margin-top:3px;line-height:1.45}
+.cfTip{padding:9px 0;border-top:1px dashed #eee6ff}.cfTip:first-of-type{border-top:0}.cfTip b{display:block;font-size:14.5px;color:#2a1b3d}.cfTip span{display:block;font-size:13px;color:#4f4668;line-height:1.45}.cfTip small{font-size:12px;color:#9a6276}
+.btn.ghost{background:#f1f5ff!important;color:#2563eb!important;box-shadow:none!important}
 .tile.feat.gxT{background:linear-gradient(135deg,#ff4d8d,#ff8a3d 55%,#ffcf5c)!important;box-shadow:0 12px 28px rgba(255,77,141,.3)!important;margin-top:10px}.gxT .featArt span{font-weight:900}
 .gx{padding-bottom:20px}.gxHero{display:flex;align-items:center;gap:12px;margin-top:38px;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(135deg,#ff4d8d,#ff8a3d);box-shadow:0 12px 26px rgba(255,77,141,.3)}.gxHero>span{font-size:38px}.gxHero small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.6px;opacity:.9}.gxHero b{display:block;font-size:19px;line-height:1.2}.gxHero em{display:block;font-style:normal;font-size:12px;opacity:.92;margin-top:3px}
 .gxIn{display:flex;gap:8px;margin-top:14px}.gxIn input{flex:1;min-width:0;border:2.5px solid #eee6ff;border-radius:16px;padding:14px;font-size:17px;font-weight:700;outline:none;background:#fff;color:#2a1b3d}.gxIn input:focus{border-color:#ff4d8d}.gxIn button{border:0;border-radius:16px;padding:0 18px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(135deg,#ff4d8d,#7b5cff);box-shadow:0 6px 14px rgba(255,77,141,.3)}
@@ -1285,7 +1347,7 @@ body.reelMode header{display:none}
 
   <main id="main">
     <!-- HOME -->
-    <section class="view on" id="v-home">
+    <section class="view on" id="v-home"><div id="trkJ"></div>
       <div class="hello" id="hello">
         <div class="helloTop"><div class="helloCat"><svg viewBox="0 0 64 64" class="catBob"><ellipse cx="32" cy="60" rx="18" ry="3" fill="rgba(120,90,180,.18)"/>
 <path d="M14 22 L18 4 L28 16 Z M50 22 L46 4 L36 16 Z" fill="#2b59c3"/><path d="M17 18 L19 9 L25 16 Z M47 18 L45 9 L39 16 Z" fill="#ff9eb5"/>
@@ -1320,6 +1382,7 @@ body.reelMode header{display:none}
       <button class="tile feat trT" data-act="trans"><div class="featTxt"><small>TRANSLATOR · 翻訳</small><b>Translate anything 🌐</b><span>English ⇄ 日本語 ⇄ Filipino, with furigana &amp; romaji</span></div><div class="featArt"><span>A</span><span>⇄</span><span>あ</span><span>🔊</span></div></button>
       <button class="tile feat gxT" data-act="explain"><div class="featTxt"><small>EXPLAIN IT · これ何？</small><b>Heard it, forgot it? 🧩</b><span>Type what you heard (like <b>tabenaishi</b>) → every piece explained: 食べ + ない + し</span></div><div class="featArt"><span>食</span><span>+</span><span>し</span></div></button>
       <button class="tile feat snT" data-act="native"><div class="featTxt"><small>SOUND NATIVE · ネイティブっぽく</small><b>Talk like a real Japanese</b><span>Casual forms, reactions, natural endings + pronunciation &amp; pitch lab</span></div><div class="featArt"><span>🗣️</span><span>🎌</span><span>👄</span><span>🎧</span></div></button>
+      <button class="tile feat jpT" data-act="jpron"><div class="featTxt"><small>PRONUNCIATION &amp; CONFIDENCE · 発音と自信</small><b>Sound clear, drop the えーと 🎤</b><span>Long vowels, っ, ん, pitch · filler swaps · timed speaking drills</span></div><div class="featArt"><span>🎤</span></div></button>
       <button class="tile feat" data-act="places"><div class="featTxt"><small>21 PLACES · ROLEPLAYS</small><b>Real-life Japanese</b><span>Restaurant, konbini, hospital, train, city hall…</span></div><div class="featArt"><span>🍜</span><span>🏥</span><span>🚃</span><span>🏪</span></div></button>
       <button class="tile feat pod" data-act="pod"><div class="featTxt"><small>LEVEL-BASED PODCAST</small><b>Japanese Podcast</b><span>Yumi &amp; Takeshi chat at your level</span></div><div class="featArt"><span>🎙️</span><span>🎧</span></div></button>
       <div class="card hero kotdCard">
@@ -1356,6 +1419,7 @@ body.reelMode header{display:none}
     </section>
 
     <!-- WRITE -->
+    <section class="view" id="v-eng"></section>
     <section class="view" id="v-write">
       <button class="subBack" data-back="1">← Learn</button>
       <h2><small>KANJI WRITING</small>書く練習</h2>
@@ -4326,7 +4390,7 @@ function renderHello(){const el=$("#hello");if(!el)return;const h=new Date().get
  }catch(e){}
  $("#upList").innerHTML=steps.slice(0,3).map((s,i)=>`<button class="upRow" data-i="${i}"><span class="upI">${s[0]}</span><div class="grow"><b>${esc(s[1])}</b><span>${esc(s[2])}</span></div><i>›</i></button>`).join("");
  $$("#upList .upRow").forEach(b=>b.onclick=()=>{sfx.pop();steps[+b.dataset.i][3]()})}
-$$(".tile").forEach(t=>t.onclick=()=>{sfx.pop();const a=t.dataset.act;if(a==="flash")openFlash();if(a==="quiz")openQuiz();if(a==="lock")showLock();if(a==="game")go("game");if(a==="gram")go("gram");if(a==="write")go("write");if(a==="fuse")openFusion();if(a==="pod")podOpen();if(a==="dict")openDict();if(a==="places")openPlaces();if(a==="backup")openBackup();if(a==="cmp")openCmpHome();if(a==="native")openNative();if(a==="srs")openSRS();if(a==="trans")openTranslator();if(a==="explain")openExplain()});
+$$(".tile").forEach(t=>t.onclick=()=>{sfx.pop();const a=t.dataset.act;if(a==="flash")openFlash();if(a==="quiz")openQuiz();if(a==="lock")showLock();if(a==="game")go("game");if(a==="gram")go("gram");if(a==="write")go("write");if(a==="fuse")openFusion();if(a==="pod")podOpen();if(a==="dict")openDict();if(a==="places")openPlaces();if(a==="backup")openBackup();if(a==="cmp")openCmpHome();if(a==="native")openNative();if(a==="srs")openSRS();if(a==="trans")openTranslator();if(a==="jpron")openPron("ja");if(a==="explain")openExplain()});
 
 /* sheet */
 let SHEET=0;function openSheet(html){SHEET++;$("#sheetBody").innerHTML=html;$("#sheet").classList.add("on")}
@@ -5138,7 +5202,7 @@ $("#sSound").onclick=()=>{S.sound=!S.sound;save();renderProg()};
 $("#sReset").onclick=e=>{const b=e.target;if(b.dataset.c){const keep={lockOpen:S.lockOpen,sound:S.sound,music:S.music,phoneLock:S.phoneLock,study:S.study,lv:S.lv,alarm:Object.assign({},DEF.alarm,{t:S.alarm.t,on:S.alarm.on,fired:S.alarm.fired}),alarms:S.alarms,alFired:S.alFired};S=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);save();renderAll();toast("Progress reset");b.dataset.c="";b.textContent="Reset"}else{b.dataset.c=1;b.textContent="Tap again to confirm";setTimeout(()=>{b.dataset.c="";b.textContent="Reset"},3000)}};
 
 /* ================= NAV ================= */
-function go(v){const nv={write:"home",gram:"home",game:"home",pod:"reels"}[v]||v;if(v!=="reels")try{rlStop()}catch(e){}document.body.classList.toggle("reelMode",v==="reels");if(v==="reels")setTimeout(()=>{try{renderReels()}catch(e){console.error(e)}},0);$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===nv));if(v==="jlpt")setTimeout(()=>{try{jHome()}catch(e){}},0);if(v==="pod")setTimeout(()=>{try{podHome()}catch(e){}},0);else if(typeof podStop==="function")podStop();$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#main").scrollTop=0;
+function go(v){if(v==="home"&&S.track==="en")v="eng";const nv={write:"home",gram:"home",game:"home",pod:"reels",eng:"home"}[v]||v;if(v==="eng")setTimeout(()=>{try{enHub()}catch(e){console.error(e)}},0);if(v==="home"){const tj=$("#trkJ");if(tj)tj.innerHTML=trkHTML()}if(v!=="reels")try{rlStop()}catch(e){}document.body.classList.toggle("reelMode",v==="reels");if(v==="reels")setTimeout(()=>{try{renderReels()}catch(e){console.error(e)}},0);$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===nv));if(v==="jlpt")setTimeout(()=>{try{jHome()}catch(e){}},0);if(v==="pod")setTimeout(()=>{try{podHome()}catch(e){}},0);else if(typeof podStop==="function")podStop();$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#main").scrollTop=0;
  if(v==="home")renderHome();if(v==="write")requestAnimationFrame(()=>{sizePad();renderWrite()});if(v==="gram")renderGram();if(v==="alarm"){renderAlarm();renderRoutine();keepAwake()}if(v==="prog")renderProg();if(v==="game"){requestAnimationFrame(()=>{if(!RUN.on)runPreview()});musStart()}else musStop();
  if(v!=="game"&&$("#v-game").classList.contains("fs"))setFs(false);
  if(v!=="game"&&RUN.on){RUN.on=false;const st=$("#rStart");st.style.display="flex";st.innerHTML=`<div style="font-size:50px">⏸</div><div style="font-size:24px;font-weight:900">Paused</div><button class="btn shu" id="rGo">Run again</button>`;$("#rGo").onclick=runStart}}
@@ -5646,6 +5710,425 @@ function snPlay(t){return`<button class="snP" data-say="${esc(t)}" aria-label="L
 function pitchHL(n,len){const a=[];for(let i=0;i<=len;i++){if(n===1)a.push(i===0?1:0);else if(n===0)a.push(i===0?0:1);else a.push(i===0?0:(i<n?1:0))}return a}
 function pitchSVG(k,n){const hl=pitchHL(n,k.length),W=46,H=56,w=W*(k.length+1);const pts=hl.map((h,i)=>[W/2+i*W,h?14:40]);
  return`<svg class="snPitch" viewBox="0 0 ${w} ${H+20}" width="${w}" height="${H+20}"><polyline points="${pts.slice(0,k.length).map(p=>p.join(",")).join(" ")}" fill="none" stroke="#7b5cff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><line x1="${pts[k.length-1][0]}" y1="${pts[k.length-1][1]}" x2="${pts[k.length][0]}" y2="${pts[k.length][1]}" stroke="#c9bdf5" stroke-width="3" stroke-dasharray="4 4" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="${i<k.length?"#7b5cff":"#fff"}" stroke="${i<k.length?"#7b5cff":"#c9bdf5"}" stroke-width="3"/><text x="${p[0]}" y="${H+14}" text-anchor="middle" font-size="16" font-weight="800" fill="${i<k.length?"#2d2147":"#a89cc8"}">${i<k.length?k[i]:"が"}</text>`).join("")}</svg>`}
+/* ================= ENGLISH DOJO data (for Japanese & Filipino learners) ================= */
+/* pronunciation lessons: {t,ipa,e,tip,ja,pairs:[[a,b]],say:[words],tw} */
+const ENS=[
+{t:"L vs R",ipa:"/l/ · /r/",e:"👅",tip:"L: touch the tip of your tongue to the bump behind your top teeth and let air flow around the sides. R: pull your tongue back, DON'T touch anything, round your lips a little (like a small 'w').",ja:"L は舌先を上の歯の裏につける。R は舌をどこにもつけず、少し後ろに引いて唇を丸める。日本語の「ら」はどちらでもない！",pairs:[["light","right"],["rice","lice"],["lead","read"],["glass","grass"],["collect","correct"],["fly","fry"],["play","pray"],["long","wrong"]],say:["right","light","really","world","girl","library"],tw:"Red lorry, yellow lorry."},
+{t:"TH (think / this)",ipa:"/θ/ · /ð/",e:"😛",tip:"Put the tip of your tongue lightly between your teeth and blow air. 'think' = air only (no voice). 'this' = same position, but turn your voice on (buzz).",ja:"舌先を上下の歯で軽くはさんで息を出す。think は息だけ、this は声を出す。「さ」「ざ」にしない！",pairs:[["think","sink"],["thank","sank"],["three","tree"],["mouth","mouse"],["they","day"],["then","zen"],["bath","bus"],["thin","tin"]],say:["thank you","three","this","mother","birthday","think"],tw:"Three thin thinkers thinking thick thoughtful thoughts."},
+{t:"V vs B",ipa:"/v/ · /b/",e:"🦷",tip:"V: top teeth gently touch your bottom lip, then push air with voice — it buzzes. B: both lips close and pop open.",ja:"V は上の歯を下唇に軽く当てて声を出す（ブルブル振動）。B は唇を閉じてパッと開く。",pairs:[["very","berry"],["vest","best"],["vote","boat"],["van","ban"],["vowel","bowel"],["curve","curb"]],say:["very","video","seven","love","have","voice"],tw:"Vivian's very valuable violin."},
+{t:"F vs P / H",ipa:"/f/",e:"🌬️",tip:"F: top teeth on your bottom lip and blow air (no voice). Filipinos: don't say P. Japanese: don't say ふ (that's blowing with round lips).",ja:"F は上の歯を下唇に当てて息だけを出す。「ふ」（唇を丸める）とは違う！",pairs:[["fan","pan"],["fast","past"],["coffee","copy"],["food","who'd"],["fine","pine"],["fork","pork"]],say:["coffee","family","phone","laugh","fifteen","friend"],tw:"Fred fed Ted bread, and Ted fed Fred bread."},
+{t:"SH vs S",ipa:"/ʃ/ · /s/",e:"🤫",tip:"S: tongue close to the top teeth, smile, thin hiss 'sss'. SH: lips push forward (like 'shh, be quiet'), wider sound. 'see' ≠ 'she'.",ja:"S は口を横に引いて「スー」。SH は唇を前に突き出して「シュー」。see と she は違う音。",pairs:[["see","she"],["sip","ship"],["seat","sheet"],["sell","shell"],["sort","short"],["save","shave"]],say:["she","sea","shoes","sushi","sugar","season"],tw:"She sells seashells by the seashore."},
+{t:"Short i vs long ee",ipa:"/ɪ/ · /iː/",e:"🐑",tip:"'ship' = short and relaxed (mouth almost closed, not a full 'ee'). 'sheep' = long, smile wide. Length + mouth shape change the word!",ja:"ship は短くリラックスした「イ」と「エ」の中間。sheep は口を横に引いて長く「イー」。",pairs:[["ship","sheep"],["live","leave"],["fill","feel"],["sit","seat"],["hit","heat"],["it","eat"],["fit","feet"],["sick","seek"]],say:["sheep","ship","beach","live","leave","eat"],tw:"Is this seat free? Please sit."},
+{t:"Cat sound /æ/",ipa:"/æ/",e:"🐱",tip:"Open your mouth wide like 'a', but pull your lips to the sides like 'e' — between あ and え. 'cat', 'bad', 'man'.",ja:"「ア」と「エ」の中間。口を大きく開けながら横に引く。cat は「キャット」に近い。",pairs:[["bad","bed"],["man","men"],["cat","cut"],["hat","hot"],["sad","said"],["pan","pen"]],say:["apple","happy","black","thanks","family","have"],tw:"A black cat sat on a fat mat."},
+{t:"Lazy sound /ə/ (schwa)",ipa:"/ə/",e:"😮‍💨",tip:"The most common English sound: a short, lazy 'uh'. Unstressed vowels become 'uh': banana = buh-NA-nuh, about = uh-BOWT. Don't pronounce every vowel clearly!",ja:"英語で一番多い音。強く読まない母音はぜんぶ弱い「ア」になる。banana は「バナナ」ではなく「バ・ナー・ナ」の弱い音。",pairs:[["about","a boat"],["banana","bandana"],["today","to day"]],say:["banana","about","today","chocolate","camera","problem"],tw:"A banana for a panda in Canada."},
+{t:"Final sounds (no extra vowel)",ipa:"dog ≠ dogu",e:"✂️",tip:"End words on the consonant. Don't add a vowel: 'dog' not 'dog-u', 'bed' not 'bed-o', 'milk' not 'mi-ru-ku'. Stop the sound sharply.",ja:"子音で終わる！ dog を「ドッグ」と最後に「ウ」をつけない。milk は「ミルク」ではなく「ミォk」。",pairs:[["dog","dock"],["bag","back"],["bed","bet"],["cab","cap"],["eyes","ice"]],say:["milk","good","desk","street","world","friend"],tw:"Big black bug bit a big black bear."},
+{t:"-ED endings",ipa:"/t/ · /d/ · /ɪd/",e:"⏮️",tip:"Past -ed has 3 sounds: after p, k, s, sh, ch, f → /t/ (walked = walkt). After t or d → /id/ (wanted). Everything else → /d/ (played). Never say 'walk-ED'.",ja:"過去形 -ed は3通り：walked（ウォークト）、played（プレイド）、wanted（ウォンティド）。t / d の後だけ「イド」。",pairs:[["walked","wanted"],["played","waited"],["laughed","landed"]],say:["walked","played","wanted","watched","needed","cleaned"],tw:"I walked, talked, and waited."},
+{t:"Word stress",ipa:"PHO-to · pho-TO-gra-phy",e:"🥁",tip:"One part of each word is LOUDER, LONGER and HIGHER. Wrong stress = people can't understand you. PHO-to-graph, pho-TO-gra-pher, pho-to-GRA-phic. Hotel = ho-TEL.",ja:"英単語は一か所だけを強く・長く・高く読む。強勢の位置を間違えると通じない。hotel は「ホ・テル」(テを強く)。",pairs:[["DEsert","deSSERT"],["REcord","reCORD"],["PREsent","preSENT"]],say:["hotel","computer","banana","photograph","important","Japanese"],tw:"PHOtograph, phoTOgrapher, photoGRAphic."},
+{t:"Linking (sound native)",ipa:"pick_it_up = pi-ki-tup",e:"🔗",tip:"Natives connect words. A word ending in a consonant + a word starting with a vowel → they join: 'pick it up' = pi-ki-tup, 'an apple' = a-napple, 'turn off' = tur-noff.",ja:"子音で終わる語＋母音で始まる語はつなげて読む。pick it up は「ピキタップ」。",pairs:[["pick it up","pi-ki-tup"],["an apple","a-napple"],["turn it off","tur-ni-toff"]],say:["pick it up","an apple","check it out","come on","not at all","look at it"],tw:"Check it out, pick it up, put it on."},
+];
+/* Japanese pronunciation lessons (same format) */
+const JPS=[
+{t:"Long vowels",ipa:"おばさん ≠ おばあさん",e:"⏳",tip:"Japanese has short and long vowels — length changes the word! Hold the long one twice as long: obasan (aunt) vs obaasan (grandma).",ja:"長音は2拍分のばす。おばさん（叔母）とおばあさん（祖母）は違う！",pairs:[["おばさん","おばあさん"],["おじさん","おじいさん"],["ここ","こうこう"],["ゆき","ゆうき"],["え","ええ"],["とり","とおり"]],say:["おばあさん","ありがとう","せんせい","こうこう","すうがく"],tw:"とうきょうとっきょきょかきょく"},
+{t:"Small っ (pause)",ipa:"きて ≠ きって",e:"⏸️",tip:"っ is a tiny silent beat — stop for one beat before the next sound. kite (come) vs kitte (stamp).",ja:"小さい「っ」は1拍の「ため」。きて（来て）ときって（切手）は違う。",pairs:[["きて","きって"],["かこ","かっこ"],["まて","まって"],["さか","さっか"],["にし","にっし"]],say:["きって","ちょっと","がっこう","いっしょ","まって"],tw:"かえるぴょこぴょこみぴょこぴょこ"},
+{t:"ん (n) sound",ipa:"ん = one full beat",e:"🔔",tip:"ん is its own beat. 'ki-n-en' (no smoking, 3 beats + 1) vs 'ki-ne-n' (anniversary). Hum it for a full beat.",ja:"「ん」は1拍。きんえん（禁煙）ときねん（記念）は違う。",pairs:[["きんえん","きねん"],["げんいん","げにん"],["たんい","たに"]],say:["せんせい","にほん","げんき","こんにちは","てんいん"],tw:"にわにはにわにわとりがいる"},
+{t:"つ, ふ, ら sounds",ipa:"tsu · fu · ra",e:"👄",tip:"つ: 'ts' like in cats + u (not 'tu'). ふ: blow gently with soft round lips (not English F with teeth). ら: tap the tongue once behind the teeth — between L and D, never a rolled R.",ja:"つ は ts。ふ は唇で軽く吹く（歯を使わない）。ら行は舌先で一回だけはじく。",pairs:[["つ","す"],["ふ","ほ"],["ら","だ"]],say:["つくえ","ふじさん","ありがとう","くるま","ふつう"],tw:"らりるれろ らりるれろ"},
+{t:"Pitch accent",ipa:"はし↗ vs は↘し",e:"🎵",tip:"Japanese uses high/low pitch, not stress. はし (chopsticks: HA-shi, high-low) vs はし (bridge: ha-SHI, low-high). Copy the melody, don't push loud.",ja:"日本語は高低アクセント。箸（は↘し）と橋（は↗し）。強く読まず、音の高さで区別する。",pairs:[["あめ (rain)","あめ (candy)"],["はし (chopsticks)","はし (bridge)"]],say:["ありがとうございます","おはようございます","すみません"],tw:"なまむぎ なまごめ なまたまご"},
+];
+/* vocabulary: word|say-it|ja|tl|example */
+const ENV={
+"Starter":`hello|heh-LOH|こんにちは|kumusta|Hello! Nice to meet you.
+thank you|THANK-yoo|ありがとう|salamat|Thank you so much!
+water|WAW-ter|水|tubig|Can I have some water, please?
+eat|EET|食べる|kumain|Let's eat lunch.
+drink|DRINK|飲む|uminom|I drink coffee every morning.
+go|GOH|行く|pumunta|I go to school by bus.
+come|KUM|来る|dumating|Come here, please.
+see|SEE|見る|makita|I can see the mountain.
+want|WONT|欲しい・〜したい|gusto|I want a new phone.
+like|LYKE|好き|gusto, magustuhan|I like cats.
+big|BIG|大きい|malaki|That's a big dog.
+small|SMAWL|小さい|maliit|I live in a small town.
+good|GOOD|いい|mabuti|Good morning!
+bad|BAD|悪い|masama|That's a bad idea.
+happy|HAP-ee|嬉しい|masaya|I'm so happy today.
+tired|TY-erd|疲れた|pagod|I'm really tired.
+hungry|HUNG-gree|お腹が空いた|gutom|Are you hungry?
+friend|FREND|友達|kaibigan|She's my best friend.
+family|FAM-uh-lee|家族|pamilya|I love my family.
+work|WURK|仕事・働く|trabaho|I work at a hotel.
+school|SKOOL|学校|paaralan|My school is near the station.
+house|HOWS|家|bahay|Welcome to my house.
+today|tuh-DAY|今日|ngayon|What are you doing today?
+tomorrow|tuh-MOR-oh|明日|bukas|See you tomorrow!
+yesterday|YES-ter-day|昨日|kahapon|I was busy yesterday.
+morning|MOR-ning|朝|umaga|I run in the morning.
+night|NYTE|夜|gabi|Good night!
+money|MUN-ee|お金|pera|I don't have money.
+time|TYME|時間|oras|What time is it?
+help|HELP|助ける|tulong|Can you help me?
+buy|BY|買う|bumili|I want to buy this.
+know|NOH|知っている|alam|I know the answer.
+think|THINK|思う・考える|isip|I think so.
+speak|SPEEK|話す|magsalita|Do you speak English?
+understand|un-der-STAND|分かる|maintindihan|I don't understand.
+sorry|SOR-ee|ごめんなさい|pasensya|Sorry, I'm late.
+please|PLEEZ|お願いします|pakiusap|One coffee, please.
+where|WAIR|どこ|saan|Where is the station?
+why|WY|なぜ|bakit|Why are you sad?
+because|bih-KAWZ|なぜなら|dahil|I'm late because of the rain.`,
+"Basic":`already|awl-RED-ee|もう・すでに|na, tapos na|I already ate.
+still|STIL|まだ|pa rin|I'm still at work.
+maybe|MAYB-ee|たぶん|siguro|Maybe tomorrow.
+enough|ih-NUF|十分|sapat|That's enough, thanks.
+borrow|BOR-oh|借りる|humiram|Can I borrow your pen?
+forget|fer-GET|忘れる|makalimutan|Don't forget your umbrella.
+remember|rih-MEM-ber|覚えている|tandaan|I remember your face.
+decide|dih-SYDE|決める|magpasya|I can't decide.
+expensive|ik-SPEN-siv|高い（値段）|mahal|This bag is too expensive.
+cheap|CHEEP|安い|mura|The food here is cheap.
+busy|BIZ-ee|忙しい|abala|I'm busy this week.
+easy|EE-zee|簡単|madali|This test is easy.
+difficult|DIF-ih-kult|難しい|mahirap|English is difficult but fun.
+quiet|KWY-et|静か|tahimik|Please be quiet.
+early|UR-lee|早い・早く|maaga|I woke up early.
+late|LAYT|遅い・遅れて|huli|Don't be late.
+ready|RED-ee|準備ができた|handa|Are you ready?
+worried|WUR-eed|心配して|nag-aalala|I'm worried about the exam.
+excited|ik-SY-tid|ワクワクして|excited, sabik|I'm excited for the trip.
+weekend|WEEK-end|週末|katapusan ng linggo|What did you do on the weekend?
+appointment|uh-POYNT-ment|予約・約束|appointment|I have a doctor's appointment.
+reservation|rez-er-VAY-shun|予約（店・ホテル）|reserbasyon|I have a reservation for two.
+cancel|KAN-sul|キャンセルする|kanselahin|Can I cancel my order?
+change|CHAYNJ|変える・おつり|baguhin, sukli|Keep the change.
+explain|ik-SPLAYN|説明する|ipaliwanag|Can you explain that again?
+practice|PRAK-tis|練習する|magsanay|Practice every day.
+improve|im-PROOV|上達する|gumaling, umunlad|My English is improving.
+mistake|mih-STAYK|間違い|pagkakamali|Everyone makes mistakes.
+answer|AN-ser|答え|sagot|I know the answer.
+question|KWES-chun|質問|tanong|Can I ask a question?
+choose|CHOOZ|選ぶ|pumili|Choose one.
+wait|WAYT|待つ|maghintay|Wait a minute.
+leave|LEEV|出発する・去る|umalis|What time do you leave?
+arrive|uh-RYVE|着く|dumating|We arrived at 7.
+look for|LOOK-for|探す|hanapin|I'm looking for my keys.
+find|FYND|見つける|mahanap|I can't find it.
+try|TRY|試す・やってみる|subukan|Try this cake.
+need|NEED|必要だ|kailangan|I need help.
+feel|FEEL|感じる|maramdaman|I feel great today.
+probably|PROB-uh-blee|たぶん|malamang|It'll probably rain.`,
+"Intermediate":`actually|AK-choo-uh-lee|実は|sa totoo lang|Actually, I've never been there.
+apparently|uh-PAIR-ent-lee|どうやら|mukhang|Apparently, he quit his job.
+convenient|kun-VEEN-yent|便利|maginhawa|The station is very convenient.
+opportunity|op-er-TOO-nih-tee|機会|pagkakataon|It's a great opportunity.
+experience|ik-SPEER-ee-ens|経験|karanasan|I have experience in sales.
+responsible|rih-SPON-sih-bul|責任がある|responsable|Who is responsible for this?
+recommend|rek-uh-MEND|すすめる|irekomenda|What do you recommend?
+suggest|sug-JEST|提案する|imungkahi|I suggest we leave early.
+deal with|DEEL-with|対処する|harapin|I'll deal with it.
+figure out|FIG-yer-OWT|理解する・解決する|malaman, maisip|I'll figure it out.
+get used to|get-YOOST-tuh|慣れる|masanay|I'm getting used to Japan.
+afford|uh-FORD|〜する余裕がある|makayanan|I can't afford a car.
+annoying|uh-NOY-ing|うっとうしい|nakakainis|That noise is annoying.
+awkward|AWK-werd|気まずい|awkward, alangan|That was an awkward silence.
+confident|KON-fih-dent|自信がある|kumpiyansa|Be confident when you speak.
+nervous|NUR-vus|緊張して|kinakabahan|I'm nervous about the interview.
+embarrassed|im-BAIR-ust|恥ずかしい|napahiya|I was so embarrassed.
+disappointed|dis-uh-POYN-tid|がっかりして|nadismaya|I'm disappointed in the result.
+honestly|ON-ist-lee|正直に|sa totoo lang|Honestly, I don't know.
+especially|ih-SPESH-uh-lee|特に|lalo na|I love fruit, especially mango.
+definitely|DEF-ih-nit-lee|絶対に|tiyak|I'll definitely come.
+eventually|ih-VEN-choo-uh-lee|最終的に|sa huli|Eventually, it worked.
+schedule|SKEJ-ool|予定|iskedyul|My schedule is full.
+deadline|DED-lyne|締め切り|deadline|The deadline is Friday.
+improve|im-PROOV|改善する|pagbutihin|How can I improve my pronunciation?
+achieve|uh-CHEEV|達成する|makamit|You can achieve your goal.
+attitude|AT-ih-tood|態度|ugali|She has a great attitude.
+complain|kum-PLAYN|文句を言う|magreklamo|Stop complaining.
+apologize|uh-POL-uh-jyze|謝る|humingi ng tawad|I apologize for the delay.
+appreciate|uh-PREE-shee-ayt|感謝する|pahalagahan|I really appreciate it.
+available|uh-VAY-luh-bul|空いている・利用可能|available|Are you available tomorrow?
+benefit|BEN-ih-fit|利益・メリット|benepisyo|What are the benefits?
+compare|kum-PAIR|比べる|ihambing|Don't compare yourself to others.
+depend on|dih-PEND-on|〜次第|nakadepende|It depends on the weather.
+familiar|fuh-MIL-yer|よく知っている|pamilyar|This place looks familiar.
+mention|MEN-shun|言及する|banggitin|He mentioned your name.
+prefer|prih-FUR|〜のほうが好き|mas gusto|I prefer tea to coffee.
+realize|REE-uh-lyze|気づく|mapagtanto|I didn't realize it was so late.
+whatever|wut-EV-er|なんでも・どうでもいい|kahit ano|Whatever you want.
+anyway|EN-ee-way|とにかく|anyway, gayunpaman|Anyway, let's go.`,
+"Advanced":`nevertheless|nev-er-thuh-LES|それでも|gayunpaman|It was hard; nevertheless, we finished.
+whereas|wair-AZ|一方で|samantalang|I like tea, whereas she likes coffee.
+reluctant|rih-LUK-tunt|気が進まない|atubili|He was reluctant to help.
+inevitable|in-EV-ih-tuh-bul|避けられない|hindi maiiwasan|Change is inevitable.
+thorough|THUR-oh|徹底的な|masusi|She did a thorough check.
+sufficient|suh-FISH-ent|十分な|sapat|We have sufficient time.
+ambiguous|am-BIG-yoo-us|あいまいな|malabo|The answer was ambiguous.
+consistent|kun-SIS-tent|一貫した|pare-pareho|Be consistent with practice.
+compromise|KOM-pruh-myze|妥協する|kompromiso|We need to compromise.
+acknowledge|ak-NOL-ij|認める|kilalanin|I acknowledge my mistake.
+anticipate|an-TIS-ih-payt|予想する|asahan|We anticipate some delays.
+elaborate|ih-LAB-uh-rayt|詳しく述べる|ipaliwanag nang detalyado|Could you elaborate on that?
+emphasize|EM-fuh-syze|強調する|bigyang-diin|I want to emphasize this point.
+feasible|FEE-zuh-bul|実行可能な|posible|Is the plan feasible?
+hesitate|HEZ-ih-tayt|ためらう|mag-alinlangan|Don't hesitate to ask.
+implement|IM-pluh-ment|実行する|ipatupad|We'll implement it next month.
+justify|JUS-tih-fy|正当化する|bigyang-katwiran|Can you justify the cost?
+overwhelmed|oh-ver-WELMD|圧倒されて|nalulula|I feel overwhelmed.
+perspective|per-SPEK-tiv|視点|pananaw|From my perspective, it's fine.
+priority|pry-OR-ih-tee|優先事項|prayoridad|Health is my top priority.
+reliable|rih-LY-uh-bul|信頼できる|maaasahan|He's very reliable.
+resilient|rih-ZIL-yent|立ち直りが早い|matatag|Kids are resilient.
+straightforward|strayt-FOR-werd|分かりやすい・率直な|diretso, simple|The process is straightforward.
+subtle|SUT-ul|微妙な|banayad|There's a subtle difference.
+take for granted|TAYK-fer-GRAN-tid|当たり前に思う|balewalain|Don't take your family for granted.
+come up with|kum-UP-with|思いつく|makaisip|She came up with a great idea.
+put up with|put-UP-with|我慢する|tiisin|I can't put up with this noise.
+look forward to|look-FOR-werd-tuh|楽しみにする|inaabangan|I look forward to meeting you.
+on the other hand|on-thee-UH-ther-hand|一方で|sa kabilang banda|On the other hand, it's cheap.
+in terms of|in-TURMZ-uv|〜の点で|pagdating sa|In terms of price, it's great.
+as far as I know|az-FAR-az-eye-NOH|私の知る限り|sa pagkakaalam ko|As far as I know, he's coming.
+to be honest|tuh-bee-ON-ist|正直に言うと|sa totoo lang|To be honest, I'm tired.
+it's worth it|its-WURTH-it|その価値がある|sulit|The trip was expensive, but it's worth it.
+by the way|by-thuh-WAY|ところで|siya nga pala|By the way, did you eat?
+make sense|mayk-SENS|理にかなう|may sense|That makes sense.
+keep in mind|keep-in-MYND|覚えておく|tandaan|Keep in mind it closes at 8.
+end up|end-UP|結局〜になる|nauwi sa|We ended up staying home.
+get along|get-uh-LONG|仲良くする|magkasundo|I get along with my coworkers.
+run out of|run-OWT-uv|使い果たす|maubusan|We ran out of milk.
+turn down|turn-DOWN|断る|tanggihan|She turned down the offer.`};
+/* grammar: {t,ja,rule,ruleJa,ex:[[en,ja]],q:[[sentence,opts,ans,why]]} */
+const ENG=[
+{t:"am / is / are",ja:"be動詞",rule:"I am · you/we/they are · he/she/it is. Use it with nouns, adjectives and places: I am tired. She is a nurse. They are at home.",ruleJa:"I→am、you/複数→are、he/she/it→is。",ex:[["I'm a student.","私は学生です。"],["She's very kind.","彼女はとても親切です。"],["We're in Tokyo.","私たちは東京にいます。"]],q:[["My mother ___ a teacher.",["is","are","am"],0,"Mother = she → is"],["You ___ late again!",["is","are","am"],1,"You → are"],["I ___ from the Philippines.",["is","are","am"],2,"I → am"]]},
+{t:"Present simple (habits)",ja:"現在形（習慣）",rule:"For habits and facts. He/she/it gets -s: I work, she works. Negative: don't / doesn't + verb. Question: Do/Does + subject + verb?",ruleJa:"習慣・事実。三人称単数は -s。否定は don't/doesn't＋動詞の原形。",ex:[["I drink coffee every day.","毎日コーヒーを飲みます。"],["He doesn't eat meat.","彼は肉を食べません。"],["Do you like anime?","アニメは好きですか？"]],q:[["She ___ to work by train.",["go","goes","going"],1,"She → verb + s"],["They ___ like spicy food.",["doesn't","don't","isn't"],1,"They → don't"],["___ he speak Japanese?",["Do","Does","Is"],1,"He → Does + base verb"]]},
+{t:"Present continuous (now)",ja:"現在進行形",rule:"am/is/are + verb-ing for things happening right now or temporary plans: I'm eating. She's working today.",ruleJa:"今していること：be動詞＋〜ing。",ex:[["I'm watching TV.","テレビを見ています。"],["What are you doing?","何をしていますか？"],["It's raining.","雨が降っています。"]],q:[["Look! The baby ___.",["sleeps","is sleeping","sleep"],1,"Happening now → is sleeping"],["I ___ to music now.",["listen","am listening","listening"],1,"now → am + -ing"],["What ___ you doing?",["do","are","is"],1,"you → are + -ing"]]},
+{t:"Past simple",ja:"過去形",rule:"Finished actions: verb + ed (played), or irregular (go→went, eat→ate, see→saw). Negative: didn't + base verb. Question: Did + subject + base verb?",ruleJa:"終わったこと。-ed か不規則変化。否定・疑問は did＋原形。",ex:[["I went to Osaka last week.","先週大阪に行きました。"],["She didn't call me.","彼女は電話してこなかった。"],["Did you eat?","食べた？"]],q:[["Yesterday I ___ a movie.",["watch","watched","watching"],1,"Yesterday → past"],["We didn't ___ the bus.",["catch","caught","catched"],0,"didn't + base verb"],["She ___ to Japan in 2020.",["go","goes","went"],2,"go → went (irregular)"]]},
+{t:"Present perfect",ja:"現在完了",rule:"have/has + past participle: experience (I've been to Japan), or something from the past that matters now (I've lost my key). Don't use it with 'yesterday' or 'last year'.",ruleJa:"have/has＋過去分詞。経験や、今に影響していること。yesterday とは一緒に使わない。",ex:[["I've never eaten natto.","納豆を食べたことがありません。"],["She has finished her work.","彼女は仕事を終えました。"],["Have you ever been to Manila?","マニラに行ったことはありますか？"]],q:[["I ___ never seen snow.",["have","has","did"],0,"I → have + past participle"],["___ you ever tried sushi?",["Did","Have","Do"],1,"Experience → Have you ever…"],["I ___ to Kyoto last year.",["have gone","went","have went"],1,"last year → past simple"]]},
+{t:"a / an / the",ja:"冠詞",rule:"a/an = one of many, first time (a cat, an apple — 'an' before a vowel SOUND). the = a specific one we both know (the cat I told you about). Plural/uncountable general things: no article (I like cats).",ruleJa:"a/an は「ある一つ」、the は「その特定の」。母音の音の前は an。",ex:[["I saw a dog. The dog was cute.","犬を見た。その犬はかわいかった。"],["an hour, a university","an hour（hは発音しない）, a university（ユの音）"],["I love music.","音楽が大好き。（無冠詞）"]],q:[["I ate ___ apple.",["a","an","the"],1,"apple starts with a vowel sound"],["Can you close ___ door, please?",["a","an","the"],2,"a specific door we both see"],["She is ___ engineer.",["a","an","the"],1,"engineer → vowel sound"]]},
+{t:"in / on / at (time & place)",ja:"前置詞 in/on/at",rule:"Time: at 7:00 · on Monday / on May 5 · in May / in 2025 / in the morning. Place: at the station (a point) · on the table (surface) · in the box / in Tokyo (inside, city).",ruleJa:"時間：at 時刻、on 曜日・日付、in 月・年・朝。場所：at 地点、on 表面、in 中・都市。",ex:[["See you at 3.","3時に会おう。"],["My birthday is on June 2.","誕生日は6月2日です。"],["I live in Nagoya.","名古屋に住んでいます。"]],q:[["The meeting is ___ Monday.",["in","on","at"],1,"days → on"],["I wake up ___ 6 a.m.",["in","on","at"],2,"clock time → at"],["She was born ___ 1999.",["in","on","at"],0,"years → in"]]},
+{t:"will vs going to",ja:"will と be going to",rule:"going to = plan you already decided (I'm going to visit Japan next year). will = decide now, promise, or prediction (I'll help you! / It will rain).",ruleJa:"going to は前から決めた予定。will はその場で決めたこと・約束・予想。",ex:[["I'm going to study tonight.","今夜勉強するつもりです。"],["The phone's ringing. — I'll get it!","電話鳴ってる。— 私が出る！"],["You'll love it.","きっと気に入るよ。"]],q:[["I've bought tickets. I ___ see the concert.",["will","am going to","going"],1,"already planned → going to"],["It's heavy. — I ___ help you!",["will","am going to","going to"],0,"decided right now → will"],["Look at those clouds! It ___ rain.",["is going to","will going","going"],0,"evidence now → going to"]]},
+{t:"can / should / must",ja:"助動詞",rule:"can = ability/permission · should = advice · must / have to = strong need. After them use the base verb (no 'to', no -s): She can swim.",ruleJa:"can できる、should した方がいい、must/have to しなければならない。後ろは原形。",ex:[["Can I sit here?","ここに座ってもいいですか？"],["You should rest.","休んだ方がいいよ。"],["I have to work tomorrow.","明日働かなければならない。"]],q:[["She can ___ three languages.",["speak","speaks","to speak"],0,"can + base verb"],["You look sick. You ___ see a doctor.",["should","can","will"],0,"advice → should"],["Passengers ___ wear seatbelts.",["must","can","might"],0,"rule → must"]]},
+{t:"Comparatives & superlatives",ja:"比較級・最上級",rule:"Short words: -er / the -est (tall, taller, the tallest). Long words: more / the most (more expensive, the most beautiful). Irregular: good → better → the best, bad → worse → the worst.",ruleJa:"短い語は -er / -est、長い語は more / most。good→better→best。",ex:[["Tokyo is bigger than Osaka.","東京は大阪より大きい。"],["This is the best ramen ever!","今までで最高のラーメン！"],["English is more difficult than I thought.","英語は思ったより難しい。"]],q:[["My bag is ___ than yours.",["heavier","more heavy","heaviest"],0,"short word → -er"],["She's the ___ student in class.",["smarter","smartest","most smart"],1,"the + -est"],["This is ___ than that.",["gooder","better","more good"],1,"good → better"]]},
+{t:"Countable vs uncountable",ja:"数えられる名詞・数えられない名詞",rule:"Countable: a / many / a few (a book, many books). Uncountable: no 'a', no -s, use much / a little / some (water, money, information, advice, furniture).",ruleJa:"数えられる名詞は many / a few、数えられない名詞（water, money, advice）は much / a little。",ex:[["How many apples?","りんごは何個？"],["How much money?","お金はいくら？"],["Can you give me some advice?","アドバイスをもらえますか？"]],q:[["How ___ water do you drink?",["many","much","a few"],1,"water is uncountable"],["I have ___ friends in Osaka.",["a little","a few","much"],1,"friends are countable"],["She gave me some good ___.",["advices","advice","an advice"],1,"advice is uncountable"]]},
+{t:"Questions (WH-)",ja:"疑問詞の疑問文",rule:"Question word + do/does/did or be + subject + verb: Where do you live? What is she doing? Why did he leave? Don't forget do/does/did!",ruleJa:"疑問詞＋do/does/did（または be動詞）＋主語＋動詞。",ex:[["Where do you work?","どこで働いていますか？"],["What did you eat?","何を食べた？"],["How long have you lived here?","ここにどれくらい住んでいますか？"]],q:[["Where ___ you live?",["do","are","does"],0,"you + verb → do"],["What time ___ the train leave?",["do","does","is"],1,"the train = it → does"],["Why ___ you late yesterday?",["did","were","are"],1,"late = adjective → be (past: were)"]]},
+{t:"If… (conditionals)",ja:"仮定法・条件文",rule:"Real: If it rains, I'll stay home (if + present, will). Imaginary: If I had money, I would travel (if + past, would). Past regret: If I had studied, I would have passed.",ruleJa:"現実的：If＋現在形, will。想像：If＋過去形, would。",ex:[["If you heat ice, it melts.","氷を温めると溶ける。"],["If I were you, I'd say sorry.","私だったら謝るよ。"],["If I had known, I would have come.","知っていたら来たのに。"]],q:[["If it ___ tomorrow, we'll cancel.",["rains","will rain","rained"],0,"if + present (not will)"],["If I ___ rich, I would buy a house.",["am","were","will be"],1,"imaginary → past (were)"],["If you ___ me, I would have helped.",["asked","had asked","ask"],1,"past regret → had + pp"]]},
+{t:"Passive voice",ja:"受け身",rule:"be + past participle when the action matters more than who did it: This bridge was built in 1990. English is spoken here. Add 'by' for the doer.",ruleJa:"be動詞＋過去分詞。「〜される」。",ex:[["My bike was stolen.","自転車が盗まれた。"],["Sushi is eaten all over the world.","寿司は世界中で食べられている。"],["The song was written by her.","その歌は彼女によって書かれた。"]],q:[["This castle ___ in 1600.",["built","was built","is build"],1,"past passive → was + pp"],["English ___ in many countries.",["speaks","is spoken","spoken"],1,"is + pp"],["The cake was eaten ___ the kids.",["from","by","with"],1,"doer → by"]]},
+{t:"Gerund (-ing) vs to + verb",ja:"動名詞と不定詞",rule:"Some verbs take -ing: enjoy, finish, mind, stop, keep (I enjoy cooking). Some take to: want, need, decide, hope, plan (I want to cook). Like/love/start can use both.",ruleJa:"enjoy / finish / stop は -ing、want / decide / hope は to＋原形。",ex:[["I enjoy reading.","読書を楽しむ。"],["I decided to quit.","辞めることに決めた。"],["Stop talking!","しゃべるのをやめて！"]],q:[["I enjoy ___ with friends.",["to talk","talking","talk"],1,"enjoy + -ing"],["She wants ___ a doctor.",["being","to be","be"],1,"want + to"],["Have you finished ___?",["to eat","eating","eat"],1,"finish + -ing"]]},
+];
+/* sound-native: {cat,items:[[phrase,meaning,ja,example]]} */
+const ENN=[
+{cat:"Fast speech (reductions)",e:"⚡",tip:"Natives shorten words when they talk fast. Understand them first; use them in casual talk only.",items:[["gonna","going to","〜するつもり","I'm gonna sleep."],["wanna","want to","〜したい","Wanna grab lunch?"],["gotta","have got to","〜しなきゃ","I gotta go."],["kinda","kind of","ちょっと・なんか","I'm kinda tired."],["lemme","let me","〜させて","Lemme see."],["gimme","give me","ちょうだい","Gimme a sec."],["dunno","don't know","知らない","I dunno."],["whatcha","what are you","何してるの","Whatcha doing?"],["didja","did you","〜した？","Didja eat?"],["y'all","you all","みんな","Y'all ready?"],["'cause","because","だって","I left 'cause it was late."],["outta","out of","〜から出て","Get outta here!"]]},
+{cat:"Phrasal verbs (everyday)",e:"🧩",tip:"Verb + small word = new meaning. Natives use these much more than 'textbook' words.",items:[["hang out","spend time casually","遊ぶ・つるむ","Let's hang out this weekend."],["pick up","collect / learn casually","迎えに行く・覚える","I'll pick you up at 6."],["give up","stop trying","あきらめる","Don't give up!"],["find out","discover","知る・分かる","I found out the truth."],["run into","meet by chance","偶然会う","I ran into my teacher."],["show up","arrive, appear","現れる","He didn't show up."],["catch up","talk about recent news","近況を話す","Let's catch up soon!"],["work out","exercise / succeed","運動する・うまくいく","It'll work out."],["figure out","understand, solve","分かる・解決する","I can't figure it out."],["call off","cancel","中止する","They called off the game."],["look after","take care of","世話をする","I look after my sister."],["mess up","make a mistake","しくじる","I messed up the test."]]},
+{cat:"Natural reactions",e:"😮",tip:"Short reactions keep a conversation alive and make you sound fluent — even when you're thinking.",items:[["No way!","I can't believe it","うそでしょ！","No way! Really?"],["That makes sense.","I understand","なるほど","Oh, that makes sense."],["Fair enough.","OK, that's reasonable","それもそうだね","Fair enough, let's do it."],["Sounds good!","I agree","いいね！","Pizza tonight? — Sounds good!"],["I know, right?","I totally agree","だよね！","This is so good. — I know, right?"],["Good for you!","I'm happy for you","よかったね！","I passed! — Good for you!"],["That's too bad.","I'm sorry to hear that","残念だね","I missed the train. — That's too bad."],["Oh, really?","Show interest","へえ、そうなんだ","I live in Osaka. — Oh, really?"],["You're kidding!","Surprise","冗談でしょ！","I won the lottery! — You're kidding!"],["Same here.","Me too","私も","I'm hungry. — Same here."],["Never mind.","Forget it","気にしないで","Never mind, it's fine."],["My bad.","My mistake","ごめん、私のミス","Oops, my bad!"]]},
+{cat:"Idioms people really use",e:"🎯",tip:"Idioms don't mean what the words say. Learn the picture, not the words.",items:[["a piece of cake","very easy","朝飯前","The test was a piece of cake."],["break the ice","start a friendly talk","場をなごませる","A joke helps break the ice."],["hit the books","study hard","猛勉強する","I need to hit the books."],["under the weather","a little sick","体調が悪い","I'm feeling under the weather."],["cost an arm and a leg","very expensive","めちゃくちゃ高い","That bag cost an arm and a leg."],["call it a day","stop working for today","今日はここまで","Let's call it a day."],["on the same page","agree, understand the same","認識が一致している","Are we on the same page?"],["no big deal","not important","大したことない","Don't worry, it's no big deal."],["take it easy","relax","気楽にね","Take it easy!"],["it's up to you","you decide","あなた次第","Pizza or sushi? It's up to you."],["out of the blue","suddenly","突然","He called me out of the blue."],["better late than never","late is OK","遅くてもやらないよりまし","You came! Better late than never."]]},
+{cat:"Small talk starters",e:"☕",tip:"Easy openers for work, parties and new friends. Ask a question back to keep it going!",items:[["How's it going?","How are you? (casual)","調子どう？","Hey! How's it going?"],["What do you do?","What's your job?","お仕事は何ですか？","So, what do you do?"],["How was your weekend?","Ask about the weekend","週末どうだった？","How was your weekend?"],["Have you been here before?","First time here?","ここ初めて？","Have you been here before?"],["Any plans for tonight?","Plans?","今夜予定ある？","Any plans for tonight?"],["What do you do for fun?","Hobbies?","趣味は？","What do you do for fun?"],["Long time no see!","It's been a while","久しぶり！","Long time no see! How are you?"],["Nice weather today, huh?","Weather talk","今日いい天気だね","Nice weather today, huh?"]]},
+];
+/* real-life phrases */
+const ENR=[
+{t:"Restaurant & café",e:"🍝",p:[["Can I see the menu, please?","メニューを見せてください"],["I'd like the chicken, please.","チキンをお願いします"],["Could I get this to go?","持ち帰りにできますか"],["What do you recommend?","おすすめは何ですか"],["No ice, please.","氷なしでお願いします"],["Can we get the check, please?","お会計をお願いします"],["Is service included?","サービス料は含まれていますか"],["It was delicious, thank you!","おいしかったです、ありがとう"]]},
+{t:"Shopping",e:"🛍️",p:[["How much is this?","これはいくらですか"],["Do you have this in a bigger size?","もっと大きいサイズはありますか"],["Can I try it on?","試着してもいいですか"],["I'm just looking, thanks.","見ているだけです"],["Do you take credit cards?","クレジットカードは使えますか"],["Can I get a receipt?","レシートをもらえますか"],["Is it on sale?","セール中ですか"],["I'll take it.","これにします"]]},
+{t:"Travel & directions",e:"✈️",p:[["Excuse me, where's the station?","すみません、駅はどこですか"],["How do I get to the airport?","空港へはどう行けばいいですか"],["Is it far from here?","ここから遠いですか"],["Which train goes to downtown?","どの電車が中心街に行きますか"],["I'd like to check in.","チェックインしたいです"],["Could you take a photo of us?","写真を撮ってもらえますか"],["I'm lost. Can you help me?","道に迷いました。助けてもらえますか"],["What time does it close?","何時に閉まりますか"]]},
+{t:"Work & office",e:"💼",p:[["Could you send me the file?","ファイルを送ってもらえますか"],["Let me check and get back to you.","確認して折り返します"],["Sorry, could you say that again?","すみません、もう一度言っていただけますか"],["I'll take care of it.","私がやっておきます"],["Can we reschedule the meeting?","会議の日程を変更できますか"],["I'm running a little late.","少し遅れています"],["Thanks for your help!","助けてくれてありがとう"],["Does that work for you?","それで大丈夫ですか"]]},
+{t:"Job interview",e:"🤝",p:[["Thank you for having me.","本日はありがとうございます"],["I have three years of experience in sales.","営業の経験が3年あります"],["My strength is that I'm a fast learner.","私の強みは覚えが早いことです"],["I'm interested in this position because…","この職に興味があるのは…だからです"],["Could you tell me more about the team?","チームについてもう少し教えていただけますか"],["That's a great question. Let me think.","いい質問ですね。少し考えさせてください"],["I'm looking forward to hearing from you.","ご連絡をお待ちしております"],["When can I expect to hear back?","いつ頃お返事をいただけますか"]]},
+{t:"Hospital & emergencies",e:"🏥",p:[["I don't feel well.","気分が悪いです"],["I have a headache.","頭が痛いです"],["It hurts here.","ここが痛いです"],["I'm allergic to penicillin.","ペニシリンアレルギーがあります"],["Please call an ambulance!","救急車を呼んでください！"],["Is there a pharmacy nearby?","近くに薬局はありますか"],["How often should I take this?","これはどのくらいの頻度で飲めばいいですか"],["I need a doctor who speaks Japanese.","日本語を話せる医者が必要です"]]},
+];
+/* fillers */
+const FILL={
+en:{words:["um","uh","like","you know","basically","actually","so","i mean","kind of","sort of","literally","right"],
+ swap:[["um / uh…","(pause silently for 1 second)","A short silent pause sounds confident. Silence is not your enemy!"],["like…","say nothing, or 'for example'","'It was, like, so, like, fun' → 'It was so much fun.'"],["you know…","(drop it) or 'Do you know what I mean?' once","Too many 'you know' sounds unsure."],["basically / actually…","use only when it adds meaning","'Basically' = summary. 'Actually' = surprise/correction."],["I don't know how to say…","'Let me think.' / 'How can I put it…'","Buys time and still sounds fluent."],["(panic, silence)","'That's a good question.' / 'Let me see…'","Smart bridge phrases while your brain works."]]},
+ja:{words:["えーと","えっと","あのー","あの","なんか","まあ","その","ちょっと","えー","うーん"],
+ swap:[["えーと / あのー…","そうですね…","「そうですね」は考えている時の自然なつなぎ言葉。ビジネスでも使える。"],["なんか…","（言わない）/ 例えば","「なんか」を連発すると子どもっぽく聞こえる。"],["まあ…","正直に言うと / 実は","意見をはっきり言うと自信があるように聞こえる。"],["（沈黙・パニック）","少し考えさせてください","丁寧に時間をかせげる魔法の一言。"],["言葉が出ない時","〜というか… / 何と言えばいいか…","言い換えを探すことを相手に伝える。"],["あいづちがない","はい・ええ・なるほど・そうなんですね","日本語はあいづちが大事！話を聞いているサイン。"]]}};
+const CONF={en:["Talk about your favorite food for 30 seconds.","Describe your hometown.","What did you do last weekend?","Introduce yourself like it's a job interview.","What's your dream trip and why?","Explain how to cook your favorite dish.","Tell me about your best friend.","What would you do with ¥1,000,000?","Describe your daily routine.","What's a skill you want to learn and why?","Talk about a movie or anime you love.","What makes you happy?","Describe your job or school.","What's the best advice you ever got?","Tell a funny story that happened to you."],
+ja:["好きな食べ物について30秒話してください。","自己紹介をしてください。","週末に何をしましたか？","あなたの国について教えてください。","日本で行ってみたい所はどこですか？なぜですか？","毎日のルーティンを話してください。","趣味について話してください。","将来の夢は何ですか？","好きなアニメや映画について話してください。","最近うれしかったことは何ですか？"]};
+const CTIP=[["🐢 Slow down","Speaking slowly sounds confident. Fast + nervous = more fillers.","ゆっくり話すと自信があるように聞こえる。"],["🫁 Breathe first","Take one breath before you answer. It gives your brain a head start.","答える前に一回深呼吸。"],["🙋 Mistakes are OK","Natives make grammar mistakes too. Clear > perfect.","完璧より伝わることが大事。"],["🧱 Short sentences","Two short sentences beat one long, broken sentence.","短い文を二つの方がわかりやすい。"],["👀 Eye contact + smile","Your face does half the talking.","目を見て笑顔で。"],["🎙️ Record yourself","Listen back once a week — you'll hear your progress (and your fillers).","自分の声を録音して聞き直す。"],["🔁 Shadow natives","Repeat right after a native speaker, copying rhythm and melody — not just words.","ネイティブのすぐ後をまねして言う（シャドーイング）。"]];
+
+/* ================= ENGLISH DOJO + SPEAK CONFIDENTLY (UI) ================= */
+function speakEN(t,slow){try{if(IS_APK&&nativeBuild()>=11){native("speak?l=en-US&t="+encodeURIComponent(t));return}if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=slow?.7:.92;speechSynthesis.speak(u)}catch(e){}}
+function sayL(lang,t){lang==="en"?speakEN(t):speakJP(t)}
+function canHear(){return (IS_APK&&nativeBuild()>=13)||!!(window.SpeechRecognition||window.webkitSpeechRecognition)}
+/* one-shot speech recognition → Promise<text|null> (phone's free recognizer) */
+function hear(lang){return new Promise(res=>{const L=lang==="en"?"en-US":"ja-JP";
+ if(IS_APK&&nativeBuild()>=13){if(!(window.kdHeard&&window.kdHeard._w)){const o=window.kdHeard;window.kdHeard=(t,e)=>{if(window._hearCb){const f=window._hearCb;window._hearCb=null;f(t,e);return}return o&&o(t,e)};window.kdHeard._w=1}
+  window._hearCb=(t,e)=>res(e?null:(t||""));native("listen?l="+L);return}
+ const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){res(null);return}
+ const r=new R();r.lang=L;r.interimResults=false;r.maxAlternatives=1;let got=false;r.onresult=e=>{got=true;res(e.results[0][0].transcript)};r.onerror=()=>{};r.onend=()=>{if(!got)res("")};try{r.start()}catch(e){res(null)}})}
+function enNorm(s){return(s||"").toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]/g," ").replace(/\s+/g," ").trim()}
+function jaNorm(s){return(s||"").replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-0x60)).replace(/[、。！？!?.,\s「」]/g,"")}
+/* word-by-word match (LCS) → [{w,ok}] */
+function enMatch(target,said){const T=target.split(/\s+/),tn=T.map(w=>enNorm(w)),S2=enNorm(said).split(" ").filter(Boolean);const n=tn.length,m=S2.length,d=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)d[i][j]=tn[i]&&tn[i]===S2[j]?d[i+1][j+1]+1:Math.max(d[i+1][j],d[i][j+1]);
+ const ok=Array(n).fill(false);let i=0,j=0;while(i<n&&j<m){if(tn[i]&&tn[i]===S2[j]){ok[i]=true;i++;j++}else if(d[i+1][j]>=d[i][j+1])i++;else j++}
+ tn.forEach((w,k)=>{if(!w)ok[k]=true});return T.map((w,k)=>({w,ok:ok[k]}))}
+function enAll(){const o=[];for(const lv in ENV)ENV[lv].split("\n").forEach(l=>{const[w,p,ja,tl,ex]=l.split("|");o.push({w,p,ja,tl,ex,lv})});return o}
+let ENW=null;const enW=()=>ENW||(ENW=enAll());
+function enState(){if(!S.en)S.en={g:{},v:{},sp:0,best:{}};return S.en}
+
+/* ---------- track switch (Japanese ⇄ English) ---------- */
+function trkHTML(){const t=S.track==="en"?"en":"ja";return`<div class="trk"><button data-trk="ja" class="${t==="ja"?"on":""}"><span>🇯🇵</span>Learn Japanese<small>日本語</small></button><button data-trk="en" class="${t==="en"?"on":""}"><span>🇬🇧</span>Learn English<small>英語</small></button><i class="trkPill ${t}"></i></div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-trk]");if(!b)return;const t=b.dataset.trk;if((S.track||"ja")===t)return;sfx.pop();S.track=t;save();go("home");toast(t==="en"?"🇬🇧 English Dojo — let's go!":"🇯🇵 Japanese Dojo")});
+
+/* ---------- English hub ---------- */
+function enHub(){const st=enState(),W=enW(),wd=W[(Math.floor(Date.now()/864e5)*7)%W.length],gDone=Object.keys(st.g).length;
+ const v=$("#v-eng");v.innerHTML=`${trkHTML()}
+ <div class="enHero"><div class="enHeroT"><small>ENGLISH DOJO · 英語道場</small><b>Speak English like you mean it 💪</b><span>Pronunciation · grammar · sounding native · zero fillers</span></div><div class="enFlag">EN</div></div>
+ <div class="enWotd"><small>WORD OF THE DAY · 今日の単語</small><div class="enWT"><b>${esc(wd.w)}</b><button class="enSp" data-say="${esc(wd.w)}">🔊</button></div><div class="enWP">say it: <u>${esc(wd.p)}</u></div><div class="enWM">🇯🇵 ${esc(wd.ja)} · 🇵🇭 ${esc(wd.tl)}</div><div class="enWE" data-say="${esc(wd.ex)}">“${esc(wd.ex)}” 🔊</div></div>
+ <div class="secH"><small>SPEAK · 話す</small><b>Sound clear & confident</b></div>
+ <button class="tile etile feat enP" data-en="pron"><div class="featTxt"><small>PRONUNCIATION LAB · 発音</small><b>Fix your sounds 🗣️</b><span>L/R, TH, V/B, ship/sheep, word stress… with a mic check</span></div><div class="featArt"><span>R</span><span>L</span></div></button>
+ <button class="tile etile feat enS" data-en="speak"><div class="featTxt"><small>SPEAK &amp; CHECK · 音読チェック</small><b>Read it out loud 🎙️</b><span>The mic checks every word you say${st.sp?` · ${st.sp} done`:""}</span></div><div class="featArt"><span>🎙️</span></div></button>
+ <button class="tile etile feat enF" data-en="conf"><div class="featTxt"><small>FILLER KILLER · 自信</small><b>No more “um… like…” 🚫</b><span>Kill fillers, sound confident — timed speaking drills</span></div><div class="featArt"><span>💯</span></div></button>
+ <div class="secH"><small>LEARN · 学ぶ</small><b>Build your English</b></div>
+ <div class="tlGrid three">
+  <button class="tile etile tl c1" data-en="vocab"><span class="tlI">📚</span><b>Vocabulary</b><span class="tlS">${W.length} words · 4 levels</span><i class="k">A</i></button>
+  <button class="tile etile tl c3" data-en="gram"><span class="tlI">✍️</span><b>Grammar</b><span class="tlS">${gDone}/${ENG.length} lessons</span><i class="k">G</i></button>
+  <button class="tile etile tl c5" data-en="quiz"><span class="tlI">⚡</span><b>Quick Quiz</b><span class="tlS">Never repeats</span><i class="k">Q</i></button>
+ </div>
+ <div class="secH"><small>REAL LIFE · 実践</small><b>Talk like a native</b></div>
+ <button class="tile etile feat enN" data-en="native"><div class="featTxt"><small>SOUND NATIVE · ネイティブ英語</small><b>gonna, wanna, hang out 😎</b><span>Fast speech, phrasal verbs, reactions, idioms, small talk</span></div><div class="featArt"><span>😎</span></div></button>
+ <button class="tile etile feat enR" data-en="real"><div class="featTxt"><small>REAL-LIFE ENGLISH · 場面別</small><b>Restaurant to job interview 💼</b><span>Phrases you'll actually use + practice with the mic</span></div><div class="featArt"><span>🍝</span><span>💼</span></div></button>
+ <button class="tile etile feat trT" data-en="trans"><div class="featTxt"><small>TRANSLATOR · 翻訳</small><b>Translate anything 🌐</b><span>English ⇄ 日本語 ⇄ Filipino</span></div><div class="featArt"><span>A</span><span>⇄</span><span>あ</span></div></button>
+ <div style="height:20px"></div>`;
+ v.querySelectorAll("[data-say]").forEach(b=>b.onclick=e=>{e.stopPropagation();speakEN(b.dataset.say)});
+ v.querySelectorAll(".etile").forEach(t=>t.onclick=()=>{sfx.pop();const a=t.dataset.en;({pron:()=>openPron("en"),speak:()=>openSpeak(),conf:()=>openConf("en"),vocab:openEnVocab,gram:openEnGram,quiz:()=>openEnQuiz(),native:openEnNative,real:openEnReal,trans:openTranslator})[a]()})}
+
+/* ---------- Pronunciation Lab (English or Japanese) ---------- */
+function openPron(lang){const L=lang==="en"?ENS:JPS,st=enState();
+ openSheet(`<div class="pr"><div class="prHero ${lang}"><span>${lang==="en"?"🗣️":"🎌"}</span><div><small>${lang==="en"?"PRONUNCIATION LAB · 英語の発音":"JAPANESE PRONUNCIATION · 発音"}</small><b>${lang==="en"?"Sounds that trip up Japanese & Filipino speakers":"Sounds that make you sound native"}</b><em>Tap a sound → learn the mouth trick → test your ears → say it to the mic</em></div></div>
+ <div class="prList">${L.map((s,i)=>`<button class="prIt" data-i="${i}"><span class="prE">${s.e}</span><span class="prT"><b>${esc(s.t)}</b><small>${esc(s.ipa)}</small></span><span class="prSc">${st.best[lang+i]!=null?"⭐ "+st.best[lang+i]+"/6":"›"}</span></button>`).join("")}</div>
+ ${lang==="ja"?`<button class="btn full" style="margin-top:14px" id="prConf">🎤 Speak Confidently — Japanese fillers & drills</button>`:""}</div>`);
+ $$(".prIt").forEach(b=>b.onclick=()=>{sfx.pop();openSound(lang,+b.dataset.i)});const c=$("#prConf");if(c)c.onclick=()=>openConf("ja")}
+function openSound(lang,i){const s=(lang==="en"?ENS:JPS)[i];
+ openSheet(`<div class="pr"><button class="prBack" id="prBack">‹ All sounds</button>
+ <div class="snd"><div class="sndE">${s.e}</div><b>${esc(s.t)}</b><small>${esc(s.ipa)}</small></div>
+ <div class="prCard"><div class="prH">👄 How to make it</div><p>${esc(s.tip)}</p><p class="prJa ja">🇯🇵 ${esc(s.ja)}</p></div>
+ <div class="prCard"><div class="prH">👂 Hear the difference <em>tap each word</em></div><div class="prPairs">${s.pairs.map(p=>`<div class="prPair"><button data-say="${esc(p[0])}" class="${lang==="ja"?"ja":""}">🔊 ${esc(p[0])}</button><i>vs</i><button data-say="${esc(p[1])}" class="${lang==="ja"?"ja":""}">🔊 ${esc(p[1])}</button></div>`).join("")}</div></div>
+ <div class="prCard"><div class="prH">🎧 Ear test <em>which one did you hear?</em></div><div id="prEar"><button class="btn full" id="prEarGo">▶ Start (6 rounds)</button></div></div>
+ <div class="prCard"><div class="prH">🎙️ Say it <em>tap a word, then speak</em></div><div class="prSay">${s.say.map(w=>`<button data-w="${esc(w)}" class="${lang==="ja"?"ja":""}">${esc(w)}</button>`).join("")}</div><div class="prRes" id="prRes">${canHear()?"Tap a word, wait for the beep, and say it clearly.":"🎙️ The mic check needs the app (or Chrome). You can still listen and copy!"}</div></div>
+ <div class="prCard tw"><div class="prH">🌀 Tongue twister</div><div class="prTw ${lang==="ja"?"ja":""}">${esc(s.tw)}</div><div class="prTwB"><button data-say="${esc(s.tw)}">🔊 Listen</button><button id="prTwS">🐢 Slow</button></div></div></div>`);
+ $("#prBack").onclick=()=>openPron(lang);
+ $$("#sheetBody [data-say]").forEach(b=>b.onclick=()=>sayL(lang,b.dataset.say));
+ $("#prTwS").onclick=()=>lang==="en"?speakEN(s.tw,1):speakJP(s.tw);
+ /* ear test */
+ const earStart=()=>{let r=0,sc=0;const box=$("#prEar");const round=()=>{if(r>=6){const st=enState(),k=lang+i;st.best[k]=Math.max(st.best[k]||0,sc);save();addXP(sc);box.innerHTML=`<div class="prDone">${sc>=5?"🏆":"💪"} ${sc}/6 ${sc===6?"— perfect ears!":sc>=4?"— nice!":"— listen to the pairs again and retry"}</div><button class="btn full" id="prEarGo2">↻ Again</button>`;$("#prEarGo2").onclick=earStart;return}
+   const p=s.pairs[Math.floor(Math.random()*s.pairs.length)],k=Math.random()<.5?0:1,w=p[k];r++;
+   box.innerHTML=`<div class="prQ">Round ${r}/6 · score ${sc}</div><button class="prPlay" id="prPlay">🔊 Play again</button><div class="prOpts">${shuffle([p[0],p[1]]).map(o=>`<button class="${lang==="ja"?"ja":""}" data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div>`;
+   const play=()=>sayL(lang,w);setTimeout(play,250);$("#prPlay").onclick=play;
+   box.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{const ok=b.dataset.o===w;b.classList.add(ok?"ok":"no");if(ok){sc++;sfx.ok()}else{sfx.no();box.querySelectorAll("[data-o]").forEach(x=>{if(x.dataset.o===w)x.classList.add("ok")})}box.querySelectorAll("[data-o]").forEach(x=>x.disabled=true);setTimeout(round,ok?700:1400)})};
+  round()};$("#prEarGo").onclick=earStart;
+ /* say it */
+ $$(".prSay button").forEach(b=>b.onclick=async()=>{const w=b.dataset.w,res=$("#prRes");if(!canHear()){sayL(lang,w);return}
+  $$(".prSay button").forEach(x=>x.classList.remove("rec"));b.classList.add("rec");res.innerHTML=`🎙️ Listening… say <b>${esc(w)}</b>`;const t=await hear(lang);b.classList.remove("rec");
+  if(t===null){res.innerHTML="😿 No speech recognizer on this phone. Turn on Google voice typing.";return}if(!t){res.innerHTML="🤫 I didn't hear anything. Try again a bit louder.";return}
+  const ok=lang==="en"?enNorm(t).split(" ").includes(enNorm(w))||enNorm(t)===enNorm(w):jaNorm(t)===jaNorm(w);
+  if(ok){sfx.ok();addXP(1);b.classList.add("done");res.innerHTML=`✅ Perfect! I heard “<b>${esc(t)}</b>”`}
+  else{sfx.no();res.innerHTML=`${lang==="ja"&&/[一-鿿]/.test(t)?"🤔":"❌"} I heard “<b>${esc(t)}</b>” — tap 🔊 above, copy the mouth trick, and try again.`}})}
+
+/* ---------- Speak & Check ---------- */
+function enSpPool(){const o=[];enW().forEach(w=>o.push({t:w.ex,ja:w.ja+" — "+w.w}));ENR.forEach(r=>r.p.forEach(p=>o.push({t:p[0],ja:p[1]})));ENN.forEach(c=>c.items.forEach(x=>o.push({t:x[3],ja:x[2]})));return o}
+function openSpeak(fixed){const pool=enSpPool(),it=fixed||QH.order("en_sp",pool,x=>x.t)[0];if(!fixed)QH.add("en_sp",it.t);
+ openSheet(`<div class="pr"><div class="prHero en sp"><span>🎙️</span><div><small>SPEAK &amp; CHECK · 音読チェック</small><b>Say this sentence out loud</b><em>Listen first, then tap the mic. Green = the mic understood you.</em></div></div>
+ <div class="spCard"><div class="spT" id="spT">${it.t.split(/\s+/).map(w=>`<span>${esc(w)}</span>`).join(" ")}</div><div class="spJ ja">${esc(it.ja)}</div>
+ <div class="spB"><button id="spL">🔊 Listen</button><button id="spSl">🐢 Slow</button></div></div>
+ <button class="spMic" id="spMic"><span>🎙️</span><b>Tap & speak</b></button>
+ <div class="spRes" id="spRes">${canHear()?"Tip: speak at normal speed, clearly, like you're talking to a friend.":"🎙️ The mic check needs the app (or Chrome on a computer). You can still listen and repeat!"}</div>
+ <button class="btn full" id="spNx" style="margin-top:12px">Next sentence ›</button></div>`);
+ $("#spL").onclick=()=>speakEN(it.t);$("#spSl").onclick=()=>speakEN(it.t,1);setTimeout(()=>speakEN(it.t),300);$("#spNx").onclick=()=>{sfx.pop();openSpeak()};
+ $("#spMic").onclick=async()=>{if(!canHear()){toast("Mic check needs the app");return}const m=$("#spMic");m.classList.add("rec");$("#spRes").innerHTML="🎙️ Listening…";const t=await hear("en");m.classList.remove("rec");
+  if(t===null){$("#spRes").innerHTML="😿 No speech recognizer. Turn on Google voice typing.";return}if(!t){$("#spRes").innerHTML="🤫 I didn't catch that — try again.";return}
+  const r=enMatch(it.t,t),n=r.filter(x=>x.ok).length,pc=Math.round(n/r.length*100);$("#spT").innerHTML=r.map(x=>`<span class="${x.ok?"ok":"no"}">${esc(x.w)}</span>`).join(" ");
+  const st=enState();st.sp=(st.sp||0)+1;save();addXP(pc>=90?3:pc>=60?2:1);(pc>=80?sfx.ok:sfx.no)();
+  $("#spRes").innerHTML=`<div class="spSc ${pc>=80?"g":pc>=50?"m":"b"}">${pc}%</div>${pc===100?"🏆 Native-level clear!":pc>=80?"🔥 Great — very clear!":pc>=50?"👍 Good! Red words weren't clear — listen and try them again.":"💪 Keep going! Try slower and open your mouth more."}<div class="spHeard">I heard: “${esc(t)}”</div>`}}
+
+/* ---------- Vocabulary ---------- */
+function openEnVocab(){const st=enState();
+ openSheet(`<div class="pr"><div class="prHero en vo"><span>📚</span><div><small>VOCABULARY · 単語</small><b>Words you'll actually use</b><em>Each word: how to say it, 🇯🇵 + 🇵🇭 meaning, real example</em></div></div>
+ ${Object.keys(ENV).map((lv,i)=>{const ws=ENV[lv].split("\n").map(l=>l.split("|")[0]),kn=ws.filter(w=>(st.v[w]||0)>=3).length;return`<div class="voLv"><div class="voLvH"><b>${["🌱","🌿","🌳","🏔️"][i]} ${lv}</b><small>${kn}/${ws.length} mastered</small></div><div class="voBar"><i style="width:${kn/ws.length*100}%"></i></div><div class="voB"><button data-lv="${lv}" data-m="cards">🃏 Flashcards</button><button data-lv="${lv}" data-m="quiz">🧠 Quiz</button><button data-lv="${lv}" data-m="list">📋 List</button></div></div>`}).join("")}</div>`);
+ $$(".voB button").forEach(b=>b.onclick=()=>{sfx.pop();const lv=b.dataset.lv,m=b.dataset.m;m==="cards"?enCards(lv):m==="quiz"?openEnQuiz(lv):enList(lv)})}
+function enLvW(lv){return enW().filter(w=>w.lv===lv)}
+function enList(lv){openSheet(`<div class="pr"><button class="prBack" id="prBack">‹ Levels</button><div class="voTitle">${lv}</div>${enLvW(lv).map(w=>`<div class="voRow"><button class="enSp" data-say="${esc(w.w)}">🔊</button><div><b>${esc(w.w)}</b> <u>${esc(w.p)}</u><small>🇯🇵 ${esc(w.ja)} · 🇵🇭 ${esc(w.tl)}</small><em data-say="${esc(w.ex)}">“${esc(w.ex)}”</em></div><span>${"⭐".repeat(Math.min(3,enState().v[w.w]||0))}</span></div>`).join("")}</div>`);
+ $("#prBack").onclick=openEnVocab;$$("#sheetBody [data-say]").forEach(b=>b.onclick=()=>speakEN(b.dataset.say))}
+function enCards(lv){const st=enState(),deck=QH.order("en_c",enLvW(lv).filter(w=>(st.v[w.w]||0)<3),x=>x.w).slice(0,10);if(!deck.length){toast("🏆 All mastered! Try the quiz.");return}let i=0,known=0;
+ const draw=()=>{if(i>=deck.length){addXP(known);save();openSheet(`<div class="pr"><div class="prDone big">🎉 ${known}/${deck.length} known</div><button class="btn full" id="c2">🃏 Next 10</button><button class="btn full ghost" id="c3" style="margin-top:8px">‹ Levels</button></div>`);$("#c2").onclick=()=>enCards(lv);$("#c3").onclick=openEnVocab;return}
+  const w=deck[i];QH.add("en_c",w.w);openSheet(`<div class="pr"><div class="fcTop"><button class="prBack" id="prBack">‹ Levels</button><small>${i+1}/${deck.length}</small></div>
+  <div class="enFc" id="fc"><div class="fcF"><b>${esc(w.w)}</b><u>${esc(w.p)}</u><small>tap to flip</small></div><div class="fcB"><b>🇯🇵 ${esc(w.ja)}</b><b>🇵🇭 ${esc(w.tl)}</b><em>“${esc(w.ex)}”</em></div></div>
+  <div class="spB"><button id="fcS">🔊 Say it</button><button id="fcE">🔊 Example</button></div>
+  <div class="fcAns"><button class="no" id="fcN">😅 Again</button><button class="ok" id="fcY">✅ I know it</button></div></div>`);
+  setTimeout(()=>speakEN(w.w),250);$("#fc").onclick=()=>$("#fc").classList.toggle("flip");$("#fcS").onclick=()=>speakEN(w.w);$("#fcE").onclick=()=>speakEN(w.ex);$("#prBack").onclick=openEnVocab;
+  $("#fcY").onclick=()=>{sfx.ok();st.v[w.w]=(st.v[w.w]||0)+1;known++;i++;draw()};$("#fcN").onclick=()=>{sfx.no();st.v[w.w]=Math.max(0,(st.v[w.w]||0)-1);i++;draw()}};draw()}
+
+/* ---------- Quick Quiz (no repeats: vocab + grammar + native) ---------- */
+function enQ(lv){const st=enState(),r=Math.random(),W=lv?enLvW(lv):enW();
+ if(!lv&&r<.3){const all=[];ENG.forEach((g,gi)=>g.q.forEach((q,qi)=>all.push({g,gi,q,id:gi+"_"+qi})));const x=QH.order("en_gq",all,y=>y.id)[0];QH.add("en_gq",x.id);
+  return{kind:"Grammar · "+x.g.t,q:x.q[0],opts:x.q[1],ans:x.q[1][x.q[2]],why:x.q[3],say:x.q[0].replace("___",x.q[1][x.q[2]])}}
+ if(!lv&&r<.45){const all=[];ENN.forEach(c=>c.items.forEach(it=>all.push(it)));const x=QH.order("en_nq",all,y=>y[0])[0];QH.add("en_nq",x[0]);const others=shuffle(all.filter(y=>y[0]!==x[0])).slice(0,3).map(y=>y[1]);
+  return{kind:"Sound native",q:`What does “${x[0]}” mean?`,opts:shuffle([x[1],...others]),ans:x[1],why:`${x[0]} = ${x[1]} (${x[2]}). “${x[3]}”`,say:x[3]}}
+ const pool=W.filter(w=>(st.v[w.w]||0)<3),src=pool.length?pool:W,w=QH.order("en_vq",src,y=>y.w)[0];QH.add("en_vq",w.w);const others=shuffle(W.filter(y=>y.w!==w.w)).slice(0,3);const t=Math.random();
+ if(t<.4)return{kind:"Meaning",q:`“${w.w}” means…`,opts:shuffle([w,...others]).map(y=>`${y.ja} · ${y.tl}`),ans:`${w.ja} · ${w.tl}`,why:`${w.w} (${w.p}) = ${w.ja} / ${w.tl}`,say:w.w,word:w.w};
+ if(t<.7)return{kind:"Listening 🎧",q:"Which word did you hear?",listen:w.w,opts:shuffle([w,...others]).map(y=>y.w),ans:w.w,why:`${w.w} — say it: ${w.p}`,say:w.w,word:w.w};
+ return{kind:"Fill the gap",q:w.ex.replace(new RegExp(w.w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"i"),"___"),opts:shuffle([w,...others]).map(y=>y.w),ans:w.w,why:`“${w.ex}” — ${w.ja}`,say:w.ex,word:w.w}}
+function openEnQuiz(lv){let n=0,sc=0;const st=enState();const next=()=>{if(n>=10){addXP(sc*2);save();openSheet(`<div class="pr"><div class="prDone big">${sc>=9?"🏆":sc>=6?"🔥":"💪"} ${sc}/10</div><p style="text-align:center;color:#7d7396">Questions never repeat until you've seen them all.</p><button class="btn full" id="q2">⚡ 10 more</button></div>`);$("#q2").onclick=()=>openEnQuiz(lv);return}
+  const q=enQ(lv);n++;openSheet(`<div class="pr"><div class="fcTop"><small class="qKind">${esc(q.kind)}</small><small>${n}/10 · ✅ ${sc}</small></div><div class="qBar"><i style="width:${(n-1)*10}%"></i></div>
+  <div class="enQ">${q.listen?`<button class="prPlay big" id="qPl">🔊</button>`:""}<b>${esc(q.q)}</b></div><div class="enOpts">${q.opts.map(o=>`<button data-o="${esc(o)}">${esc(o)}</button>`).join("")}</div><div id="qWhy"></div></div>`);
+  if(q.listen){const p=()=>speakEN(q.listen);setTimeout(p,250);$("#qPl").onclick=p}
+  $$(".enOpts button").forEach(b=>b.onclick=()=>{const ok=b.dataset.o===q.ans;$$(".enOpts button").forEach(x=>{x.disabled=true;if(x.dataset.o===q.ans)x.classList.add("ok")});if(!ok)b.classList.add("no");
+   if(ok){sc++;sfx.ok();if(q.word)st.v[q.word]=(st.v[q.word]||0)+1}else{sfx.no();if(q.word)st.v[q.word]=0}
+   $("#qWhy").innerHTML=`<div class="enWhy ${ok?"ok":"no"}">${ok?"✅ Correct!":"❌ Answer: <b>"+esc(q.ans)+"</b>"}<small>${esc(q.why)}</small><button id="qSay">🔊</button></div><button class="btn full" id="qNx">Next ›</button>`;$("#qSay").onclick=()=>speakEN(q.say);$("#qNx").onclick=()=>{sfx.pop();next()}})};next()}
+
+/* ---------- Grammar ---------- */
+function openEnGram(){const st=enState();openSheet(`<div class="pr"><div class="prHero en gr"><span>✍️</span><div><small>GRAMMAR · 文法</small><b>The grammar you really need</b><em>Short rule + Japanese help + examples + a 3-question check</em></div></div>
+ <div class="prList">${ENG.map((g,i)=>`<button class="prIt" data-i="${i}"><span class="prE num">${i+1}</span><span class="prT"><b>${esc(g.t)}</b><small class="ja">${esc(g.ja)}</small></span><span class="prSc">${st.g[i]!=null?(st.g[i]===3?"✅":"⭐ "+st.g[i]+"/3"):"›"}</span></button>`).join("")}</div></div>`);
+ $$(".prIt").forEach(b=>b.onclick=()=>{sfx.pop();enGramL(+b.dataset.i)})}
+function enGramL(i){const g=ENG[i],st=enState();let sc=0,done=0;
+ openSheet(`<div class="pr"><button class="prBack" id="prBack">‹ All lessons</button><div class="grT"><small>LESSON ${i+1}</small><b>${esc(g.t)}</b><span class="ja">${esc(g.ja)}</span></div>
+ <div class="prCard"><div class="prH">📏 The rule</div><p>${esc(g.rule)}</p><p class="prJa ja">🇯🇵 ${esc(g.ruleJa)}</p></div>
+ <div class="prCard"><div class="prH">💬 Examples <em>tap to hear</em></div>${g.ex.map(e=>`<button class="grEx" data-say="${esc(e[0])}"><b>${esc(e[0])}</b><small class="ja">${esc(e[1])}</small><em>🔊</em></button>`).join("")}</div>
+ <div class="prCard"><div class="prH">✅ Check yourself</div>${g.q.map((q,k)=>`<div class="grQ" data-k="${k}"><b>${k+1}. ${esc(q[0])}</b><div class="enOpts sm">${q[1].map((o,j)=>`<button data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="grW"></div></div>`).join("")}</div>
+ <div class="spB">${i>0?`<button id="grP">‹ Prev</button>`:""}${i<ENG.length-1?`<button id="grN">Next lesson ›</button>`:""}</div></div>`);
+ $("#prBack").onclick=openEnGram;$$("#sheetBody [data-say]").forEach(b=>b.onclick=()=>speakEN(b.dataset.say));const P=$("#grP"),N=$("#grN");if(P)P.onclick=()=>enGramL(i-1);if(N)N.onclick=()=>enGramL(i+1);
+ $$(".grQ").forEach(d=>{const q=g.q[+d.dataset.k];d.querySelectorAll("button").forEach(b=>b.onclick=()=>{const ok=+b.dataset.j===q[2];d.querySelectorAll("button").forEach(x=>{x.disabled=true;if(+x.dataset.j===q[2])x.classList.add("ok")});if(!ok)b.classList.add("no");(ok?sfx.ok:sfx.no)();if(ok)sc++;done++;
+  d.querySelector(".grW").innerHTML=`<div class="enWhy ${ok?"ok":"no"}">${ok?"✅":"❌"} ${esc(q[3])}<button>🔊</button></div>`;d.querySelector(".grW button").onclick=()=>speakEN(q[0].replace("___",q[1][q[2]]));
+  if(done===3){st.g[i]=Math.max(st.g[i]||0,sc);save();addXP(sc);toast(sc===3?"🏆 3/3 — lesson complete!":`⭐ ${sc}/3 — try again anytime`)}})})}
+
+/* ---------- Sound Native ---------- */
+function openEnNative(c){if(c==null){openSheet(`<div class="pr"><div class="prHero en na"><span>😎</span><div><small>SOUND NATIVE · ネイティブ英語</small><b>How people REALLY talk</b><em>Textbook English → real English</em></div></div>
+ <div class="prList">${ENN.map((x,i)=>`<button class="prIt" data-i="${i}"><span class="prE">${x.e}</span><span class="prT"><b>${esc(x.cat)}</b><small>${x.items.length} phrases</small></span><span class="prSc">›</span></button>`).join("")}</div></div>`);$$(".prIt").forEach(b=>b.onclick=()=>{sfx.pop();openEnNative(+b.dataset.i)});return}
+ const x=ENN[c];openSheet(`<div class="pr"><button class="prBack" id="prBack">‹ Sound Native</button><div class="grT"><small>${x.e}</small><b>${esc(x.cat)}</b></div><div class="naTip">💡 ${esc(x.tip)}</div>
+ ${x.items.map(it=>`<div class="naIt"><div class="naH"><b>${esc(it[0])}</b><button data-say="${esc(it[0])}">🔊</button></div><div class="naM">= ${esc(it[1])} <span class="ja">· ${esc(it[2])}</span></div><button class="naEx" data-say="${esc(it[3])}">“${esc(it[3])}” 🔊</button><button class="naPr" data-t="${esc(it[3])}" data-j="${esc(it[2])}">🎙️ Practice</button></div>`).join("")}</div>`);
+ $("#prBack").onclick=()=>openEnNative();$$("#sheetBody [data-say]").forEach(b=>b.onclick=()=>speakEN(b.dataset.say));$$(".naPr").forEach(b=>b.onclick=()=>openSpeak({t:b.dataset.t,ja:b.dataset.j}))}
+function openEnReal(c){if(c==null){openSheet(`<div class="pr"><div class="prHero en re"><span>🌍</span><div><small>REAL-LIFE ENGLISH · 場面別</small><b>Ready for real situations</b><em>Learn the phrase → hear it → say it to the mic</em></div></div>
+ <div class="prList">${ENR.map((x,i)=>`<button class="prIt" data-i="${i}"><span class="prE">${x.e}</span><span class="prT"><b>${esc(x.t)}</b><small>${x.p.length} phrases</small></span><span class="prSc">›</span></button>`).join("")}</div></div>`);$$(".prIt").forEach(b=>b.onclick=()=>{sfx.pop();openEnReal(+b.dataset.i)});return}
+ const x=ENR[c];openSheet(`<div class="pr"><button class="prBack" id="prBack">‹ Situations</button><div class="grT"><small>${x.e}</small><b>${esc(x.t)}</b></div>
+ ${x.p.map(p=>`<div class="naIt"><div class="naH"><b>${esc(p[0])}</b><button data-say="${esc(p[0])}">🔊</button></div><div class="naM ja">${esc(p[1])}</div><button class="naPr" data-t="${esc(p[0])}" data-j="${esc(p[1])}">🎙️ Practice</button></div>`).join("")}</div>`);
+ $("#prBack").onclick=()=>openEnReal();$$("#sheetBody [data-say]").forEach(b=>b.onclick=()=>speakEN(b.dataset.say));$$(".naPr").forEach(b=>b.onclick=()=>openSpeak({t:b.dataset.t,ja:b.dataset.j}))}
+
+/* ---------- Filler Killer & Confidence (English or Japanese) ---------- */
+function fillCount(lang,t){const F=FILL[lang].words,found={};let n=0;
+ if(lang==="en"){const s=" "+enNorm(t)+" ";F.forEach(f=>{const m=s.match(new RegExp(" "+f.replace(/ /g," ")+"(?= )","g"));if(m){found[f]=m.length;n+=m.length}})}
+ else{let s=t;F.slice().sort((a,b)=>b.length-a.length).forEach(f=>{const m=s.split(f).length-1;if(m){found[f]=m;n+=m;s=s.split(f).join("")}})}return{n,found}}
+function openConf(lang){const F=FILL[lang],st=enState(),best=st.best["conf"+lang];
+ openSheet(`<div class="pr"><div class="prHero ${lang} cf"><span>💯</span><div><small>${lang==="en"?"FILLER KILLER · English":"SPEAK CONFIDENTLY · 日本語"}</small><b>${lang==="en"?"Sound confident, not nervous":"自信を持って話そう"}</b><em>${lang==="en"?"Swap fillers for pauses & smart phrases, then practise":"つなぎ言葉を減らして、はっきり話す練習"}</em></div></div>
+ <div class="cfDrill"><div class="cfDT">🎯 Speaking drill</div><div class="cfTopic ${lang==="ja"?"ja":""}" id="cfTopic"></div><div class="cfTB"><button id="cfNew">🔀 New topic</button><span>${best!=null?"🏅 Best: "+best+" fillers":""}</span></div>
+ <div class="cfLen"><button data-s="30" class="on">30 sec</button><button data-s="60">60 sec</button></div><button class="spMic" id="cfGo"><span>▶</span><b>Start talking</b></button><div id="cfLive"></div></div>
+ <div class="prCard"><div class="prH">🔁 Swap your fillers</div>${F.swap.map(s=>`<div class="cfSw"><div><s class="${lang==="ja"?"ja":""}">${esc(s[0])}</s><i>→</i><b class="${lang==="ja"?"ja":""}">${esc(s[1])}</b></div><small class="${lang==="ja"?"ja":""}">${esc(s[2])}</small></div>`).join("")}</div>
+ <div class="prCard"><div class="prH">💪 Confidence habits</div>${CTIP.map(c=>`<div class="cfTip"><b>${esc(c[0])}</b><span>${esc(c[1])}</span><small class="ja">${esc(c[2])}</small></div>`).join("")}</div>
+ ${lang==="ja"?`<button class="btn full" id="cfPr">🎌 Japanese pronunciation lab</button>`:`<button class="btn full" id="cfPr">🗣️ Pronunciation lab</button>`}</div>`);
+ let sec=30;const topic=()=>{const T=CONF[lang];const t=QH.order("cf"+lang,T,x=>x)[0];QH.add("cf"+lang,t);$("#cfTopic").textContent=t};topic();$("#cfNew").onclick=()=>{sfx.pop();topic()};
+ $$(".cfLen button").forEach(b=>b.onclick=()=>{$$(".cfLen button").forEach(x=>x.classList.remove("on"));b.classList.add("on");sec=+b.dataset.s});$("#cfPr").onclick=()=>openPron(lang);
+ $("#cfGo").onclick=()=>{if(!canHear()){toast("🎙️ The drill needs the app's mic (or Chrome)");return}sfx.pop();cfRun(lang,sec)}}
+function cfRun(lang,sec){const live=$("#cfLive"),go=$("#cfGo");let left=sec,txt=[],tap=0,on=true;go.style.display="none";
+ live.innerHTML=`<div class="cfRing"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="bg"/><circle cx="50" cy="50" r="44" class="fg" id="cfArc"/></svg><b id="cfSec">${left}</b></div><div class="cfHint">🎙️ Talk! Pauses are fine — no fillers.</div><div class="cfTx" id="cfTx"></div><div class="cfTap"><button id="cfOops">😬 I said a filler (+1)</button><button id="cfStop">■ Stop</button></div><small class="cfNote">Phone mics often hide “um/uh”, so tap 😬 when you catch yourself.</small>`;
+ const arc=$("#cfArc"),C=2*Math.PI*44;arc.style.strokeDasharray=C;
+ const tick=setInterval(()=>{left--;const s=$("#cfSec");if(!s){clearInterval(tick);on=false;return}s.textContent=Math.max(0,left);arc.style.strokeDashoffset=C*(1-left/sec);if(left<=0)end()},1000);
+ const loop=async()=>{while(on){const t=await hear(lang);if(!on)break;if(t===null){toast("😿 No speech recognizer");end();break}if(t){txt.push(t);const x=$("#cfTx");if(x)x.textContent=txt.join(lang==="en"?" ":"")}else await new Promise(r=>setTimeout(r,400))}};loop();
+ $("#cfOops").onclick=()=>{tap++;sfx.no();$("#cfOops").textContent=`😬 I said a filler (${tap})`};$("#cfStop").onclick=()=>end();
+ function end(){if(!on&&!tick)return;on=false;clearInterval(tick);if(IS_APK)try{native("speak?t="+encodeURIComponent(" "))}catch(e){}
+  const all=txt.join(lang==="en"?" ":""),fc=fillCount(lang,all),tot=fc.n+tap,used=sec-Math.max(0,left),units=lang==="en"?enNorm(all).split(" ").filter(Boolean).length:jaNorm(all).length,rate=used>0?Math.round(units/used*60):0;
+  const st=enState(),k="conf"+lang;if(units>3&&(st.best[k]==null||tot<st.best[k]))st.best[k]=tot;save();addXP(units>3?Math.max(1,5-tot):0);
+  const live2=$("#cfLive");if(!live2)return;$("#cfGo").style.display="";
+  live2.innerHTML=`<div class="cfOut"><div class="cfBig ${tot===0?"g":tot<=3?"m":"b"}">${tot}<small>fillers</small></div><div class="cfBig n">${rate}<small>${lang==="en"?"words/min":"文字/分"}</small></div></div>
+  <div class="cfVerdict">${units<3?"🤫 I couldn't hear much — speak a bit louder and keep going.":tot===0?"🏆 Zero fillers — you sound confident!":tot<=3?"🔥 Nice — just a few. Try replacing them with a silent pause.":"💪 Lots of fillers — that's normal! Slow down and pause instead."}${lang==="en"&&units>3?(rate>170?" 🐢 You're fast — slow down a little.":rate<80?" ⏩ Try to keep talking; short sentences are fine.":" 👍 Good speed."):""}</div>
+  ${Object.keys(fc.found).length?`<div class="cfF">${Object.entries(fc.found).map(([w,n])=>`<span>${esc(w)} ×${n}</span>`).join("")}</div>`:""}
+  ${all?`<div class="cfTx done ${lang==="ja"?"ja":""}">${esc(all)}</div>`:""}`}}
+
+setTimeout(()=>{try{if(typeof STUDY!=="undefined"&&STUDY)return;const tj=$("#trkJ");if(tj)tj.innerHTML=trkHTML();if(S.track==="en"&&$("#v-home").classList.contains("on"))go("home")}catch(e){}},0);
 /* ================= EXPLAIN IT (説明): type what you heard (romaji or Japanese) → breakdown of every piece + why it's said that way. Offline engine. ================= */
 const GXL=`食べる|たべる|to eat|1
 見る|みる|to see, to watch|1

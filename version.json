@@ -1,13 +1,14 @@
 {
- "build": 85,
- "version": "8.5",
+ "build": 86,
+ "version": "8.6",
  "file": "app.html",
- "size": 1206101,
+ "size": 1299772,
  "minNative": 6,
  "notes": [
-  "🧩 NEW: Explain It — type what you heard (like tabenaishi) and see every piece explained: 食べ + ない + し",
-  "🤔 Misheard a sound? It guesses what you meant",
-  "🌐 Translator: “Explain the grammar” button"
+  "🇬🇧 NEW: English Dojo — tap “Learn English” at the top of Learn",
+  "🗣️ Pronunciation Lab (L/R, TH, V/B…) with ear tests + mic check",
+  "🎙️ Speak & Check, 💯 Filler Killer drills, vocab, grammar, native phrases",
+  "🎌 Japanese: Pronunciation & Confidence (long vowels, っ, pitch, えーと-free drills)"
  ],
  "native": {
   "build": 20,
