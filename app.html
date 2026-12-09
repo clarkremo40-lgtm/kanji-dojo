@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=92,KD_VER="9.0",KD_NATIVE=20;
+var KD_BUILD=93,KD_VER="9.1",KD_NATIVE=20;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1299,6 +1299,14 @@ body.bdChat header{display:none}body.bdChat #main{padding-top:calc(env(safe-area
 .bdOpt{display:block;width:100%;margin-top:8px;border:0;background:#fff;border-radius:14px;padding:14px;text-align:left;font-weight:800;font-size:15px;color:#2a1b3d;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.05)}
 .glCmp{display:flex;flex-direction:column;gap:6px;margin-top:12px}.glCmp button{border:0;border-radius:14px;padding:11px 12px;text-align:left;font-weight:900;font-size:13.5px;color:#fff;background:linear-gradient(135deg,#ff8a5c,#ff5c9a);box-shadow:0 6px 14px rgba(255,92,154,.3);font-family:inherit}
 .glCmp.sm{margin:0 0 8px}.glCmp.sm button{padding:7px 10px;font-size:12px;border-radius:10px;box-shadow:none}
+.bdTop>button.lock{opacity:.45}
+.callBox{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 96px);z-index:400;border-radius:28px;padding:18px 16px 12px;text-align:center;color:#fff;background:linear-gradient(160deg,#1e1b4b,#7c3aed 60%,#ec4899);box-shadow:0 20px 40px rgba(30,27,75,.45);animation:snPop .35s}
+.callBox.in{animation:snPop .35s,cbShake 1.2s .4s infinite}@keyframes cbShake{0%,100%{transform:translateX(0)}10%,30%{transform:translateX(-4px)}20%,40%{transform:translateX(4px)}50%{transform:translateX(0)}}
+.cbAv{position:relative;width:84px;height:84px;margin:0 auto 8px}.cbAv span{position:absolute;inset:0;display:grid;place-items:center;font-size:44px;border-radius:50%;background:rgba(255,255,255,.2);z-index:1}.cbAv i{position:absolute;inset:0;border-radius:50%;border:3px solid #fff;animation:rWave 1.6s ease-out infinite}.cbAv i+i{animation-delay:.8s}
+.callBox.ring .cbAv span,.callBox.in .cbAv span{animation:rPulse 1.2s infinite}.callBox>b{display:block;font-size:20px}.callBox>small{display:block;font-size:13px;opacity:.9;margin-top:2px}
+.cbTopic{margin:10px auto 0;background:rgba(255,255,255,.15);border-radius:14px;padding:8px 10px;font-size:14px;font-weight:800}
+.cbBtns{display:flex;justify-content:center;gap:16px;margin-top:14px}.cbBtns button{width:64px;height:64px;border:0;border-radius:50%;font-size:24px;background:rgba(255,255,255,.2);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:inherit}.cbBtns small{font-size:9.5px;font-weight:800;margin-top:1px}
+.cbBtns .no{background:#ef4444}.cbBtns .yes{background:#22c55e;animation:rPulse 1.2s infinite}.cbBtns button.on{background:#fff;color:#7c3aed}.cbSafe{margin:10px 0 0;font-size:10.5px;opacity:.75}
 .tile.feat.gxT{background:linear-gradient(135deg,#ff4d8d,#ff8a3d 55%,#ffcf5c)!important;box-shadow:0 12px 28px rgba(255,77,141,.3)!important;margin-top:10px}.gxT .featArt span{font-weight:900}
 .gx{padding-bottom:20px}.gxHero{display:flex;align-items:center;gap:12px;margin-top:38px;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(135deg,#ff4d8d,#ff8a3d);box-shadow:0 12px 26px rgba(255,77,141,.3)}.gxHero>span{font-size:38px}.gxHero small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.6px;opacity:.9}.gxHero b{display:block;font-size:19px;line-height:1.2}.gxHero em{display:block;font-style:normal;font-size:12px;opacity:.92;margin-top:3px}
 .gxIn{display:flex;gap:8px;margin-top:14px}.gxIn input{flex:1;min-width:0;border:2.5px solid #eee6ff;border-radius:16px;padding:14px;font-size:17px;font-weight:700;outline:none;background:#fff;color:#2a1b3d}.gxIn input:focus{border-color:#ff4d8d}.gxIn button{border:0;border-radius:16px;padding:0 18px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(135deg,#ff4d8d,#7b5cff);box-shadow:0 6px 14px rgba(255,77,141,.3)}
@@ -6841,12 +6849,12 @@ async function bdJoin(rid,peer){bdStopPoll();const a=acct();fsq("DELETE",`/bq/${
 const BD_TOPICS={ja:["自己紹介をしよう！(Introduce yourselves in Japanese)","好きな食べ物は何ですか？","週末に何をしましたか？","日本で行きたい所はどこ？","Teach each other one new word today!","Make 3 sentences with 〜たい (want to)","今日の目標は何ですか？"],en:["Introduce yourselves in English!","What's your goal this month?","Describe your favorite food.","What did you do last weekend?","Teach each other one new word today!","Make 3 sentences with “I've never…”","Talk about your dream trip."]};
 function bdLang(){const b=bdS();return b.lang==="en"?"en":"ja"}
 function bdOpenRoom(rid,peer,isFriend){BD.st="room";BD.meFriend=false;BD.peerFriend=false;BD.rid=rid;BD.peer=peer;BD.last=0;BD.seen=new Set();BD.joinT=Date.now();BD.gotPeer=isFriend;const b=bdS(),fr=!!b.friends[peer.uid];
- $("#v-buddy").innerHTML=`<div class="bdRoom"><div class="bdTop"><button id="bdX">‹</button><span class="bdPAv">${fr?(b.friends[peer.uid].e||"🙂"):"🧑‍🎓"}</span><div><b>${esc(peer.nick)}</b><small id="bdPS">${isFriend?"Study friend":"Connecting…"}</small></div><button id="bdFriend" class="${fr?"on":""}" title="Add buddy">${fr?"💛":"🤝"}</button><button id="bdMore">⋯</button></div>
- <div class="bdMsgs" id="bdMsgs"><div class="bdSys">🛡️ Be kind. No links, numbers or socials. Tap a message to translate or hear it.</div></div>
+ $("#v-buddy").innerHTML=`<div class="bdRoom"><div class="bdTop"><button id="bdX">‹</button><span class="bdPAv">${fr?(b.friends[peer.uid].e||"🙂"):"🧑‍🎓"}</span><div><b>${esc(peer.nick)}</b><small id="bdPS">${isFriend?"Study friend":"Connecting…"}</small></div><button id="bdCall" class="${fr?"":"lock"}" title="Voice call">📞</button><button id="bdFriend" class="${fr?"on":""}" title="Add buddy">${fr?"💛":"🤝"}</button><button id="bdMore">⋯</button></div>
+ <div class="bdMsgs" id="bdMsgs"><div class="bdSys">🛡️ Be kind. No links, numbers or socials. Tap a message to translate or hear it.${fr?"":"<br>📞 Voice calls unlock when you both add each other as buddies (🤝)."}</div></div>
  <div class="bdTools"><button data-t="topic">💡 Topic</button><button data-t="quiz">🧠 Quiz</button><button data-t="hi">👋 Hi</button><button data-t="tr">🌐 Help me say…</button></div>
  <div class="bdIn"><input id="bdTxt" maxlength="300" placeholder="Type in ${bdLang()==="en"?"English":"Japanese"} (or any language)…" autocomplete="off"><button id="bdSend">➤</button></div></div>`;
  document.body.classList.add("bdChat");
- $("#bdX").onclick=()=>bdLeave(false);$("#bdMore").onclick=bdMenu;$("#bdFriend").onclick=bdAddFriend;
+ $("#bdX").onclick=()=>bdLeave(false);$("#bdCall").onclick=()=>{sfx.pop();vcStart()};$("#bdMore").onclick=bdMenu;$("#bdFriend").onclick=bdAddFriend;
  const send=()=>{const i=$("#bdTxt"),v=i.value.trim();if(!v)return;if(bdSend(v))i.value=""};$("#bdSend").onclick=send;$("#bdTxt").onkeydown=e=>{if(e.key==="Enter")send()};
  $$(".bdTools button").forEach(x=>x.onclick=()=>{sfx.pop();bdTool(x.dataset.t)});
  if(!isFriend)bdPost("__join__");else fsq("PATCH",`/rooms/${rid}`,{fields:{open:fv(true)}},"?updateMask.fieldPaths=open").catch(()=>{});
@@ -6857,6 +6865,7 @@ function bdSend(v){if(bdBanned()){toast("⛔ Locked for now");return false}const
  if(m.block){sfx.no();if(m.block==="bad"){bdStrike("rude/sexual words aren't allowed");}else toast("🔒 For safety, links, numbers and socials can't be shared here.");return false}
  BD.lastSend=now;bdPost(m.clean);bdAddMsg({u:acct().uid,t:m.clean,ts:now,_local:1});return true}
 function bdAddMsg(x){const box=$("#bdMsgs");if(!box)return;const me=x.u===acct().uid;
+ if(x.t.startsWith("__rtc__")){if(x.ts<BD.joinT-5000)return;try{vcOnMsg(JSON.parse(x.t.slice(7)),me)}catch(e){}return}
  if(x.t==="__join__"){if(!me){BD.gotPeer=true;const ps=$("#bdPS");if(ps)ps.textContent="🟢 Online · studying "+(bdLang()==="en"?"English":"Japanese");box.insertAdjacentHTML("beforeend",`<div class="bdSys">🎉 ${esc(BD.peer.nick)} joined! Say hi 👋</div>`)}box.scrollTop=1e9;return}
  if(x.t==="__leave__"){if(!me){box.insertAdjacentHTML("beforeend",`<div class="bdSys">👋 ${esc(BD.peer.nick)} left the chat.</div>`);const ps=$("#bdPS");if(ps)ps.textContent="Offline"}box.scrollTop=1e9;return}
  if(x.t==="__friend__"){const b=bdS();if(!me){BD.peerFriend=true;if(BD.meFriend||b.friends[BD.peer.uid])bdMakeFriend();else box.insertAdjacentHTML("beforeend",`<div class="bdSys">💛 ${esc(BD.peer.nick)} wants to be study buddies! Tap 🤝 to accept.</div>`)}box.scrollTop=1e9;return}
@@ -6870,11 +6879,11 @@ async function bdPollMsgs(){if(BD.st!=="room")return;const rid=BD.rid;try{
   const ms=await fsQuery(`/rooms/${rid}`,{from:[{collectionId:"msgs"}],where:{fieldFilter:{field:{fieldPath:"ts"},op:"GREATER_THAN",value:fv(BD.last)}},orderBy:[{field:{fieldPath:"ts"},direction:"ASCENDING"}],limit:50});
   if(BD.rid!==rid)return;ms.forEach(x=>{BD.last=Math.max(BD.last,x.ts);if(BD.seen.has(x._id))return;BD.seen.add(x._id);if(x.u===acct().uid&&!x.t.startsWith("__"))return;bdAddMsg(x)})}catch(e){if(e.message==="setup")return bdErr(e)}
  if(!BD.gotPeer&&Date.now()-BD.joinT>25000){toast("😕 Your buddy didn't connect — finding another…");fsq("PATCH",`/rooms/${rid}`,{fields:{open:fv(false)}},"?updateMask.fieldPaths=open").catch(()=>{});return bdFind()}
- BD.poll=setTimeout(bdPollMsgs,document.hidden?8000:2200)}
-function bdLeave(silent){bdStopPoll();if(BD.st==="room"&&BD.rid){bdPost("__leave__");const isF=bdS().friends[BD.peer&&BD.peer.uid];if(!isF)fsq("PATCH",`/rooms/${BD.rid}`,{fields:{open:fv(false)}},"?updateMask.fieldPaths=open").catch(()=>{})}
+ BD.poll=setTimeout(bdPollMsgs,VC.st!=="idle"?900:document.hidden?8000:2200)}
+function bdLeave(silent){if(typeof VC!=="undefined"&&VC.st!=="idle")vcHang();bdStopPoll();if(BD.st==="room"&&BD.rid){bdPost("__leave__");const isF=bdS().friends[BD.peer&&BD.peer.uid];if(!isF)fsq("PATCH",`/rooms/${BD.rid}`,{fields:{open:fv(false)}},"?updateMask.fieldPaths=open").catch(()=>{})}
  document.body.classList.remove("bdChat");BD.st="home";BD.rid=null;buddyHome()}
 function bdAddFriend(){const b=bdS(),p=BD.peer;if(b.friends[p.uid]){toast("💛 Already your study buddy");return}if(!BD.gotPeer){toast("Wait for your buddy to join");return}BD.meFriend=true;bdPost("__friend__");if(BD.peerFriend)bdMakeFriend();else toast("💛 Request sent — waiting for "+p.nick)}
-function bdMakeFriend(){const b=bdS(),p=BD.peer;if(b.friends[p.uid]&&b.friends[p.uid].rid===BD.rid)return;b.friends[p.uid]={nick:p.nick,rid:BD.rid,lang:bdLang(),ts:Date.now(),e:["🦊","🐼","🐱","🐯","🐸","🐨","🦁","🐰"][Math.floor(Math.random()*8)]};save();sfx.win();confetti();const f=$("#bdFriend");if(f){f.textContent="💛";f.classList.add("on")}
+function bdMakeFriend(){const b=bdS(),p=BD.peer;if(b.friends[p.uid]&&b.friends[p.uid].rid===BD.rid)return;b.friends[p.uid]={nick:p.nick,rid:BD.rid,lang:bdLang(),ts:Date.now(),e:["🦊","🐼","🐱","🐯","🐸","🐨","🦁","🐰"][Math.floor(Math.random()*8)]};save();sfx.win();confetti();const f=$("#bdFriend");if(f){f.textContent="💛";f.classList.add("on")}const cb=$("#bdCall");if(cb)cb.classList.remove("lock");
  const box=$("#bdMsgs");if(box){box.insertAdjacentHTML("beforeend",`<div class="bdSys">💛 You and ${esc(p.nick)} are now study buddies! Find them anytime in My Buddies.</div>`);box.scrollTop=1e9}}
 function bdMenu(){openSheet(`<div class="pr"><div class="grT"><small>${esc(BD.peer.nick)}</small><b>Options</b></div>
  <button class="bdOpt" id="bdRep">🚩 Report ${esc(BD.peer.nick)}</button><button class="bdOpt" id="bdBlk">🚫 Block & leave</button>${bdS().friends[BD.peer.uid]?`<button class="bdOpt" id="bdUnf">💔 Remove from my buddies</button>`:""}<button class="bdOpt" id="bdLv">👋 Leave chat</button>
@@ -6912,7 +6921,7 @@ service cloud.firestore {
         allow read: if request.auth != null && request.auth.uid in get(/databases/$(database)/documents/rooms/$(rid)).data.m;
         allow create: if request.auth != null && request.resource.data.u == request.auth.uid
           && request.auth.uid in get(/databases/$(database)/documents/rooms/$(rid)).data.m
-          && request.resource.data.t is string && request.resource.data.t.size() <= 600;
+          && request.resource.data.t is string && request.resource.data.t.size() <= 20000;
       }
     }
     match /reports/{id} { allow create: if request.auth != null && request.resource.data.by == request.auth.uid; }
@@ -6924,6 +6933,56 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&BD.st==="
 const GL_CMP={"N5_wa":["waga"],"N5_ga":["waga","but"],"N5_ni":["place"],"N5_e":["place"],"N5_de":["place"],"N5_tai":["want"],"N5_hoshii":["want"],"N5_suki":["waga","but"],"N5_kara":["because"],"N5_ga2":["waga","but"],"N4_kotogadekiru":["can"],"N4_tsumori":["plan"],"N4_ba":["if"],"N4_tara":["if"],"N4_to2":["if"],"N4_nara":["if"],"N4_nakereba":["must"],"N4_soudesu1":["seem"],"N4_soudesu2":["seem"],"N4_youda":["seem"],"N4_rashii":["seem"],"N4_kamo":["sure"],"N4_deshou":["sure"],"N4_giving":["give"],"N4_nagara":["while"],"N4_tame":["purpose"],"N4_youni":["purpose"],"N4_node":["because","but"],"N3_hazu":["sure"],"N3_bakari":["timing"],"N3_kotonisuru":["plan"],"N3_okage":["because"],"N3_totan":["moment"],"N3_uchini":["while"],"N3_dakedenaku":["notonly"],"N3_chigainai":["sure"],"N2_nimokakawarazu":["but"],"N2_monono":["but"],"N2_ueni":["notonly"],"N2_wakeniwaikanai":["must"],"N2_zaruwoenai":["must"],"N2_shidai":["moment"],"N2_nikagirazu":["notonly"],"N2_kawarini2":["contrast"],"N1_nari":["moment"],"N1_katawara":["while"]};
 function glCmpBtns(id,small){const ids=GL_CMP[id];if(!ids||typeof CMP==="undefined")return"";return`<div class="glCmp ${small?"sm":""}">${ids.map(c=>{const x=CMP.find(y=>y.id===c);return x?`<button data-cmpgo="${c}">⚖️ Confusing? Compare ${esc(x.jp)} →</button>`:""}).join("")}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cmpgo]");if(!b)return;e.stopPropagation();e.preventDefault();sfx.pop();openCmp(b.dataset.cmpgo)},true);
+
+/* ================= STUDY BUDDY VOICE CALL (WebRTC, signaling through the chat room) =================
+   Safety: only between mutual study buddies, always ask → accept, hang up / report anytime. */
+const VC={st:"idle",pc:null,mic:null,au:null,cid:null,t0:0,tm:null,muted:false};
+const ICE=[{urls:["stun:stun.l.google.com:19302","stun:stun1.l.google.com:19302"]},{urls:["turn:openrelay.metered.ca:80","turn:openrelay.metered.ca:443","turn:openrelay.metered.ca:443?transport=tcp"],username:"openrelayproject",credential:"openrelayproject"}];
+function rtcPost(o){bdPost("__rtc__"+JSON.stringify(o))}
+async function vcMic(){const gum=()=>navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});let st=null;
+ for(let a=0;a<5&&!st;a++){try{st=await gum()}catch(e){if(IS_APK&&a===0)native("mic");if(a===4)throw new Error("mic");await new Promise(r=>setTimeout(r,2000))}}return st}
+function vcCan(){const p=BD.peer;return BD.st==="room"&&p&&bdS().friends[p.uid]&&!!(window.RTCPeerConnection&&navigator.mediaDevices)}
+function vcStart(){if(!window.RTCPeerConnection||!navigator.mediaDevices){toast("📞 Voice calls aren't supported on this device");return}
+ if(!bdS().friends[BD.peer.uid]){toast("🔒 Voice calls unlock when you're both study buddies — tap 🤝 first");return}
+ if(!BD.gotPeer){toast("Wait for your buddy to be online");return}if(VC.st!=="idle")return;
+ VC.cid=Date.now().toString(36);VC.st="ringing";VC.role="caller";rtcPost({k:"req",cid:VC.cid});vcUI("📞 Calling "+BD.peer.nick+"…","ring");
+ VC.ringT=setTimeout(()=>{if(VC.st==="ringing"){rtcPost({k:"end",cid:VC.cid});vcEnd("😕 No answer")}},40000);bdFast()}
+function bdFast(){/* poll faster during a call setup */clearTimeout(BD.poll);bdPollMsgs()}
+async function vcOnMsg(o,me){if(me)return;
+ if(o.k==="req"){if(VC.st!=="idle"){rtcPost({k:"busy",cid:o.cid});return}VC.cid=o.cid;VC.st="incoming";VC.role="callee";vcUI("📞 "+BD.peer.nick+" is calling — practice speaking!","in");sfx.win();try{navigator.vibrate&&navigator.vibrate([300,150,300])}catch(e){}
+  VC.ringT=setTimeout(()=>{if(VC.st==="incoming")vcEnd("Missed call")},40000);return}
+ if(o.cid!==VC.cid)return;
+ if(o.k==="dec"||o.k==="busy"){vcEnd(o.k==="busy"?"Your buddy is busy":"Call declined");return}
+ if(o.k==="end"){vcEnd("📴 Call ended");return}
+ if(o.k==="acc"&&VC.role==="caller"&&VC.st==="ringing"){clearTimeout(VC.ringT);VC.st="connecting";vcUI("🔗 Connecting…","conn");
+  try{await vcPC();const off=await VC.pc.createOffer();await VC.pc.setLocalDescription(off);await vcIce();rtcPost({k:"offer",cid:VC.cid,sdp:VC.pc.localDescription.sdp})}catch(e){vcFail(e)}return}
+ if(o.k==="offer"&&VC.role==="callee"){try{await vcPC();await VC.pc.setRemoteDescription({type:"offer",sdp:o.sdp});const ans=await VC.pc.createAnswer();await VC.pc.setLocalDescription(ans);await vcIce();rtcPost({k:"answer",cid:VC.cid,sdp:VC.pc.localDescription.sdp})}catch(e){vcFail(e)}return}
+ if(o.k==="answer"&&VC.role==="caller"&&VC.pc){try{await VC.pc.setRemoteDescription({type:"answer",sdp:o.sdp})}catch(e){vcFail(e)}}}
+async function vcPC(){VC.mic=await vcMic();const pc=new RTCPeerConnection({iceServers:ICE});VC.pc=pc;VC.mic.getTracks().forEach(t=>pc.addTrack(t,VC.mic));
+ pc.ontrack=e=>{if(!VC.au){VC.au=new Audio();VC.au.autoplay=true}VC.au.srcObject=e.streams[0];VC.au.play().catch(()=>{})};
+ pc.onconnectionstatechange=()=>{const s=pc.connectionState;if(s==="connected"&&VC.st!=="live"){VC.st="live";VC.t0=Date.now();vcUI("","live");sfx.ok();bdSysMsg("📞 Voice call started")}
+  if(s==="failed")vcFail(new Error("net"));if(s==="disconnected")setTimeout(()=>{if(VC.pc===pc&&pc.connectionState==="disconnected")vcEnd("📶 Connection lost")},6000)};
+ VC.connT=setTimeout(()=>{if(VC.st!=="live")vcFail(new Error("net"))},30000)}
+function vcIce(){return new Promise(r=>{const pc=VC.pc;if(pc.iceGatheringState==="complete")return r();const t=setTimeout(r,3500);pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==="complete"){clearTimeout(t);r()}}})}
+function vcFail(e){rtcPost({k:"end",cid:VC.cid});vcEnd(e&&e.message==="mic"?"🎙️ Microphone not allowed — allow it in Android settings → Apps → Kanji Dojo":"📶 Couldn't connect the call. Mobile data can block calls — try Wi-Fi.")}
+function vcEnd(msg){const wasLive=VC.st==="live",dur=wasLive?Date.now()-VC.t0:0;clearTimeout(VC.ringT);clearTimeout(VC.connT);clearInterval(VC.tm);
+ try{VC.pc&&VC.pc.close()}catch(e){}try{VC.mic&&VC.mic.getTracks().forEach(t=>t.stop())}catch(e){}try{if(VC.au){VC.au.srcObject=null}}catch(e){}
+ Object.assign(VC,{st:"idle",pc:null,mic:null,cid:null,muted:false});const u=$("#callBox");if(u)u.remove();
+ if(wasLive){const m=Math.floor(dur/60000),s=Math.floor(dur/1000)%60;bdSysMsg(`📴 Call ended · ${m}:${String(s).padStart(2,"0")}`);addXP(Math.min(20,Math.floor(dur/60000)*2))}else if(msg)toast(msg)}
+function vcHang(){if(VC.st==="incoming")rtcPost({k:"dec",cid:VC.cid});else rtcPost({k:"end",cid:VC.cid});vcEnd(VC.st==="live"?"":"Call canceled")}
+function bdSysMsg(t){const b=$("#bdMsgs");if(b){b.insertAdjacentHTML("beforeend",`<div class="bdSys">${esc(t)}</div>`);b.scrollTop=1e9}}
+function vcUI(txt,mode){let u=$("#callBox");if(!u){document.body.insertAdjacentHTML("beforeend",`<div id="callBox"></div>`);u=$("#callBox")}const p=BD.peer||{nick:"Buddy"},fe=(bdS().friends[p.uid]||{}).e||"🙂";
+ u.className="callBox "+mode;u.innerHTML=`<div class="cbAv"><span>${fe}</span>${mode==="live"?'<i></i><i></i>':""}</div><b>${esc(p.nick)}</b><small id="cbTxt">${esc(txt)}</small>
+ ${mode==="live"?`<div class="cbTopic" id="cbTopic">💡 ${esc(BD_TOPICS[bdLang()][Math.floor(Math.random()*7)])}</div>`:""}
+ <div class="cbBtns">${mode==="in"?`<button class="no" id="cbNo">✕<small>Decline</small></button><button class="yes" id="cbYes">📞<small>Accept</small></button>`:
+  `${mode==="live"?`<button id="cbMute">🎙️<small>Mute</small></button><button id="cbTp">💡<small>Topic</small></button>`:""}<button class="no" id="cbEnd">📴<small>End</small></button>`}</div>
+ <p class="cbSafe">🛡️ Calls aren't recorded. Hang up and 🚩 report if anything feels wrong.</p>`;
+ const g=id=>u.querySelector(id);if(g("#cbNo"))g("#cbNo").onclick=()=>{rtcPost({k:"dec",cid:VC.cid});vcEnd("")};
+ if(g("#cbYes"))g("#cbYes").onclick=()=>{clearTimeout(VC.ringT);VC.st="connecting";rtcPost({k:"acc",cid:VC.cid});vcUI("🔗 Connecting…","conn");vcMic().then(s=>{VC.premic=s;s.getTracks().forEach(t=>t.stop())}).catch(()=>{});bdFast()};
+ if(g("#cbEnd"))g("#cbEnd").onclick=vcHang;
+ if(g("#cbMute"))g("#cbMute").onclick=()=>{VC.muted=!VC.muted;VC.mic&&VC.mic.getAudioTracks().forEach(t=>t.enabled=!VC.muted);g("#cbMute").classList.toggle("on",VC.muted);g("#cbMute").innerHTML=VC.muted?"🔇<small>Unmute</small>":"🎙️<small>Mute</small>"};
+ if(g("#cbTp"))g("#cbTp").onclick=()=>{g("#cbTopic").textContent="💡 "+BD_TOPICS[bdLang()][Math.floor(Math.random()*7)]};
+ if(mode==="live"){clearInterval(VC.tm);VC.tm=setInterval(()=>{const e=$("#cbTxt");if(!e)return;const d=Date.now()-VC.t0;e.textContent=`🟢 ${Math.floor(d/60000)}:${String(Math.floor(d/1000)%60).padStart(2,"0")} · practice speaking!`},1000)}}
 
 setTimeout(()=>{try{if(typeof STUDY!=="undefined"&&STUDY)return;const tj=$("#trkJ");if(tj)tj.innerHTML=trkHTML();navTrack();if(S.track==="en"&&$("#v-home").classList.contains("on"))go("home")}catch(e){}},0);
 /* ================= EXPLAIN IT (説明): type what you heard (romaji or Japanese) → breakdown of every piece + why it's said that way. Offline engine. ================= */
