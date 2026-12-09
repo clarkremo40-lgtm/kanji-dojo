@@ -1,12 +1,13 @@
 {
- "build": 89,
- "version": "8.7.2",
+ "build": 90,
+ "version": "8.8",
  "file": "app.html",
- "size": 1352409,
+ "size": 1388925,
  "minNative": 6,
  "notes": [
-  "📍 JLPT tab: where to take the test — every test center with map + email",
-  "🧭 Nearest test center: use your location or pick your city, with directions"
+  "🎓 Test tab: real English tests (TOEIC, IELTS, TOEFL, Duolingo) — fees, centers, nearest center",
+  "📖 Pronunciation Dictionary: 145 tricky words + hear ANY word",
+  "✍️ Dictation & Spelling bee · 📻 English Radio · 🧩 English Explain It"
  ],
  "native": {
   "build": 20,
