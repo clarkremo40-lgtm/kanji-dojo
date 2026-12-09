@@ -1,13 +1,14 @@
 {
- "build": 91,
- "version": "8.9",
+ "build": 92,
+ "version": "9.0",
  "file": "app.html",
- "size": 1400141,
+ "size": 1436113,
  "minNative": 6,
  "notes": [
-  "📋 NEW: Summary (まとめ) — all grammar, vocabulary & kanji per level on one page",
-  "📋 English summary: grammar, words, native phrases, pronunciation",
-  "Copy as notes · test yourself from the summary"
+  "🤝 NEW: Study Buddy (replaces Reels) — get matched with a learner, quiz each other, make study friends",
+  "🛡️ 18+ only · rude/sexual words blocked · no links or contacts · report & block",
+  "⚖️ Similar grammar (ば・たら・と・なら…) now has a Compare button in lessons and Summary",
+  "🎙️ Japanese Radio moved to Learn"
  ],
  "native": {
   "build": 20,

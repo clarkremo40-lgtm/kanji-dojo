@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=91,KD_VER="8.9",KD_NATIVE=20;
+var KD_BUILD=92,KD_VER="9.0",KD_NATIVE=20;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1271,6 +1271,34 @@ nav button.on .navAv{box-shadow:0 0 0 2px #ff5c7a}
 .sumK{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.sumKi{display:flex;flex-direction:column;align-items:center;border:0;background:#fff;border-radius:12px;padding:8px 4px;font-family:inherit;box-shadow:0 2px 8px rgba(15,23,42,.05)}.sumKi b{font-size:26px;color:#0f172a}.sumKi small{font-size:10.5px;color:#c2410c;font-weight:800}.sumKi span{font-size:10.5px;color:#6f6688;text-align:center;line-height:1.2}
 .sumCW{background:#fff;border-radius:12px;padding:8px 10px;margin-top:6px}.sumCW b{display:block;font-size:14px;color:#4c1d95}.sumCW small{font-size:12px;color:#6f6688}
 .sumFoot{position:sticky;bottom:-1px;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;padding:10px 0;background:linear-gradient(transparent,var(--sheetBg,#fffaf3) 30%)}.sumFoot button{border:0;border-radius:14px;padding:12px;font-weight:900;font-family:inherit;background:#0f172a;color:#fff}.sumFoot button:first-child{background:#f1f5f9;color:#0f172a}
+.tile.feat.podT2{background:linear-gradient(135deg,#be185d,#f59e0b)!important;box-shadow:0 12px 28px rgba(190,24,93,.3)!important;margin-top:10px}
+.bdHero{position:relative;overflow:hidden;border-radius:28px;padding:22px 18px 20px;color:#fff;background:linear-gradient(140deg,#7c3aed,#ec4899 55%,#f59e0b);box-shadow:0 16px 34px rgba(236,72,153,.35)}.bdHeroBg{position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.35),transparent 40%),repeating-radial-gradient(circle at 0 100%,rgba(255,255,255,.08) 0 12px,transparent 12px 26px)}
+.bdHero>*{position:relative}.bdHero small{font-size:10.5px;font-weight:900;letter-spacing:1.6px;opacity:.9}.bdHero b{display:block;font-size:25px;line-height:1.15;margin:6px 0}.bdHero span{display:block;font-size:13px;opacity:.95;max-width:58%}
+.bdAv{position:absolute!important;right:14px;bottom:14px;display:flex;align-items:center;gap:2px}.bdAv i{font-style:normal;font-size:30px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.25);animation:rIdle 3s ease-in-out infinite}.bdAv i:last-child{animation-delay:-1.5s}.bdAv em{font-style:normal;font-weight:900}
+.bdCard{margin-top:14px;background:#fff;border-radius:22px;padding:16px;box-shadow:0 8px 22px rgba(124,58,237,.1)}.bdCard>b{display:block;font-size:17px;color:#2a1b3d}.bdCard p{font-size:13.5px;color:#5b5373;line-height:1.55}
+.bdBig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:12px;border:0;border-radius:18px;padding:15px;font-weight:900;font-size:16.5px;color:#fff;background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 10px 22px rgba(236,72,153,.35);font-family:inherit}.bdBig span{font-size:20px}
+.bdTip{display:block;text-align:center;margin-top:8px;color:#9a93ad;font-size:12px}.bdWarn{margin-top:14px;background:#fee2e2;color:#991b1b;border-radius:16px;padding:14px;font-weight:800;font-size:14px}
+.bdMe{display:flex;align-items:center;gap:10px}.bdMe>span{font-size:30px}.bdMe div{flex:1}.bdMe b{display:block;font-size:17px;color:#2a1b3d}.bdMe small{color:#8a82a3;font-weight:700}.bdMe button{border:0;background:#f5f0ff;border-radius:12px;width:40px;height:40px}
+.bdLang{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:12px}.bdLang button{border:2px solid #eee6ff;background:#fff;border-radius:14px;padding:9px 4px;font-weight:900;font-size:13px;color:#6a4fd8;font-family:inherit}.bdLang button.on{background:#7c3aed;border-color:#7c3aed;color:#fff}
+.bdCard.rules label{display:block;margin-top:10px;font-weight:800;font-size:13px;color:#2a1b3d}.bdCard.rules label small{font-weight:600;color:#9a93ad}.bdCard.rules input:not([type=checkbox]),.bdCard.rules select{display:block;width:100%;box-sizing:border-box;margin-top:4px;border:2px solid #eee6ff;border-radius:12px;padding:10px;font-size:15px;font-family:inherit;background:#fff}
+.bdRules{margin-top:12px;background:#faf7ff;border-radius:14px;padding:10px 12px;font-size:12.5px;color:#4f4668;line-height:1.6}.bdRules b{display:block;font-size:13.5px;color:#2a1b3d}.bdChk{display:flex!important;align-items:center;gap:8px}.bdChk input{width:20px;height:20px}
+.bdRulesMini{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px}.bdRulesMini b{width:100%;font-size:13px;color:#2a1b3d}.bdRulesMini span{background:#fff;border-radius:99px;padding:5px 10px;font-size:11.5px;font-weight:800;color:#6f6688}
+.bdFr{display:flex;flex-direction:column;gap:7px}.bdFr button{display:flex;align-items:center;gap:10px;border:0;background:#fff;border-radius:16px;padding:11px 13px;text-align:left;font-family:inherit;box-shadow:0 3px 10px rgba(124,58,237,.07)}.bdFr span{font-size:28px}.bdFr div{flex:1}.bdFr b{display:block;font-size:15.5px;color:#2a1b3d}.bdFr small{color:#8a82a3;font-size:12px}.bdFr i{font-style:normal;color:#c4b5fd;font-size:22px}
+.bdFind{text-align:center;padding-top:30px}.bdRadar{position:relative;width:180px;height:180px;margin:0 auto 18px}.bdRadar i{position:absolute;inset:0;border-radius:50%;border:3px solid #ec4899;animation:bdPing 2.4s ease-out infinite;opacity:0}.bdRadar i:nth-child(2){animation-delay:.8s}.bdRadar i:nth-child(3){animation-delay:1.6s}@keyframes bdPing{0%{transform:scale(.3);opacity:.9}100%{transform:scale(1.1);opacity:0}}
+.bdRadar span{position:absolute;inset:50px;border-radius:50%;display:grid;place-items:center;font-size:40px;background:linear-gradient(135deg,#7c3aed,#ec4899);box-shadow:0 10px 24px rgba(236,72,153,.4)}.bdFind>b{display:block;font-size:19px;color:#2a1b3d}.bdFind>small{color:#8a82a3;font-weight:700}
+.bdWhile{margin:22px auto 0;max-width:300px;background:#fff;border-radius:18px;padding:12px 14px}.bdWhile small{font-size:10px;font-weight:900;letter-spacing:1.4px;color:#ec4899}.bdWhile b{display:block;font-size:14.5px;color:#2a1b3d;margin-top:3px}
+.bdCancel{display:block;margin:18px auto 0;border:0;background:#f1f5f9;color:#475569;font-weight:900;border-radius:99px;padding:10px 22px;font-family:inherit}
+body.bdChat header{display:none}body.bdChat #main{padding-top:calc(env(safe-area-inset-top) + 8px)}
+.bdRoom{display:flex;flex-direction:column;height:calc(100dvh - 120px - env(safe-area-inset-top))}.bdTop{display:flex;align-items:center;gap:9px;background:#fff;border-radius:20px;padding:8px 10px;box-shadow:0 4px 14px rgba(124,58,237,.1)}
+.bdTop>button{border:0;background:#f5f0ff;border-radius:12px;min-width:38px;height:38px;font-size:17px;font-weight:900;color:#6a4fd8}.bdTop>button.on{background:#fef3c7}.bdPAv{font-size:26px}.bdTop>div{flex:1;min-width:0}.bdTop b{display:block;font-size:15.5px;color:#2a1b3d}.bdTop small{font-size:11.5px;color:#16a34a;font-weight:800}
+.bdMsgs{flex:1;overflow-y:auto;padding:12px 2px;display:flex;flex-direction:column;gap:7px}.bdSys{align-self:center;max-width:90%;text-align:center;font-size:12px;font-weight:700;color:#7d7396;background:#f5f0ff;border-radius:12px;padding:6px 10px}
+.bdM{align-self:flex-start;max-width:78%;background:#fff;border-radius:18px 18px 18px 6px;padding:9px 12px;box-shadow:0 2px 8px rgba(0,0,0,.05);cursor:pointer}.bdM.me{align-self:flex-end;background:linear-gradient(135deg,#7c3aed,#ec4899);color:#fff;border-radius:18px 18px 6px 18px}.bdM span{display:block;font-size:15px;line-height:1.45;word-break:break-word}.bdM small{display:block;font-size:10px;opacity:.6;margin-top:2px;text-align:right}.bdTr{display:block;font-style:normal;font-size:13px;margin-top:5px;padding-top:5px;border-top:1px dashed rgba(127,127,127,.35);opacity:.9}
+.bdCardMsg{align-self:center;width:88%;background:#fffbeb;border:2px solid #fde68a;border-radius:16px;padding:10px 12px;font-size:13.5px;color:#78350f}.bdCardMsg.q{background:#eff6ff;border-color:#bfdbfe;color:#1e3a8a}.bdCardMsg b{margin-right:4px}.bdCardMsg span{display:block;margin-top:3px;font-weight:800;font-size:14.5px}.bdCardMsg em[hidden]{display:none}.bdCardMsg em{display:block;font-style:normal;margin-top:5px;font-size:13px}.bdAns{margin-top:6px;border:0;border-radius:10px;padding:5px 10px;font-weight:900;font-size:12px;background:#fff;color:#2563eb}
+.bdTools{display:flex;gap:6px;overflow-x:auto;padding:4px 0 6px;scrollbar-width:none}.bdTools button{flex:none;border:0;border-radius:99px;padding:7px 12px;font-weight:900;font-size:12.5px;background:#fff;color:#6a4fd8;box-shadow:0 2px 6px rgba(124,58,237,.1);font-family:inherit}
+.bdIn{display:flex;gap:8px}.bdIn input{flex:1;min-width:0;border:2px solid #eee6ff;border-radius:18px;padding:12px 14px;font-size:15px;outline:none;background:#fff;font-family:inherit}.bdIn input:focus{border-color:#ec4899}.bdIn button{border:0;width:50px;border-radius:18px;font-size:20px;color:#fff;background:linear-gradient(135deg,#7c3aed,#ec4899)}
+.bdOpt{display:block;width:100%;margin-top:8px;border:0;background:#fff;border-radius:14px;padding:14px;text-align:left;font-weight:800;font-size:15px;color:#2a1b3d;font-family:inherit;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.glCmp{display:flex;flex-direction:column;gap:6px;margin-top:12px}.glCmp button{border:0;border-radius:14px;padding:11px 12px;text-align:left;font-weight:900;font-size:13.5px;color:#fff;background:linear-gradient(135deg,#ff8a5c,#ff5c9a);box-shadow:0 6px 14px rgba(255,92,154,.3);font-family:inherit}
+.glCmp.sm{margin:0 0 8px}.glCmp.sm button{padding:7px 10px;font-size:12px;border-radius:10px;box-shadow:none}
 .tile.feat.gxT{background:linear-gradient(135deg,#ff4d8d,#ff8a3d 55%,#ffcf5c)!important;box-shadow:0 12px 28px rgba(255,77,141,.3)!important;margin-top:10px}.gxT .featArt span{font-weight:900}
 .gx{padding-bottom:20px}.gxHero{display:flex;align-items:center;gap:12px;margin-top:38px;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(135deg,#ff4d8d,#ff8a3d);box-shadow:0 12px 26px rgba(255,77,141,.3)}.gxHero>span{font-size:38px}.gxHero small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.6px;opacity:.9}.gxHero b{display:block;font-size:19px;line-height:1.2}.gxHero em{display:block;font-style:normal;font-size:12px;opacity:.92;margin-top:3px}
 .gxIn{display:flex;gap:8px;margin-top:14px}.gxIn input{flex:1;min-width:0;border:2.5px solid #eee6ff;border-radius:16px;padding:14px;font-size:17px;font-weight:700;outline:none;background:#fff;color:#2a1b3d}.gxIn input:focus{border-color:#ff4d8d}.gxIn button{border:0;border-radius:16px;padding:0 18px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(135deg,#ff4d8d,#7b5cff);box-shadow:0 6px 14px rgba(255,77,141,.3)}
@@ -1434,6 +1462,7 @@ body.reelMode header{display:none}
       </div>
       <button class="tile feat srsT" data-act="srs"><div class="featTxt"><small>DAILY REVIEW · 毎日の復習</small><b>Review before you forget 🧠</b><span id="srsN">spaced repetition</span></div><div class="featArt"><span>1d</span><span>3d</span><span>7d</span><span>30d</span></div></button>
       <button class="tile feat sumT" data-act="sum"><div class="featTxt"><small>SUMMARY · まとめ</small><b>Everything you learned, one page 📋</b><span>Grammar patterns · vocabulary · kanji — per level, easy to review</span></div><div class="featArt"><span>📋</span></div></button>
+      <button class="tile feat podT2" data-act="podgo"><div class="featTxt"><small>JAPANESE RADIO · ラジオ</small><b>Listen hands-free 🎙️</b><span>Natural conversations for your level, live transcript + English</span></div><div class="featArt"><span>📻</span></div></button>
       <button class="tile feat cmpT" data-act="cmp"><div class="featTxt"><small>LOOK-ALIKES · 似ている文法</small><b>Which one do I use?</b><span>ば vs たら vs と vs なら, は vs が, そう vs らしい… explained side by side</span></div><div class="featArt cmpArt"><span>ば</span><span>⚖️</span><span>は</span><span>が</span></div></button>
       <div class="secH"><small>PLAY &amp; REMEMBER · 遊び</small><b>Make it stick</b></div>
       <div class="tlGrid three">
@@ -1541,6 +1570,7 @@ body.reelMode header{display:none}
     <!-- ALARM -->
     <section class="view" id="v-jlpt"><div class="card" id="jTrack"></div><div id="jHub"></div></section>
     <section class="view" id="v-reels"></section>
+    <section class="view" id="v-buddy"></section>
     <section class="view" id="v-pod"><div id="podB"></div></section>
     <section class="view" id="v-alarm" data-tab="rt">
       <h2><small>ROUTINE &amp; ALARM</small>一日の計画</h2>
@@ -1614,7 +1644,7 @@ body.reelMode header{display:none}
   <nav id="nav">
     <button data-v="home" class="on"><i>学</i>Learn</button>
     <button data-v="jlpt"><i>験</i>JLPT</button>
-    <button data-v="reels" class="navReel"><i>▶</i>Reels</button>
+    <button data-v="buddy" class="navReel navBud"><i>🤝</i>Buddy</button>
     <button data-v="alarm"><i>時</i>Routine</button>
     <button data-v="prog"><i class="navAv" id="navAv">👤</i><span id="navAvT">Profile</span></button>
   </nav>
@@ -4455,7 +4485,7 @@ function renderHello(){const el=$("#hello");if(!el)return;const h=new Date().get
  }catch(e){}
  $("#upList").innerHTML=steps.slice(0,3).map((s,i)=>`<button class="upRow" data-i="${i}"><span class="upI">${s[0]}</span><div class="grow"><b>${esc(s[1])}</b><span>${esc(s[2])}</span></div><i>›</i></button>`).join("");
  $$("#upList .upRow").forEach(b=>b.onclick=()=>{sfx.pop();steps[+b.dataset.i][3]()})}
-$$(".tile").forEach(t=>t.onclick=()=>{sfx.pop();const a=t.dataset.act;if(a==="flash")openFlash();if(a==="quiz")openQuiz();if(a==="lock")showLock();if(a==="game")go("game");if(a==="gram")go("gram");if(a==="write")go("write");if(a==="fuse")openFusion();if(a==="pod")podOpen();if(a==="dict")openDict();if(a==="places")openPlaces();if(a==="backup")openBackup();if(a==="cmp")openCmpHome();if(a==="native")openNative();if(a==="srs")openSRS();if(a==="trans")openTranslator();if(a==="jpron")openPron("ja");if(a==="sum")openSum(S.lv,"g");if(a==="explain")openExplain()});
+$$(".tile").forEach(t=>t.onclick=()=>{sfx.pop();const a=t.dataset.act;if(a==="flash")openFlash();if(a==="quiz")openQuiz();if(a==="lock")showLock();if(a==="game")go("game");if(a==="gram")go("gram");if(a==="write")go("write");if(a==="fuse")openFusion();if(a==="pod")podOpen();if(a==="dict")openDict();if(a==="places")openPlaces();if(a==="backup")openBackup();if(a==="cmp")openCmpHome();if(a==="native")openNative();if(a==="srs")openSRS();if(a==="trans")openTranslator();if(a==="jpron")openPron("ja");if(a==="sum")openSum(S.lv,"g");if(a==="podgo")go("pod");if(a==="explain")openExplain()});
 
 /* sheet */
 let SHEET=0;function openSheet(html){SHEET++;$("#sheetBody").innerHTML=html;$("#sheet").classList.add("on")}
@@ -5267,7 +5297,7 @@ $("#sSound").onclick=()=>{S.sound=!S.sound;save();renderProg()};
 $("#sReset").onclick=e=>{const b=e.target;if(b.dataset.c){const keep={lockOpen:S.lockOpen,sound:S.sound,music:S.music,phoneLock:S.phoneLock,study:S.study,lv:S.lv,alarm:Object.assign({},DEF.alarm,{t:S.alarm.t,on:S.alarm.on,fired:S.alarm.fired}),alarms:S.alarms,alFired:S.alFired};S=Object.assign(JSON.parse(JSON.stringify(DEF)),keep);save();renderAll();toast("Progress reset");b.dataset.c="";b.textContent="Reset"}else{b.dataset.c=1;b.textContent="Tap again to confirm";setTimeout(()=>{b.dataset.c="";b.textContent="Reset"},3000)}};
 
 /* ================= NAV ================= */
-function go(v){if(v==="home"&&S.track==="en")v="eng";if(v==="jlpt"&&S.track==="en")v="etest";try{navTrack()}catch(e){}const nv={write:"home",gram:"home",game:"home",pod:"reels",eng:"home",etest:"jlpt"}[v]||v;if(v==="etest")setTimeout(()=>{try{etHub()}catch(e){console.error(e)}},0);if(v==="eng")setTimeout(()=>{try{enHub()}catch(e){console.error(e)}},0);if(v==="home"){const tj=$("#trkJ");if(tj)tj.innerHTML=trkHTML()}if(v!=="reels")try{rlStop()}catch(e){}document.body.classList.toggle("reelMode",v==="reels");if(v==="reels")setTimeout(()=>{try{renderReels()}catch(e){console.error(e)}},0);$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===nv));if(v==="jlpt")setTimeout(()=>{try{jHome()}catch(e){}},0);if(v==="pod")setTimeout(()=>{try{podHome()}catch(e){}},0);else if(typeof podStop==="function")podStop();$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#main").scrollTop=0;
+function go(v){if(v==="reels")v="buddy";if(v!=="buddy"&&typeof BD!=="undefined"){if(BD.st==="room")bdLeave(true);else if(BD.st==="find")bdCancelFind()}if(v==="buddy")setTimeout(()=>{try{if(BD.st==="home")buddyHome()}catch(e){console.error(e)}},0);if(v==="home"&&S.track==="en")v="eng";if(v==="jlpt"&&S.track==="en")v="etest";try{navTrack()}catch(e){}const nv={write:"home",gram:"home",game:"home",pod:"home",eng:"home",etest:"jlpt"}[v]||v;if(v==="etest")setTimeout(()=>{try{etHub()}catch(e){console.error(e)}},0);if(v==="eng")setTimeout(()=>{try{enHub()}catch(e){console.error(e)}},0);if(v==="home"){const tj=$("#trkJ");if(tj)tj.innerHTML=trkHTML()}if(v!=="reels")try{rlStop()}catch(e){}document.body.classList.toggle("reelMode",v==="reels");if(v==="reels")setTimeout(()=>{try{renderReels()}catch(e){console.error(e)}},0);$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===nv));if(v==="jlpt")setTimeout(()=>{try{jHome()}catch(e){}},0);if(v==="pod")setTimeout(()=>{try{podHome()}catch(e){}},0);else if(typeof podStop==="function")podStop();$$(".view").forEach(s=>s.classList.toggle("on",s.id==="v-"+v));$("#main").scrollTop=0;
  if(v==="home")renderHome();if(v==="write")requestAnimationFrame(()=>{sizePad();renderWrite()});if(v==="gram")renderGram();if(v==="alarm"){renderAlarm();renderRoutine();keepAwake()}if(v==="prog")renderProg();if(v==="game"){requestAnimationFrame(()=>{if(!RUN.on)runPreview()});musStart()}else musStop();
  if(v!=="game"&&$("#v-game").classList.contains("fs"))setFs(false);
  if(v!=="game"&&RUN.on){RUN.on=false;const st=$("#rStart");st.style.display="flex";st.innerHTML=`<div style="font-size:50px">⏸</div><div style="font-size:24px;font-weight:900">Paused</div><button class="btn shu" id="rGo">Run again</button>`;$("#rGo").onclick=runStart}}
@@ -6699,7 +6729,7 @@ function openEnExplain(pre){openSheet(`<div class="pr"><div class="prHero en ex"
 /* ================= SUMMARY / CHEAT SHEETS (Japanese + English) ================= */
 function sumCopy(txt){try{navigator.clipboard.writeText(txt);toast("📋 Copied — paste it in your notes")}catch(e){toast("Couldn't copy")}}
 function openSum(lv,tab){lv=lv||S.lv;tab=tab||"g";const G=GLES[lv]||[],Vv=V[lv]||[],Kk=K[lv]||[];let body="",txt="";
- if(tab==="g"){body=G.map((g,i)=>{const ex=(g.ex||"").split(/(?<=[.!?])\s/)[0];txt+=`${i+1}. ${g.t}\n   ${g.p}\n   ${ex}\n   ${g.x[0][0]} = ${g.x[0][1]}\n`;return`<div class="sumG"><div class="sumN">${i+1}</div><div><b>${esc(g.t)}</b><code class="ja">${esc(g.p)}</code><p>${esc(ex)}</p><button class="sumEx" data-say="${esc(g.x[0][0])}"><span class="ja">${esc(g.x[0][0])}</span><small>${esc(g.x[0][1])}</small></button>${g.c?`<div class="sumC">${g.c.map(c=>`<span><i>${esc(c[0])}</i><b class="ja">${esc(c[1])}</b></span>`).join("")}</div>`:""}</div></div>`}).join("")}
+ if(tab==="g"){body=G.map((g,i)=>{const ex=(g.ex||"").split(/(?<=[.!?])\s/)[0];txt+=`${i+1}. ${g.t}\n   ${g.p}\n   ${ex}\n   ${g.x[0][0]} = ${g.x[0][1]}\n`;return`<div class="sumG"><div class="sumN">${i+1}</div><div>${glCmpBtns(g.id,1)}<b>${esc(g.t)}</b><code class="ja">${esc(g.p)}</code><p>${esc(ex)}</p><button class="sumEx" data-say="${esc(g.x[0][0])}"><span class="ja">${esc(g.x[0][0])}</span><small>${esc(g.x[0][1])}</small></button>${g.c?`<div class="sumC">${g.c.map(c=>`<span><i>${esc(c[0])}</i><b class="ja">${esc(c[1])}</b></span>`).join("")}</div>`:""}</div></div>`}).join("")}
  if(tab==="v"){body=`<div class="sumT2">${Vv.map(v=>{txt+=`${v.c}（${v.r}）${v.m}\n`;return`<button class="sumW" data-say="${esc(v.c)}"><b class="ja">${esc(v.c)}</b><small class="ja">${esc(v.r)}</small><span>${esc(v.m.split(",").slice(0,2).join(", "))}</span></button>`}).join("")}</div>`}
  if(tab==="k"){body=`<div class="sumK">${Kk.map(k=>{txt+=`${k.c}  ${k.r}  ${k.m}\n`;return`<button class="sumKi" data-say="${esc(k.c)}"><b class="ja">${esc(k.c)}</b><small class="ja">${esc((k.r||"").split(/[、,]/)[0])}</small><span>${esc((k.m||"").split(",")[0])}</span></button>`}).join("")}</div>`}
  openSheet(`<div class="pr"><div class="sumHero"><small>SUMMARY · まとめ</small><b>${lv} — everything in one page</b><span>${G.length} grammar · ${Vv.length} words · ${Kk.length} kanji</span></div>
@@ -6720,6 +6750,180 @@ function openEnSum(tab){tab=tab||"g";let body="",txt="";
  <div class="sumBody">${body}</div><div class="sumFoot"><button id="sumCp">📋 Copy as notes</button><button id="sumQz">⚡ Quiz me</button></div></div>`);
  $$(".sumTab button").forEach(b=>b.onclick=()=>{sfx.pop();openEnSum(b.dataset.t)});$$("#sheetBody [data-say]").forEach(b=>b.onclick=()=>speakEN(b.dataset.say));
  $("#sumCp").onclick=()=>sumCopy("Kanji Dojo — English summary\n\n"+txt);$("#sumQz").onclick=()=>openEnQuiz()}
+
+/* ================= STUDY BUDDY — random safe study partner (Firestore REST, polling) =================
+   Safety: Google sign-in + 18+ only, nickname only (never email/photo), no links/contacts, bad-word filter
+   both ways, 3 strikes = 24h ban, report + block, rules every time. */
+const BD={st:"home",rid:null,peer:null,poll:null,last:0,seen:new Set(),lastSend:0,joinT:0,busy:false,started:0};
+function bdS(){if(!S.bud)S.bud={nick:"",lang:"ja",lv:"N5",age:0,ok:0,friends:{},block:{},strikes:[],ban:0};return S.bud}
+const FSB=()=>`https://firestore.googleapis.com/v1/projects/${FB.projectId}/databases/(default)/documents`;
+function fv(v){if(v===null||v===undefined)return{nullValue:null};if(typeof v==="boolean")return{booleanValue:v};if(typeof v==="number")return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};if(Array.isArray(v))return{arrayValue:{values:v.map(fv)}};if(typeof v==="object")return{mapValue:{fields:Object.fromEntries(Object.entries(v).map(([k,x])=>[k,fv(x)]))}};return{stringValue:String(v)}}
+function un(x){if(!x)return null;if("stringValue"in x)return x.stringValue;if("integerValue"in x)return+x.integerValue;if("doubleValue"in x)return x.doubleValue;if("booleanValue"in x)return x.booleanValue;if("nullValue"in x)return null;if("arrayValue"in x)return(x.arrayValue.values||[]).map(un);if("mapValue"in x){const o={};for(const k in x.mapValue.fields||{})o[k]=un(x.mapValue.fields[k]);return o}return null}
+function undoc(d){const o={};for(const k in (d&&d.fields)||{})o[k]=un(d.fields[k]);o._id=d&&d.name?d.name.split("/").pop():"";return o}
+async function fsq(method,path,body,q){const t=await fbToken();const r=await withTO(fetch(FSB()+path+(q||""),{method,headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:body?JSON.stringify(body):undefined}),12000,null);
+ if(!r)throw new Error("offline");if(r.status===403)throw new Error("setup");if(r.status===409)return{_exists:true};if(r.status===404)return null;if(!r.ok)throw new Error("http"+r.status);return r.status===204?{}:r.json()}
+async function fsQuery(parent,sq){const j=await fsq("POST",parent+":runQuery",{structuredQuery:sq});return(j||[]).filter(x=>x.document).map(x=>undoc(x.document))}
+
+/* ---------- moderation ---------- */
+const MOD_BAD=["sex","sexy","sexting","nude","nudes","naked","porn","porno","horny","dick","cock","penis","pussy","vagina","boobs","boob","tits","titties","fuck","fucking","fucker","cum","blowjob","handjob","nsfw","onlyfans","hookup","hook up","send pic","send pics","sendpic","bra size","rape","slut","whore","bitch","nigger","nigga","faggot","kill yourself","kys","jerk off","masturbat","orgasm","erotic","fetish","virgin","lick","strip","bed with",
+ "puta","putang","tangina","tang ina","kantot","kantutan","jakol","libog","malibog","titi","puke","pekpek","suso","bayag","burat","hindot","iyot","chupa","bold pics","pa-kiss","kiss mo","hubad","kalibugan","pokpok","bayot",
+ "セックス","えっち","エッチ","エロ","ちんこ","ちんぽ","まんこ","おっぱい","裸","ヌード","死ね","殺す","パンツ見","下着","やらせて","抱かせて","ムラムラ"];
+const MOD_MILD=["shit","damn","crap","asshole","bastard","stupid","idiot","dumb","gago","tanga","bobo","ulol","inutil","leche","bwisit","baka","アホ","ばか","バカ","くそ","クソ","うざい","きもい","キモい"];
+function modNorm(t){return t.toLowerCase().replace(/0/g,"o").replace(/1|!/g,"i").replace(/3/g,"e").replace(/4|@/g,"a").replace(/5|\$/g,"s").replace(/7/g,"t").replace(/(\w)[.\-_*\s](?=\w[.\-_*\s]\w)/g,"$1").replace(/(.)\1{2,}/g,"$1$1")}
+function modCheck(t){const raw=t,n=modNorm(t),nn=n.replace(/[^a-z\u3040-\u30ff\u4e00-\u9fff]/g,"");
+ if(/https?:|www\.|\.(com|net|org|ph|jp|me|io|ly)\b/i.test(raw))return{block:"link"};
+ if(/[\w.+-]+@[\w-]+\.\w+/.test(raw)||/(^|\s)@\w{3,}/.test(raw))return{block:"contact"};
+ if((raw.replace(/[^0-9０-９]/g,"").length>=7))return{block:"contact"};
+ if(/\b(ig|insta|instagram|fb|facebook|messenger|telegram|whatsapp|viber|line ?id|snapchat|snap|discord|wechat|kik|tiktok|twitter|x\.com|my number|cp number|cellphone|address ko|where do you live|saan ka nakatira|住所|電話番号|ラインやって|LINE交換)\b/i.test(raw)||/LINE交換|ライン交換|電話番号|住所/.test(raw))return{block:"contact"};
+ for(const w of MOD_BAD){const x=w.toLowerCase();if(/^[a-z ]+$/.test(x)){const re=new RegExp("(^|[^a-z])"+x.replace(/ /g,"\\s*")+(x.length<=4?"($|[^a-z])":""),"i");if(re.test(n)||(x.length>=5&&nn.includes(x.replace(/ /g,""))))return{block:"bad",w}}else if(raw.includes(w))return{block:"bad",w}}
+ let clean=raw;MOD_MILD.forEach(w=>{const re=/^[a-z]+$/.test(w)?new RegExp("\\b"+w+"\\b","gi"):new RegExp(w,"g");clean=clean.replace(re,m=>m[0]+"*".repeat(Math.max(2,m.length-1)))});return{clean}}
+function modShow(t){const m=modCheck(t);if(m.block)return"🚫 (message hidden by safety filter)";return m.clean}
+function bdBanned(){const b=bdS();return b.ban&&b.ban>Date.now()}
+function bdStrike(why){const b=bdS(),now=Date.now();b.strikes=(b.strikes||[]).filter(x=>now-x<864e5);b.strikes.push(now);if(b.strikes.length>=3){b.ban=now+864e5;b.strikes=[];save();toast("⛔ 3 strikes — Study Buddy is locked for 24 hours");bdLeave(true);return}save();toast(`⚠️ Strike ${b.strikes.length}/3 — ${why}`)}
+
+/* ---------- home ---------- */
+function buddyHome(){bdStopPoll();BD.st="home";const b=bdS(),a=acct(),v=$("#v-buddy"),fr=Object.entries(b.friends||{}).sort((x,y)=>(y[1].ts||0)-(x[1].ts||0));
+ v.innerHTML=`<div class="bdHero"><div class="bdHeroBg"></div><small>STUDY BUDDY · 勉強仲間</small><b>Study with someone,<br>not alone 🤝</b><span>Get matched with a learner online. Quiz each other, practice, make a friend.</span>
+  <div class="bdAv"><i>🧑‍🎓</i><em>+</em><i>👩‍🎓</i></div></div>
+ ${b.minor?`<div class="bdWarn">🔞 Study Buddy is for adults (18+) only. Everything else in the app is yours — keep going! 💪</div>`:bdBanned()?`<div class="bdWarn">⛔ Study Buddy is locked until ${new Date(b.ban).toLocaleString()} because of 3 safety strikes.</div>`:
+ !a?`<div class="bdCard"><b>🔐 Sign in first</b><p>To keep everyone safe, Study Buddy needs a Google account. Only your nickname is shown — never your email or photo.</p><button class="bdBig" id="bdLogin">Sign in with Google</button></div>`:
+ !b.ok?bdRulesHTML():`<div class="bdCard"><div class="bdMe"><span>🙂</span><div><b>${esc(b.nick)}</b><small>Learning ${b.lang==="en"?"🇺🇸 English":b.lang==="ja"?"🇯🇵 Japanese":"🌏 anything"} · ${esc(b.lv)}</small></div><button id="bdEdit">✏️</button></div>
+  <div class="bdLang">${[["ja","🇯🇵 Japanese"],["en","🇺🇸 English"],["any","🌏 Any"]].map(x=>`<button data-l="${x[0]}" class="${b.lang===x[0]?"on":""}">${x[1]}</button>`).join("")}</div>
+  <button class="bdBig" id="bdFind"><span>🔎</span> Find a study buddy</button><small class="bdTip">You'll be matched with someone learning the same language. Be kind — and have fun! 🌸</small></div>`}
+ ${fr.length?`<div class="secH"><small>MY BUDDIES · 友達</small><b>Your study friends</b></div><div class="bdFr">${fr.map(([u,f])=>`<button data-fu="${u}"><span>${f.e||"🙂"}</span><div><b>${esc(f.nick)}</b><small>${f.lang==="en"?"🇺🇸 English":"🇯🇵 Japanese"} · tap to chat</small></div><i>›</i></button>`).join("")}</div>`:""}
+ <div class="bdRulesMini"><b>🛡️ Safety rules</b><span>🔞 18+ only</span><span>🚫 No rude or sexual talk</span><span>🔒 No links, numbers, socials</span><span>🚩 Report = we check it</span><span>⚠️ 3 strikes = 24h lock</span></div><div style="height:20px"></div>`;
+ const lg=$("#bdLogin");if(lg)lg.onclick=()=>{try{openLogin()}catch(e){toast("Open Profile to sign in")}};
+ const ed=$("#bdEdit");if(ed)ed.onclick=()=>{b.ok=0;buddyHome()};
+ $$("#v-buddy .bdLang button").forEach(x=>x.onclick=()=>{sfx.pop();b.lang=x.dataset.l;save();buddyHome()});
+ const f=$("#bdFind");if(f)f.onclick=()=>{sfx.pop();bdFind()};
+ $$("#v-buddy [data-fu]").forEach(x=>x.onclick=()=>{sfx.pop();const u=x.dataset.fu,fd=b.friends[u];bdOpenRoom(fd.rid,{uid:u,nick:fd.nick},true)});
+ bdRulesBind()}
+function bdRulesHTML(){const b=bdS();return`<div class="bdCard rules"><b>👋 Before you start</b>
+ <label>Nickname <small>(don't use your real full name)</small><input id="bdNick" maxlength="16" value="${esc(b.nick||"Learner"+Math.floor(1000+Math.random()*9000))}"></label>
+ <label>Birth year<input id="bdAge" type="number" inputmode="numeric" placeholder="e.g. 1998" value="${b.age||""}"></label>
+ <label>Your level<select id="bdLv">${["N5","N4","N3","N2","N1","Beginner","Intermediate","Advanced"].map(l=>`<option ${b.lv===l?"selected":""}>${l}</option>`).join("")}</select></label>
+ <div class="bdRules"><b>🛡️ Community rules</b><div>1. Study buddies only — be kind and respectful.</div><div>2. No sexual, rude, hateful or bullying talk.</div><div>3. Never share links, phone numbers, socials or where you live.</div><div>4. Report anyone who makes you uncomfortable — then block.</div><div>5. Break the rules = strikes. 3 strikes = locked 24h. Reports are reviewed and accounts can be banned.</div></div>
+ <label class="bdChk"><input type="checkbox" id="bdAgree"> I'm 18 or older and I agree to the rules</label><button class="bdBig" id="bdGo">Let's study! 🚀</button></div>`}
+function bdRulesBind(){const g=$("#bdGo");if(!g)return;g.onclick=()=>{const b=bdS(),nick=$("#bdNick").value.trim().slice(0,16),y=+$("#bdAge").value,age=new Date().getFullYear()-y;
+ if(nick.length<2){toast("Pick a nickname (2+ letters)");return}const m=modCheck(nick);if(m.block){toast("🚫 Please choose a different nickname");return}
+ if(!y||y<1900||y>new Date().getFullYear()){toast("Enter your birth year");return}if(age<18){b.minor=1;save();toast("🔞 Study Buddy is for 18+ only. Keep learning with the rest of the app! 💪");buddyHome();return}
+ if(!$("#bdAgree").checked){toast("Please agree to the rules");return}b.nick=nick;b.age=y;b.lv=$("#bdLv").value;b.ok=1;save();sfx.win();buddyHome()}}
+
+/* ---------- matching ---------- */
+function bdStopPoll(){clearTimeout(BD.poll);BD.poll=null}
+async function bdFind(){if(bdBanned()||bdS().minor)return;const b=bdS(),a=acct();if(!a)return buddyHome();BD.st="find";BD.started=Date.now();BD.cand=null;
+ $("#v-buddy").innerHTML=`<div class="bdFind"><div class="bdRadar"><i></i><i></i><i></i><span>🔎</span></div><b>Looking for a study buddy…</b><small id="bdFS">Learning ${b.lang==="en"?"English":b.lang==="ja"?"Japanese":"anything"} · ${esc(b.lv)}</small>
+  <div class="bdWhile"><small>WHILE YOU WAIT</small><b id="bdWT"></b></div><button class="bdCancel" id="bdCancel">Cancel</button></div>`;
+ const tips=["Say hi in the language you're learning! 👋","Ask: “What's your goal this month?”","Try the 💡 Topic button for something to talk about.","Quiz each other with the 🧠 button.","Mistakes are welcome — that's how we learn!"];let ti=0;const tip=()=>{const e=$("#bdWT");if(e)e.textContent=tips[ti++%tips.length]};tip();
+ $("#bdCancel").onclick=()=>{sfx.pop();bdCancelFind()};
+ try{await fsq("PATCH",`/bq/${a.uid}`,{fields:{uid:fv(a.uid),nick:fv(b.nick),lang:fv(b.lang),lv:fv(b.lv),ts:fv(Date.now())}})}catch(e){return bdErr(e)}
+ const loop=async()=>{if(BD.st!=="find")return;tip();try{
+   // 1) someone already opened a room with me?
+   const rooms=await fsQuery("",{from:[{collectionId:"rooms"}],where:{fieldFilter:{field:{fieldPath:"m"},op:"ARRAY_CONTAINS",value:fv(a.uid)}},limit:20});
+   const mine=rooms.filter(r=>r.open&&r.ts>BD.started-5000&&!r.fr&&!(r.m||[]).some(u=>u!==a.uid&&bdS().block[u])).sort((x,y)=>y.ts-x.ts)[0];
+   if(mine){const pu=mine.m.find(u=>u!==a.uid);return bdJoin(mine._id,{uid:pu,nick:(mine.nk||{})[pu]||"Buddy"})}
+   // 2) find someone waiting
+   if(Date.now()-(BD.candT||0)>12000){const q=await fsQuery("",{from:[{collectionId:"bq"}],where:{fieldFilter:{field:{fieldPath:"ts"},op:"GREATER_THAN",value:fv(Date.now()-90000)}},limit:40});
+    const ok=q.filter(x=>x.uid!==a.uid&&!bdS().block[x.uid]&&(b.lang==="any"||x.lang==="any"||x.lang===b.lang)).sort((x,y)=>x.ts-y.ts);
+    if(ok.length){const p=ok[0],rid="r_"+[a.uid,p.uid].sort().join("_").replace(/[^A-Za-z0-9_]/g,"")+"_"+Math.floor(Date.now()/6e5);
+     const res=await fsq("POST","/rooms",{fields:{m:fv([a.uid,p.uid]),nk:fv({[a.uid]:b.nick,[p.uid]:p.nick}),lang:fv(b.lang==="any"?p.lang:b.lang),ts:fv(Date.now()),open:fv(true)}},"?documentId="+rid);
+     if(res)return bdJoin(rid,{uid:p.uid,nick:p.nick})}}
+   if(Date.now()-BD.started>180000){bdCancelFind();toast("😴 No one online right now — try again later!");return}
+   await fsq("PATCH",`/bq/${a.uid}`,{fields:{ts:fv(Date.now())}},"?updateMask.fieldPaths=ts").catch(()=>{})
+  }catch(e){if(e.message==="setup")return bdErr(e)}
+  BD.poll=setTimeout(loop,3000)};loop()}
+async function bdCancelFind(){bdStopPoll();BD.st="home";const a=acct();if(a)fsq("DELETE",`/bq/${a.uid}`).catch(()=>{});buddyHome()}
+function bdErr(e){bdStopPoll();BD.st="home";const own=typeof isOwner==="function"&&isOwner();$("#v-buddy").innerHTML=`<div class="bdCard"><b>${e.message==="setup"?"🛠️ Study Buddy is almost ready":"📶 Can't connect"}</b><p>${e.message==="setup"?"The server rules for Study Buddy aren't switched on yet. Please try again later.":"Check your internet and try again."}</p>${own&&e.message==="setup"?`<button class="bdBig" id="bdRulesCp">📋 Copy Firestore rules (owner)</button>`:""}<button class="bdCancel" id="bdBack">‹ Back</button></div>`;
+ $("#bdBack").onclick=buddyHome;const c=$("#bdRulesCp");if(c)c.onclick=()=>{try{navigator.clipboard.writeText(BD_RULES);toast("📋 Rules copied — paste them in Firebase → Firestore → Rules")}catch(x){}}}
+async function bdJoin(rid,peer){bdStopPoll();const a=acct();fsq("DELETE",`/bq/${a.uid}`).catch(()=>{});sfx.win();bdOpenRoom(rid,peer,false)}
+
+/* ---------- chat room ---------- */
+const BD_TOPICS={ja:["自己紹介をしよう！(Introduce yourselves in Japanese)","好きな食べ物は何ですか？","週末に何をしましたか？","日本で行きたい所はどこ？","Teach each other one new word today!","Make 3 sentences with 〜たい (want to)","今日の目標は何ですか？"],en:["Introduce yourselves in English!","What's your goal this month?","Describe your favorite food.","What did you do last weekend?","Teach each other one new word today!","Make 3 sentences with “I've never…”","Talk about your dream trip."]};
+function bdLang(){const b=bdS();return b.lang==="en"?"en":"ja"}
+function bdOpenRoom(rid,peer,isFriend){BD.st="room";BD.meFriend=false;BD.peerFriend=false;BD.rid=rid;BD.peer=peer;BD.last=0;BD.seen=new Set();BD.joinT=Date.now();BD.gotPeer=isFriend;const b=bdS(),fr=!!b.friends[peer.uid];
+ $("#v-buddy").innerHTML=`<div class="bdRoom"><div class="bdTop"><button id="bdX">‹</button><span class="bdPAv">${fr?(b.friends[peer.uid].e||"🙂"):"🧑‍🎓"}</span><div><b>${esc(peer.nick)}</b><small id="bdPS">${isFriend?"Study friend":"Connecting…"}</small></div><button id="bdFriend" class="${fr?"on":""}" title="Add buddy">${fr?"💛":"🤝"}</button><button id="bdMore">⋯</button></div>
+ <div class="bdMsgs" id="bdMsgs"><div class="bdSys">🛡️ Be kind. No links, numbers or socials. Tap a message to translate or hear it.</div></div>
+ <div class="bdTools"><button data-t="topic">💡 Topic</button><button data-t="quiz">🧠 Quiz</button><button data-t="hi">👋 Hi</button><button data-t="tr">🌐 Help me say…</button></div>
+ <div class="bdIn"><input id="bdTxt" maxlength="300" placeholder="Type in ${bdLang()==="en"?"English":"Japanese"} (or any language)…" autocomplete="off"><button id="bdSend">➤</button></div></div>`;
+ document.body.classList.add("bdChat");
+ $("#bdX").onclick=()=>bdLeave(false);$("#bdMore").onclick=bdMenu;$("#bdFriend").onclick=bdAddFriend;
+ const send=()=>{const i=$("#bdTxt"),v=i.value.trim();if(!v)return;if(bdSend(v))i.value=""};$("#bdSend").onclick=send;$("#bdTxt").onkeydown=e=>{if(e.key==="Enter")send()};
+ $$(".bdTools button").forEach(x=>x.onclick=()=>{sfx.pop();bdTool(x.dataset.t)});
+ if(!isFriend)bdPost("__join__");else fsq("PATCH",`/rooms/${rid}`,{fields:{open:fv(true)}},"?updateMask.fieldPaths=open").catch(()=>{});
+ bdPollMsgs()}
+async function bdPost(t){const a=acct();try{await fsq("POST",`/rooms/${BD.rid}/msgs`,{fields:{u:fv(a.uid),t:fv(t),ts:fv(Date.now())}})}catch(e){if(e.message==="setup")bdErr(e);else toast("📶 Not sent — check your internet")}}
+function bdSend(v){if(bdBanned()){toast("⛔ Locked for now");return false}const now=Date.now();if(now-BD.lastSend<1200){toast("Slow down a little 🙂");return false}
+ if(v.length>300){toast("Max 300 characters");return false}const m=modCheck(v);
+ if(m.block){sfx.no();if(m.block==="bad"){bdStrike("rude/sexual words aren't allowed");}else toast("🔒 For safety, links, numbers and socials can't be shared here.");return false}
+ BD.lastSend=now;bdPost(m.clean);bdAddMsg({u:acct().uid,t:m.clean,ts:now,_local:1});return true}
+function bdAddMsg(x){const box=$("#bdMsgs");if(!box)return;const me=x.u===acct().uid;
+ if(x.t==="__join__"){if(!me){BD.gotPeer=true;const ps=$("#bdPS");if(ps)ps.textContent="🟢 Online · studying "+(bdLang()==="en"?"English":"Japanese");box.insertAdjacentHTML("beforeend",`<div class="bdSys">🎉 ${esc(BD.peer.nick)} joined! Say hi 👋</div>`)}box.scrollTop=1e9;return}
+ if(x.t==="__leave__"){if(!me){box.insertAdjacentHTML("beforeend",`<div class="bdSys">👋 ${esc(BD.peer.nick)} left the chat.</div>`);const ps=$("#bdPS");if(ps)ps.textContent="Offline"}box.scrollTop=1e9;return}
+ if(x.t==="__friend__"){const b=bdS();if(!me){BD.peerFriend=true;if(BD.meFriend||b.friends[BD.peer.uid])bdMakeFriend();else box.insertAdjacentHTML("beforeend",`<div class="bdSys">💛 ${esc(BD.peer.nick)} wants to be study buddies! Tap 🤝 to accept.</div>`)}box.scrollTop=1e9;return}
+ if(x.t.startsWith("__topic__")){box.insertAdjacentHTML("beforeend",`<div class="bdCardMsg">💡 <b>Topic</b><span>${esc(x.t.slice(9))}</span></div>`);box.scrollTop=1e9;return}
+ if(x.t.startsWith("__quiz__")){const [q,ans]=x.t.slice(8).split("||");box.insertAdjacentHTML("beforeend",`<div class="bdCardMsg q">🧠 <b>Quiz</b><span>${esc(q)}</span><button class="bdAns">Show answer</button><em hidden>${esc(ans||"")}</em></div>`);const c=box.lastElementChild;c.querySelector(".bdAns").onclick=e=>{e.target.remove();c.querySelector("em").hidden=false};box.scrollTop=1e9;return}
+ const txt=me?x.t:modShow(x.t);box.insertAdjacentHTML("beforeend",`<div class="bdM ${me?"me":""}"><span>${esc(txt)}</span><small>${new Date(x.ts).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})}</small></div>`);
+ const el=box.lastElementChild;el.onclick=async()=>{const s=el.querySelector("span");if(el.dataset.tr){el.querySelector(".bdTr").remove();delete el.dataset.tr;return}const t=s.textContent,isJ=/[ぁ-んァ-ン一-龯]/.test(t);isJ?speakJP(t):speakEN(t);el.dataset.tr=1;
+  let r="";try{r=(await translate(t,isJ?"ja":"auto",isJ?"en":(bdLang()==="ja"?"ja":"en"))).text}catch(e){}s.insertAdjacentHTML("afterend",`<em class="bdTr">${esc(r||"…")}</em>`)};
+ box.scrollTop=1e9;if(!me)sfx.pop()}
+async function bdPollMsgs(){if(BD.st!=="room")return;const rid=BD.rid;try{
+  const ms=await fsQuery(`/rooms/${rid}`,{from:[{collectionId:"msgs"}],where:{fieldFilter:{field:{fieldPath:"ts"},op:"GREATER_THAN",value:fv(BD.last)}},orderBy:[{field:{fieldPath:"ts"},direction:"ASCENDING"}],limit:50});
+  if(BD.rid!==rid)return;ms.forEach(x=>{BD.last=Math.max(BD.last,x.ts);if(BD.seen.has(x._id))return;BD.seen.add(x._id);if(x.u===acct().uid&&!x.t.startsWith("__"))return;bdAddMsg(x)})}catch(e){if(e.message==="setup")return bdErr(e)}
+ if(!BD.gotPeer&&Date.now()-BD.joinT>25000){toast("😕 Your buddy didn't connect — finding another…");fsq("PATCH",`/rooms/${rid}`,{fields:{open:fv(false)}},"?updateMask.fieldPaths=open").catch(()=>{});return bdFind()}
+ BD.poll=setTimeout(bdPollMsgs,document.hidden?8000:2200)}
+function bdLeave(silent){bdStopPoll();if(BD.st==="room"&&BD.rid){bdPost("__leave__");const isF=bdS().friends[BD.peer&&BD.peer.uid];if(!isF)fsq("PATCH",`/rooms/${BD.rid}`,{fields:{open:fv(false)}},"?updateMask.fieldPaths=open").catch(()=>{})}
+ document.body.classList.remove("bdChat");BD.st="home";BD.rid=null;buddyHome()}
+function bdAddFriend(){const b=bdS(),p=BD.peer;if(b.friends[p.uid]){toast("💛 Already your study buddy");return}if(!BD.gotPeer){toast("Wait for your buddy to join");return}BD.meFriend=true;bdPost("__friend__");if(BD.peerFriend)bdMakeFriend();else toast("💛 Request sent — waiting for "+p.nick)}
+function bdMakeFriend(){const b=bdS(),p=BD.peer;if(b.friends[p.uid]&&b.friends[p.uid].rid===BD.rid)return;b.friends[p.uid]={nick:p.nick,rid:BD.rid,lang:bdLang(),ts:Date.now(),e:["🦊","🐼","🐱","🐯","🐸","🐨","🦁","🐰"][Math.floor(Math.random()*8)]};save();sfx.win();confetti();const f=$("#bdFriend");if(f){f.textContent="💛";f.classList.add("on")}
+ const box=$("#bdMsgs");if(box){box.insertAdjacentHTML("beforeend",`<div class="bdSys">💛 You and ${esc(p.nick)} are now study buddies! Find them anytime in My Buddies.</div>`);box.scrollTop=1e9}}
+function bdMenu(){openSheet(`<div class="pr"><div class="grT"><small>${esc(BD.peer.nick)}</small><b>Options</b></div>
+ <button class="bdOpt" id="bdRep">🚩 Report ${esc(BD.peer.nick)}</button><button class="bdOpt" id="bdBlk">🚫 Block & leave</button>${bdS().friends[BD.peer.uid]?`<button class="bdOpt" id="bdUnf">💔 Remove from my buddies</button>`:""}<button class="bdOpt" id="bdLv">👋 Leave chat</button>
+ <p class="tiny">Reports include the recent messages so we can check what happened.</p></div>`);
+ $("#bdRep").onclick=()=>{openSheet(`<div class="pr"><div class="grT"><small>REPORT</small><b>What happened?</b></div>${["Sexual or inappropriate talk","Rude, bullying or hateful","Asked for contacts / personal info","Seems under 18","Spam or scam","Other"].map(r=>`<button class="bdOpt" data-r="${r}">${r}</button>`).join("")}</div>`);
+  $$("[data-r]").forEach(x=>x.onclick=async()=>{const a=acct(),log=[...$$("#bdMsgs .bdM")].slice(-15).map(m=>(m.classList.contains("me")?"me: ":"them: ")+m.querySelector("span").textContent).join("\n");
+   try{await fsq("POST","/reports",{fields:{by:fv(a.uid),who:fv(BD.peer.uid),nick:fv(BD.peer.nick),rid:fv(BD.rid),why:fv(x.dataset.r),log:fv(log.slice(0,3000)),ts:fv(Date.now())}})}catch(e){}
+   bdS().block[BD.peer.uid]=1;delete bdS().friends[BD.peer.uid];save();closeSheet();toast("🚩 Reported and blocked. Thank you for keeping it safe.");bdLeave(true)})};
+ $("#bdBlk").onclick=()=>{bdS().block[BD.peer.uid]=1;delete bdS().friends[BD.peer.uid];save();closeSheet();toast("🚫 Blocked");bdLeave(true)};
+ const u=$("#bdUnf");if(u)u.onclick=()=>{delete bdS().friends[BD.peer.uid];save();closeSheet();toast("Removed");bdLeave(true)};$("#bdLv").onclick=()=>{closeSheet();bdLeave(false)}}
+function bdTool(t){const L=bdLang();
+ if(t==="topic"){const tp=BD_TOPICS[L],x=QH.order("bd_tp",tp,y=>y)[0];QH.add("bd_tp",x);bdPost("__topic__"+x);bdAddMsg({u:"x",t:"__topic__"+x,ts:Date.now()});BD.lastTopic=x}
+ if(t==="quiz"){let q,a;if(L==="en"){const w=QH.order("bd_qz",enW(),y=>y.w)[0];QH.add("bd_qz",w.w);q=`What does “${w.w}” mean? Use it in a sentence!`;a=`${w.w} = ${w.ja} · ${w.tl} — “${w.ex}”`}else{const lv=LEVELS.includes(bdS().lv)?bdS().lv:"N5",pool=V[lv],w=QH.order("bd_qz",pool,y=>y.c)[0];QH.add("bd_qz",w.c);q=`「${w.c}」の読み方と意味は？ Use it in a sentence!`;a=`${w.c}（${w.r}）= ${w.m}`}
+  const s="__quiz__"+q+"||"+a;bdPost(s);bdAddMsg({u:"x",t:s,ts:Date.now()})}
+ if(t==="hi"){const h=L==="en"?"Hi! Nice to meet you 😊 What are you studying today?":"こんにちは！よろしくお願いします 😊";bdSend(h)}
+ if(t==="tr"){const i=$("#bdTxt"),v=i.value.trim();if(!v){toast("Type in your language first, then tap 🌐");return}
+  translate(v,"auto",L==="en"?"en":"ja").then(r=>{if(r&&r.text){i.value=r.text;toast("✨ Translated — check it, then send")}}).catch(()=>toast("📶 Translator offline"))}}
+const BD_RULES=`rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} { allow read, write: if request.auth != null && request.auth.uid == uid; }
+    match /codes/{id} {
+      allow read: if request.auth != null && resource.data.uid == request.auth.uid;
+      allow create: if request.auth != null && request.resource.data.uid == request.auth.uid;
+    }
+    match /bq/{uid} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == uid;
+    }
+    match /rooms/{rid} {
+      allow read: if request.auth != null && request.auth.uid in resource.data.m;
+      allow create: if request.auth != null && request.resource.data.m.size() == 2 && request.auth.uid in request.resource.data.m;
+      allow update: if request.auth != null && request.auth.uid in resource.data.m && request.resource.data.m == resource.data.m;
+      match /msgs/{mid} {
+        allow read: if request.auth != null && request.auth.uid in get(/databases/$(database)/documents/rooms/$(rid)).data.m;
+        allow create: if request.auth != null && request.resource.data.u == request.auth.uid
+          && request.auth.uid in get(/databases/$(database)/documents/rooms/$(rid)).data.m
+          && request.resource.data.t is string && request.resource.data.t.size() <= 600;
+      }
+    }
+    match /reports/{id} { allow create: if request.auth != null && request.resource.data.by == request.auth.uid; }
+  }
+}`;
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&BD.st==="room"&&!BD.poll)bdPollMsgs()});
+
+/* grammar points that are easy to mix up → open the side-by-side comparison */
+const GL_CMP={"N5_wa":["waga"],"N5_ga":["waga","but"],"N5_ni":["place"],"N5_e":["place"],"N5_de":["place"],"N5_tai":["want"],"N5_hoshii":["want"],"N5_suki":["waga","but"],"N5_kara":["because"],"N5_ga2":["waga","but"],"N4_kotogadekiru":["can"],"N4_tsumori":["plan"],"N4_ba":["if"],"N4_tara":["if"],"N4_to2":["if"],"N4_nara":["if"],"N4_nakereba":["must"],"N4_soudesu1":["seem"],"N4_soudesu2":["seem"],"N4_youda":["seem"],"N4_rashii":["seem"],"N4_kamo":["sure"],"N4_deshou":["sure"],"N4_giving":["give"],"N4_nagara":["while"],"N4_tame":["purpose"],"N4_youni":["purpose"],"N4_node":["because","but"],"N3_hazu":["sure"],"N3_bakari":["timing"],"N3_kotonisuru":["plan"],"N3_okage":["because"],"N3_totan":["moment"],"N3_uchini":["while"],"N3_dakedenaku":["notonly"],"N3_chigainai":["sure"],"N2_nimokakawarazu":["but"],"N2_monono":["but"],"N2_ueni":["notonly"],"N2_wakeniwaikanai":["must"],"N2_zaruwoenai":["must"],"N2_shidai":["moment"],"N2_nikagirazu":["notonly"],"N2_kawarini2":["contrast"],"N1_nari":["moment"],"N1_katawara":["while"]};
+function glCmpBtns(id,small){const ids=GL_CMP[id];if(!ids||typeof CMP==="undefined")return"";return`<div class="glCmp ${small?"sm":""}">${ids.map(c=>{const x=CMP.find(y=>y.id===c);return x?`<button data-cmpgo="${c}">⚖️ Confusing? Compare ${esc(x.jp)} →</button>`:""}).join("")}</div>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cmpgo]");if(!b)return;e.stopPropagation();e.preventDefault();sfx.pop();openCmp(b.dataset.cmpgo)},true);
 
 setTimeout(()=>{try{if(typeof STUDY!=="undefined"&&STUDY)return;const tj=$("#trkJ");if(tj)tj.innerHTML=trkHTML();navTrack();if(S.track==="en"&&$("#v-home").classList.contains("on"))go("home")}catch(e){}},0);
 /* ================= EXPLAIN IT (説明): type what you heard (romaji or Japanese) → breakdown of every piece + why it's said that way. Offline engine. ================= */
@@ -7775,7 +7979,7 @@ function openLesson(l,i){const L=GLES[l],x=L[i];if(!x)return;const b=BELT[l];sfx
    $$(".lxPat .lpChip,.lxPat .lpPlus").forEach((c,k)=>{c.style.animationDelay=(k*.18)+"s";c.classList.add("snap")});
    setTimeout(()=>{if(steps[st]==="intro")sfx.pop()},400);catSay(`Let's learn ${x.t.split(" · ")[0]}! Ready? 💪`);lock(false,"Let's go! 🚀")}
   else if(s==="learn"){stage.innerHTML=`<div class="lsCard"><div class="lsH">📖 How it works</div><p>${jlink(x.ex)}</p></div>
-    <div class="lxFlip" id="lxFlip"><div class="lxFI"><div class="lxFF"><div class="lxQ">💡</div><b>Secret trick inside!</b><span>Tap to reveal</span></div><div class="lxFB lsNote"><div class="lsTape"></div><div class="lsH">💡 Easy way to remember</div><p>${jlink(x.t2)}</p></div></div></div>`;
+    <div class="lxFlip" id="lxFlip"><div class="lxFI"><div class="lxFF"><div class="lxQ">💡</div><b>Secret trick inside!</b><span>Tap to reveal</span></div><div class="lxFB lsNote"><div class="lsTape"></div><div class="lsH">💡 Easy way to remember</div><p>${jlink(x.t2)}</p></div></div></div>${glCmpBtns(x.id)}`;
    catSay("Read this, then tap the card to get my secret trick 🤫");lock(true);
    $("#lxFlip").onclick=e=>{if(e.target.closest(".jw"))return;const f=$("#lxFlip");if(f.classList.contains("open"))return;f.classList.add("open");sfx.ok();buzz(15);catSay(rnd(["Neat, right? 😺","Easy peasy! 🍡","Now you'll never forget! 🧠"]),"yay");lock(false)}}
   else if(s==="forms"){stage.innerHTML=`<div class="lsCard"><div class="lsH">🔁 Forms <small>guess first, then tap to flip</small></div><div class="lsTbl">${x.c.map((r,k)=>`<button class="lxTr" data-k="${k}"><span>${esc(r[0])}</span><b class="hid">${jlink(r[1])}</b><em>❔</em></button>`).join("")}</div><button class="lxAll" id="lxAll">Reveal all</button></div>`;
@@ -8738,8 +8942,8 @@ const TOUR=[
  
  {s:"#v-home .tlGrid",v:"home",t:"📚 Ways to learn",b:"Flashcards, Quick Quiz, Grammar Dojo (145 lessons), Writing practice, the Lock Screen quiz and Kanji Rush. Tip: tap any underlined word to see its meaning and a memory trick."},
  {s:'nav button[data-v="jlpt"]',t:"験 JLPT",b:"Real-format JLPT mock tests from N5 to N1 with a timer, listening, scoring like the real exam, a review mode for your mistakes and a certificate when you pass."},
- {s:'nav button[data-v="reels"]',t:"▶ Reels",b:"Dojo Reels: swipe up through funny mini anime scenes. Every word in the subtitles is tappable, ❤️ save your favorites, 🐢 slow mode, and a 🎙️ Radio tab for the podcast."},
- {s:'nav button[data-v="reels"]',t:"🎙️ Radio",b:"Natural Japanese conversations for your level with a live transcript, tap-to-translate and English. It keeps playing in the background, plus links to great free podcasts."},
+ {s:'nav button[data-v="buddy"]',t:"🤝 Study Buddy",b:"Get matched with another learner online (18+). Quiz each other, use 💡 topics, translate any message, and add them as a study friend. Rude or sexual talk is blocked."},
+ 
  
  {s:'nav button[data-v="alarm"]',t:"時 Routine",b:"Plan your day with the Routine Checker, set the Kanji Alarm (answer 10 questions to stop it), study reminders, and Study Lock that pops up quizzes over other apps."},
  {s:'nav button[data-v="prog"]',t:"👤 Profile",b:"Sign in with Gmail here to save your progress online. Your rank, streak, stats, Premium and settings are here too."},
