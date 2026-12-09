@@ -1,13 +1,13 @@
 {
- "build": 90,
- "version": "8.8",
+ "build": 91,
+ "version": "8.9",
  "file": "app.html",
- "size": 1388925,
+ "size": 1400141,
  "minNative": 6,
  "notes": [
-  "🎓 Test tab: real English tests (TOEIC, IELTS, TOEFL, Duolingo) — fees, centers, nearest center",
-  "📖 Pronunciation Dictionary: 145 tricky words + hear ANY word",
-  "✍️ Dictation & Spelling bee · 📻 English Radio · 🧩 English Explain It"
+  "📋 NEW: Summary (まとめ) — all grammar, vocabulary & kanji per level on one page",
+  "📋 English summary: grammar, words, native phrases, pronunciation",
+  "Copy as notes · test yourself from the summary"
  ],
  "native": {
   "build": 20,
