@@ -1,15 +1,12 @@
 {
- "build": 87,
- "version": "8.7",
+ "build": 88,
+ "version": "8.7.1",
  "file": "app.html",
- "size": 1343062,
+ "size": 1346878,
  "minNative": 6,
  "notes": [
-  "🎯 NEW: English Mock Test — CEFR level + TOEIC®-style estimate (Test tab in English mode)",
-  "🎧📖✍️📚 Endless section practice, never repeats",
-  "🔁 English Daily Review (spaced repetition) + 🔀 Confusing words",
-  "⏰ Study pop-up asks English questions in English mode",
-  "🇺🇸 American English everywhere"
+  "📍 JLPT tab: where to take the test — Manila, Cebu, Davao, Cagayan de Oro, Japan & other countries",
+  "🗺️ Map + ✉️ email buttons for each test center"
  ],
  "native": {
   "build": 20,

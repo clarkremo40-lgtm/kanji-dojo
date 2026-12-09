@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <script>
-var KD_BUILD=87,KD_VER="8.7",KD_NATIVE=20;
+var KD_BUILD=88,KD_VER="8.7.1",KD_NATIVE=20;
 (function(){try{if(window.__KD_SWAP)return;var ls=localStorage;
  if(location.href.indexOf("file:///android_asset")===0)ls.setItem("kd_native",String(KD_NATIVE));
  var b=+(ls.getItem("kd_build")||0),h=ls.getItem("kd_html");
@@ -1231,6 +1231,10 @@ nav button.on .navAv{box-shadow:0 0 0 2px #ff5c7a}
 .etSb{display:grid;grid-template-columns:110px 1fr 40px;align-items:center;gap:8px;margin-top:8px;font-size:13.5px;font-weight:800;color:#2a1b3d}.etSb div{height:9px;border-radius:9px;background:#eef3ff;overflow:hidden}.etSb i{display:block;height:100%;background:linear-gradient(90deg,#2563eb,#22c55e)}.etSb b{text-align:right;color:#1e3a8a}
 .etLadder{display:flex;gap:5px;margin:14px 0}.etLadder span{flex:1;text-align:center;border-radius:10px;padding:8px 0;font-weight:900;font-size:13px;background:#f1f5f9;color:#94a3b8}.etLadder span.on{background:var(--c);color:#fff;transform:scale(1.12);box-shadow:0 6px 14px rgba(0,0,0,.15)}
 .etRv{margin-top:10px;background:#fff;border-radius:16px;padding:12px}.etRv b{display:block;font-size:15px;color:#2a1b3d;margin-top:4px}.etRv small{display:block;font-size:12.5px;color:#6f6688;margin-top:3px}.etYour{margin-top:5px;color:#b91c1c;font-weight:800;font-size:13.5px}.etAns{margin-top:3px;color:#15803d;font-weight:900;font-size:14px}.etRv details{margin-top:5px;font-size:13px;color:#4f4668}
+.jtSites{margin-top:12px;background:#fff;border-radius:18px;padding:13px;box-shadow:0 4px 14px rgba(80,50,160,.08)}.jtSH{font-weight:900;font-size:15px;color:#2a1b3d}.jtSites>p{margin:6px 0 4px;font-size:12.5px;color:#6f6688;line-height:1.5}
+.jtSite{margin-top:9px;border:2px solid #eee6ff;border-radius:14px;padding:10px 11px}.jtSite.warn{border-style:dashed;opacity:.9}.jtSC{display:flex;justify-content:space-between;align-items:center}.jtSC b{font-size:16px;color:#4c1d95}.jtSC i{font-style:normal;font-size:11px;font-weight:900;background:#f3efff;color:#6a4fd8;border-radius:99px;padding:3px 8px}
+.jtSHo{font-weight:800;font-size:13.5px;color:#2a1b3d;margin-top:3px}.jtSA{font-size:12.5px;color:#6f6688;margin-top:2px}.jtSX{font-size:12px;color:#b45309;margin-top:5px;font-weight:700}.jtSB{display:flex;gap:6px;margin-top:8px}.jtSB button{border:0;border-radius:10px;padding:7px 11px;font-weight:900;font-size:12.5px;background:#f3efff;color:#6a4fd8;font-family:inherit}
+.jtBig{display:block;width:100%;margin-top:8px;border:0;border-radius:14px;padding:12px;font-weight:900;color:#fff;background:linear-gradient(135deg,#7b5cff,#ff4d8d);font-family:inherit}
 .tile.feat.gxT{background:linear-gradient(135deg,#ff4d8d,#ff8a3d 55%,#ffcf5c)!important;box-shadow:0 12px 28px rgba(255,77,141,.3)!important;margin-top:10px}.gxT .featArt span{font-weight:900}
 .gx{padding-bottom:20px}.gxHero{display:flex;align-items:center;gap:12px;margin-top:38px;border-radius:24px;padding:16px;color:#fff;background:linear-gradient(135deg,#ff4d8d,#ff8a3d);box-shadow:0 12px 26px rgba(255,77,141,.3)}.gxHero>span{font-size:38px}.gxHero small{display:block;font-size:10.5px;font-weight:900;letter-spacing:1.6px;opacity:.9}.gxHero b{display:block;font-size:19px;line-height:1.2}.gxHero em{display:block;font-style:normal;font-size:12px;opacity:.92;margin-top:3px}
 .gxIn{display:flex;gap:8px;margin-top:14px}.gxIn input{flex:1;min-width:0;border:2.5px solid #eee6ff;border-radius:16px;padding:14px;font-size:17px;font-weight:700;outline:none;background:#fff;color:#2a1b3d}.gxIn input:focus{border-color:#ff4d8d}.gxIn button{border:0;border-radius:16px;padding:0 18px;font-weight:900;font-size:15px;color:#fff;background:linear-gradient(135deg,#ff4d8d,#7b5cff);box-shadow:0 6px 14px rgba(255,77,141,.3)}
@@ -8110,6 +8114,16 @@ const JTR_LOC={
   reg:{7:[[3,1],[3,31]],12:[[8,25],[9,7]]},regTxt:{7:"around March {y} (watch JF Manila)",12:"around late August to early September {y}"}},
  ot:{f:"🌍",n:"Other country",how:"Each country has a local host institution with its own application dates. Some cities hold only the July or only the December test.",link:["List of overseas test sites & hosts","https://www.jlpt.jp/e/application/overseas_list.html"],
   reg:{7:[[3,1],[4,15]],12:[[8,1],[9,30]]},regTxt:{7:"around March–April {y}",12:"around August–September {y}"}}};
+/* official test centers (JF Manila / jlpt.jp / JEES, checked Dec 2026). Exact room is printed on the test voucher. */
+const JTR_SITES={
+ ph:{note:"All 3 main sites offer N1–N5. You apply online through JF Manila, then the host below runs your test. Your exact room is on your test voucher.",list:[
+  {c:"Manila",h:"The Philippines-Japan Friendship Foundation, Inc. (PJFF)",a:"Electra House Bldg., 115–117 Esteban St., Legaspi Village, Makati City",e:"pjff.jlpt.manila@gmail.com",lv:"N1–N5"},
+  {c:"Cebu",h:"Japanese Association Cebu, Inc. (JAC)",a:"Clotilde Commercial Center, M.L. Quezon Ave., Casuntingan, Mandaue City, Cebu",e:"jac.jlpt.cebu@gmail.com",t:"(032) 343-8066",lv:"N1–N5"},
+  {c:"Davao",h:"Mindanao Kokusai Daigaku (MKD)",a:"Angliongto Ave., Lanang, Davao City",e:"mkd.jlpt.davao@gmail.com",t:"(082) 233-0013",lv:"N1–N5"},
+  {c:"Cagayan de Oro",h:"Cagayan de Oro College",a:"Cagayan de Oro City",lv:"N1–N5",x:"On the official 2026 list, but not in JF Manila's December 2026 announcement — check before applying."}]},
+ jp:{note:"The JLPT is held in cities in almost every prefecture. When you apply on MyJLPT you choose the area/prefecture; JEES assigns the venue (usually a university) and prints it on your test voucher. Seats fill up fast — the December 2026 application closed early, so apply the day it opens.",list:[
+  {c:"Whole Japan",h:"JLPT Application Center (JEES)",a:"Apply online at MyJLPT",t:"03-6686-2974 (Mon–Fri 9:30–17:30)",lv:"N1–N5",web:"https://info.jees-jlpt.jp/"}]},
+ ot:{note:"Over 200 cities in about 90 countries. Open the official list, find your country, and contact the local host institution — each one has its own dates, fees and seats.",list:[]}};
 /* confirmed from official sites; everything else follows the first-Sunday rule and is marked "expected" */
 const JTR_CONF={"2026-12":{test:1,ph:[[8,25],[9,7],"Aug 25 – Sep 7, 2026"]},"2026-7":{test:1,jp:[[3,17],[4,7],"Mar 17 – Apr 7, 2026"]}};
 function jtrSun(y,m){const d=new Date(y,m-1,1);d.setDate(1+((7-d.getDay())%7));return d}
@@ -8132,13 +8146,17 @@ function renderJTrack(){const el=$("#jTrack");if(!el)return;const P=jtrPlan(),L=
   <div class="jtSub">Target <b>${P.lv}</b> · mastery <b>${mast}%</b>${dl>0?` · ~${Math.max(1,Math.round(dl/7))} week${Math.round(dl/7)===1?"":"s"} to study`:""}</div></div></div>
  ${regOpen?`<div class="jtAlert open">📝 <b>Registration is OPEN</b> in ${L.n} until <b>${regOpen.rc.toLocaleDateString("en-US",{month:"short",day:"numeric"})}</b>${regOpen.rConf?"":" (estimate, confirm with your test center)"} for the ${regOpen.m===7?"July":"December"} ${regOpen.y} test!</div>`:nextReg?`<div class="jtAlert">⏳ Next registration in ${L.n}: <b>${nextReg.rTxt}</b>${nextReg.rConf?"":" (expected)"} for the ${nextReg.m===7?"July":"December"} ${nextReg.y} test · in ~${jtrDays(nextReg.ro)} days</div>`:""}
  <div class="jtTl">${ev.slice(0,renderJTrack.all?8:3).map(e=>{const live=e.e&&now>=e.d&&now<=e.e;const dd=jtrDays(e.d);return`<div class="jtEv ${e.k} ${live?"live":""}"><div class="jtI">${e.ic}</div><div class="grow"><b>${e.t}</b><span>${e.s}</span></div><i>${live?"OPEN":dd===0?"today":dd>0?"in "+dd+"d":""}</i></div>`}).join("")}</div>${ev.length>3?`<button class="jtMore" id="jtMore">${renderJTrack.all?"Show less ▲":"Show all dates ("+Math.min(8,ev.length)+") ▼"}</button>`:""}
+ <div class="jtSites"><div class="jtSH">📍 Where to take the JLPT · ${L.f} ${L.n}</div><p>${JTR_SITES[P.loc].note}</p>
+  ${JTR_SITES[P.loc].list.map(x=>`<div class="jtSite ${x.x?"warn":""}"><div class="jtSC"><b>${x.c}</b><i>${x.lv}</i></div><div class="jtSHo">${esc(x.h)}</div><div class="jtSA">📌 ${esc(x.a)}</div>${x.t?`<div class="jtSA">📞 ${esc(x.t)}</div>`:""}${x.x?`<div class="jtSX">⚠️ ${esc(x.x)}</div>`:""}
+   <div class="jtSB">${x.web?"":`<button data-u="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.h+", "+x.a)}">🗺️ Map</button>`}${x.e?`<button data-u="mailto:${x.e}">✉️ Email</button>`:""}${x.web?`<button data-u="${x.web}">🌐 Apply / info</button>`:""}</div></div>`).join("")}
+  ${P.loc==="ot"?`<button class="jtBig" data-u="https://www.jlpt.jp/e/application/overseas_list.html">🌍 Open the official list of test cities ↗</button>`:""}</div>
  <div class="jtPlan"><b>🎯 My exam plan</b><div class="jtRow"><select id="jtLv">${LEVELS.map(l=>`<option ${l===P.lv?"selected":""}>${l}</option>`).join("")}</select><select id="jtGoal"><option value="">Next available test</option>${ses.filter(s=>s.test>now).map(s=>`<option value="${s.y}-${s.m}" ${P.goal===s.y+"-"+s.m?"selected":""}>${s.m===7?"July":"December"} ${s.y}${s.conf?"":" (expected)"}</option>`).join("")}</select></div></div>
  <details class="jtHow"><summary>ℹ️ How to apply in ${L.f} ${L.n}</summary><p>${L.how}</p><p>The JLPT is held on the <b>first Sunday of July and December</b>. Online results come out around late August (July test) and late January (December test). Fees, sites and exact dates differ by place, so always confirm with the official site.</p>
   <div class="jtLinks"><button data-u="${L.link[1]}">${L.link[0]} ↗</button><button data-u="https://www.jlpt.jp/e/">Official JLPT site ↗</button></div><p class="tiny muted">Dates marked "expected" follow the first-Sunday rule and aren't announced yet.</p></details>`;
  $$("#jTrack .jtLoc").forEach(b=>b.onclick=()=>{sfx.pop();P.loc=b.dataset.k;save();renderJTrack()});
  {const m=$("#jtMore");if(m)m.onclick=()=>{renderJTrack.all=!renderJTrack.all;renderJTrack()}}
  $("#jtLv").onchange=e=>{P.lv=e.target.value;save();renderJTrack()};$("#jtGoal").onchange=e=>{P.goal=e.target.value;save();renderJTrack();toast("🎯 Exam goal saved")};
- $$("#jTrack .jtLinks button").forEach(b=>b.onclick=()=>{const u=b.dataset.u;if(IS_APK)native("open/"+u);else window.open(u,"_blank")})}
+ $$("#jTrack .jtLinks button,#jTrack .jtSites [data-u]").forEach(b=>b.onclick=()=>{const u=b.dataset.u;if(IS_APK)native("open/"+u);else window.open(u,"_blank")})}
 
 function jHome(sel){try{renderJTrack()}catch(e){console.error(e)}const lv=sel||jHome.lv||S.lv;jHome.lv=lv;const best=(S.jlpt||{})[lv];const H=$("#jHub");if(!H)return;
  H.innerHTML=`<div class="jHero"><div class="jSun"></div><small>日本語能力試験 · PRACTICE</small><b>JLPT Mock Test</b><span>Same sections, question types and scoring as the real JLPT. Pass it and earn your certificate 🏅</span></div>
