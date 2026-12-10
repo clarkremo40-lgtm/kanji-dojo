@@ -4,7 +4,7 @@ const In = {
   simP: .5, lastT: 0, lastX: 0, lastY: 0, downT: 0, holdT: 0, longT: 0, moved: 0, startS: null, rawPts: [], tool: null, penDown: false
 };
 function evPoint(e) {
-  const r = $('#stage').getBoundingClientRect(), sx = e.clientX - r.left, sy = e.clientY - r.top, [x, y] = toDoc(sx, sy);
+  const r = stageRect(), sx = e.clientX - r.left, sy = e.clientY - r.top, [x, y] = toDoc(sx, sy);
   let p;
   if (e.pointerType === 'pen' && e.pressure > 0) p = e.pressure;
   else {
@@ -15,6 +15,8 @@ function evPoint(e) {
   In.n++;
   return { x, y, p, tx: e.tiltX || 0, ty: e.tiltY || 0, sx, sy };
 }
+/* cached stage rect: getBoundingClientRect() per pointer event forces layout and stalls drawing */
+function stageRect() { return V.rect || (V.rect = $('#stage').getBoundingClientRect()); }
 const drawTools = () => S.tool === 'paint' || S.tool === 'smudge' || S.tool === 'erase';
 function canDrawHere() { const l = curLayer(); if (!l) return false; if (l.locked) { toast('Layer is locked 🔒'); return false; } if (!l.visible) { toast('Layer is hidden'); return false; } return true; }
 
@@ -97,11 +99,11 @@ function onMove(e) {
   if (!doc) return;
   const rec = In.ptr.get(e.pointerId);
   if (!rec) { // hover
-    const r = $('#stage').getBoundingClientRect(); In.hover = { x: e.clientX - r.left, y: e.clientY - r.top, type: e.pointerType }; if (drawTools() && e.pointerType !== 'touch') requestRender(); return;
+    const r = stageRect(); In.hover = { x: e.clientX - r.left, y: e.clientY - r.top, type: e.pointerType }; if (drawTools() && e.pointerType !== 'touch') requestRender(); return;
   }
   e.preventDefault();
   const px = rec.x, py = rec.y; rec.x = e.clientX; rec.y = e.clientY;
-  const r = $('#stage').getBoundingClientRect(); In.hover = { x: e.clientX - r.left, y: e.clientY - r.top, type: e.pointerType };
+  const r = stageRect(); In.hover = { x: e.clientX - r.left, y: e.clientY - r.top, type: e.pointerType };
   if (In.ptr.size >= 2 && In.gest) { updateGesture(); return; }
   const m = In.mode; if (!m) return;
   if (m === 'pan' || m === 'pan1') { V.tx += e.clientX - px; V.ty += e.clientY - py; requestRender(); return; }
@@ -135,7 +137,7 @@ function onUp(e) {
   const now = performance.now();
   if (In.gest) {
     if (In.ptr.size === 0) {
-      const g = In.gest; In.gest = null; const dt = now - g.t0;
+      const g = In.gest; In.gest = null; const dt = now - g.t0; requestRender();
       if (!g.moved && dt < 320) { if (g.n === 2) H.undo(); else if (g.n === 3) H.redo(); else if (g.n >= 4) toggleUI(); haptic(6); }
       else { // snap rotation to 0
         const deg = V.rot * 180 / Math.PI; if (Math.abs(deg) < 4 && V.rot !== 0) { V.rot = 0; requestRender(); }

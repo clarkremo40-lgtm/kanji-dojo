@@ -14,6 +14,7 @@ async function renderGallery(root) {
     h('p', null, '80+ natural-media brushes, layers & blend modes, ColorDrop fill, symmetry & perspective guides, reference windows, tracing, frame-by-frame animation — and an academy that teaches you to draw realistically.'),
     h('div', { class: 'row' }, h('button', { class: 'btn primary', onclick: newCanvasDialog }, icon('plus', 18), 'New canvas'), h('button', { class: 'btn', onclick: () => showHome('academy') }, icon('book', 18), 'Start learning'), h('button', { class: 'btn', onclick: importDialog }, icon('upload', 18), 'Import')));
   root.append(hero); heroArt($('#heroArt', hero));
+  renderSamples(root);
   root.append(h('div', { class: 'sec-h' }, h('h2', null, 'Gallery'), h('span', { id: 'gcount' }, '')));
   const grid = h('div', { class: 'grid' }); root.append(grid);
   grid.append(h('div', { class: 'card new', onclick: newCanvasDialog }, h('div', null, h('div', { class: 'plus', html: icon('plus', 28) }), h('p', { style: 'margin:12px 0 0;font-weight:700;text-align:center' }, 'New canvas'))));
@@ -56,7 +57,9 @@ function newCanvasDialog() {
 async function openNewDoc(w, hh, name, o = {}) { enterStudio(); newDoc(w, hh, name, o); Guides.init(); saveGuide(); afterOpen(); await saveDoc(true); }
 async function openProject(id) { enterStudio(); const ok = await loadDoc(id); if (!ok) { toast('Could not open'); return showHome(); } fitView(); loadGuide(); afterOpen(); }
 function enterStudio() { $('#home').classList.remove('on'); $('#lesson').classList.remove('on'); $('#studio').classList.add('on'); resizeView(); }
-function afterOpen() { document.body.classList.toggle('anim', doc.anim.on); $('#docname').textContent = doc.name; bus.emit('doc'); bus.emit('layers'); syncChip(); syncHist(); Quick.sync(); setTool(['paint', 'smudge', 'erase'].includes(S.tool) ? S.tool : 'paint', false, true); if (doc.anim.on) setFrame(doc.anim.frame || 0); V.fullDirty = true; requestRender(); }
+function afterOpen() { document.body.classList.toggle('anim', doc.anim.on); $('#docname').textContent = doc.name; bus.emit('doc'); bus.emit('layers'); syncChip(); syncHist(); Quick.sync(); setTool(['paint', 'smudge', 'erase'].includes(S.tool) ? S.tool : 'paint', false, true); if (doc.anim.on) setFrame(doc.anim.frame || 0); V.fullDirty = true; requestRender();
+  if (!LS.get('tourStudio', false) && !Demo.on) setTimeout(() => { if (!Demo.on && $('#studio').classList.contains('on')) studioTour(); }, 700);
+}
 
 /* decorative generative strokes for the hero (uses the real brush engine) */
 function heroArt(cv) {
@@ -76,6 +79,8 @@ function heroArt(cv) {
 
 /* back button (Android) */
 window.__back = () => {
+  if (Tour.el) { Tour.stop(false); return true; }
+  if (Demo.on) { Demo.stop = true; return true; }
   if ($('#modals .overlay')) { $('#modals .overlay').click(); return true; }
   if (Sheets.cur) { Sheets.close(); return true; }
   if ($('#lesson').classList.contains('on')) { $('.les-top .ib').click(); return true; }
@@ -86,9 +91,10 @@ window.__back = () => {
 window.__pause = () => { saveDoc(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) saveDoc(); });
 
+const LOGO_SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 512 512"> <defs> <radialGradient id="lgbg" cx="0.3" cy="0.22" r="0.95"><stop offset="0" stop-color="#2b2160"/><stop offset="0.55" stop-color="#141127"/><stop offset="1" stop-color="#08070e"/></radialGradient> <linearGradient id="lgink" x1="0.05" y1="0.95" x2="0.95" y2="0.1"><stop offset="0" stop-color="#6a5cff"/><stop offset="0.42" stop-color="#c15cff"/><stop offset="0.7" stop-color="#ff5c8a"/><stop offset="1" stop-color="#ffb35c"/></linearGradient> <linearGradient id="lghl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient> <linearGradient id="lgwood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4efe6"/><stop offset="1" stop-color="#cfc6ff"/></linearGradient> <linearGradient id="lgfer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#9aa0b8"/><stop offset=".5" stop-color="#f4f6ff"/><stop offset="1" stop-color="#7d829c"/></linearGradient> <clipPath id="lgsq"><rect width="512" height="512" rx="114"/></clipPath> </defs> <g clip-path="url(#lgsq)"> <rect width="512" height="512" fill="url(#lgbg)"/> <path d="M86 404 C 120 392, 150 330, 196 300 C 246 268, 268 330, 318 300 C 356 278, 360 214, 392 176 C 368 226, 372 300, 322 336 C 268 374, 240 318, 196 342 C 154 366, 130 404, 86 404 Z" fill="url(#lgink)"/> <path d="M116 392 C 150 372, 166 330, 200 314 C 240 296, 262 336, 306 316" fill="none" stroke="url(#lghl)" stroke-width="7" stroke-linecap="round"/> <circle cx="118" cy="432" r="9" fill="#7a5cff"/><circle cx="148" cy="446" r="5" fill="#9a5cff" opacity=".9"/> <g transform="rotate(42 392 176)"> <rect x="380" y="-6" width="24" height="116" rx="12" fill="url(#lgwood)"/> <rect x="378" y="106" width="28" height="34" rx="5" fill="url(#lgfer)"/> <path d="M379 140 H405 C 406 168, 400 190, 392 206 C 384 190, 378 168, 379 140 Z" fill="#ffb35c"/> <path d="M384 142 C 384 166, 388 186, 392 200" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none" stroke-linecap="round"/> </g> <path d="M146 150 Q150 178 176 182 Q150 186 146 214 Q142 186 116 182 Q142 178 146 150 Z" fill="#fff"/> <path d="M206 108 Q208 120 220 122 Q208 124 206 136 Q204 124 192 122 Q204 120 206 108 Z" fill="#fff" opacity=".75"/> <rect x="1.5" y="1.5" width="509" height="509" rx="113" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="3"/> </g> </svg> ';
 function boot() {
   const home = $('#home');
-  home.append(h('header', { class: 'home-h' }, h('div', { class: 'logo' }, h('span', { class: 'mark', html: '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 19L11.4 5.6q.6-1.2 1.2 0L18 19M8.4 14h7.2"/></svg>' }), h('b', null, 'Atelier')),
+  home.append(h('header', { class: 'home-h' }, h('div', { class: 'logo' }, h('span', { class: 'mark', html: LOGO_SVG }), h('b', null, 'Atelier')),
     h('div', { class: 'tabs' }, h('button', { 'data-t': 'gallery', onclick: () => showHome('gallery'), html: icon('gallery', 18) + '<span>Gallery</span>' }), h('button', { 'data-t': 'academy', onclick: () => showHome('academy'), html: icon('book', 18) + '<span>Academy</span>' })),
     h('span', { class: 'sp' }), ib('settings', 'Settings', settingsDialog)), h('div', { id: 'homeBody' }));
   buildStudio();
@@ -96,9 +102,12 @@ function boot() {
   initInput(); window.addEventListener('resize', () => { if ($('#studio').classList.contains('on')) { resizeView(); } });
   S.brush = Object.assign(S.brush, LS.get('brush', {})); for (const k in S.brush) if (!BRUSH[S.brush[k]]) S.brush[k] = { paint: 'hb_pencil', smudge: 'smooth_blender', erase: 'hard_eraser' }[k];
   showHome('gallery'); loop(); UPD.whatsNew(); setTimeout(() => UPD.check(false), 2500);
-  if (!LS.get('welcomed', false)) { LS.set('welcomed', true); setTimeout(welcome, 600); }
+  if (!LS.get('welcomed', false)) { LS.set('welcomed', true); setTimeout(homeTour, 700); }
 }
-async function settingsDialog() { await dialog({ title: 'Settings', body: prefPanel(), wide: true, buttons: [{ id: 'ok', label: 'Done', primary: true }] }); }
+async function settingsDialog() {
+  const r = await dialog({ title: 'Settings', body: prefPanel(), wide: true, buttons: [{ id: 'tour', label: 'Replay app tour' }, { id: 'ok', label: 'Done', primary: true }] });
+  if (r === 'tour') { if ($('#studio').classList.contains('on')) studioTour(); else homeTour(); }
+}
 function welcome() {
   dialog({ title: 'Welcome to Atelier ✦', body: h('div', null, h('p', null, 'A professional drawing & animation studio, built for touch and stylus.'), h('ul', { class: 'notes' },
     h('li', null, 'Tap a brush icon twice to open the brush library'), h('li', null, 'Pinch to zoom & rotate · 2-finger tap undo · 3-finger tap redo'), h('li', null, 'Hold at the end of a stroke for a perfect shape'), h('li', null, 'Touch & hold with the brush to pick a colour'), h('li', null, 'Academy: lessons from basics to realistic hands and anatomy'))),

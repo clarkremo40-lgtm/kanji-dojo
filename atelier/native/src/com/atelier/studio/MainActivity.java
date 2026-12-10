@@ -31,7 +31,7 @@ import java.io.FileOutputStream;
 import java.io.OutputStream;
 
 public class MainActivity extends Activity {
-    static final int NATIVE_BUILD = 1;
+    static final int NATIVE_BUILD = 2;
     WebView web;
     ValueCallback<Uri[]> chooser;
     OutputStream pending; String pendingName, pendingMime; File pendingFile;
@@ -53,7 +53,8 @@ public class MainActivity extends Activity {
         web.setOverScrollMode(View.OVER_SCROLL_NEVER);
         web.setLongClickable(false);
         web.setOnLongClickListener(new View.OnLongClickListener() { public boolean onLongClick(View v) { return true; } });
-        web.setLayerType(View.LAYER_TYPE_HARDWARE, null);
+        // no extra offscreen layer: the WebView draws straight to the hardware-accelerated window (much smoother canvas)
+        if (Build.VERSION.SDK_INT >= 26) web.setRendererPriorityPolicy(WebView.RENDERER_PRIORITY_IMPORTANT, false);
         web.addJavascriptInterface(new Bridge(), "Android");
         web.setWebViewClient(new WebViewClient());
         web.setWebChromeClient(new WebChromeClient() {

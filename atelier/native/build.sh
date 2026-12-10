@@ -10,7 +10,7 @@ unzip -qo "$TC/aapt2.jar" aapt2 -d "$OUT/tools"; chmod +x "$OUT/tools/aapt2"
 A2="$OUT/tools/aapt2"
 "$A2" compile --dir "$HERE/res" -o "$OUT/res.zip"
 "$A2" link -I "$ANDROID_JAR" --manifest "$HERE/AndroidManifest.xml" --min-sdk-version 24 --target-sdk-version 33 \
-   --version-code "${NATIVE_CODE:-1}" --version-name "${NATIVE_NAME:-1.0}" -o "$OUT/base.apk" "$OUT/res.zip"
+   --version-code "${NATIVE_CODE:-1}" --version-name "${NATIVE_NAME:-1.0}" --replace-version -o "$OUT/base.apk" "$OUT/res.zip"
 javac --release 8 -Xlint:-options -cp "$ANDROID_JAR" -d "$OUT/classes" $(find "$HERE/src" -name '*.java')
 java -cp "$TC/r8.jar" com.android.tools.r8.D8 --release --min-api 24 --lib "$ANDROID_JAR" --output "$OUT/dex" $(find "$OUT/classes" -name '*.class')
 mkdir -p "$OUT/stage/assets"; cp "$HERE/../app.html" "$OUT/stage/assets/index.html"

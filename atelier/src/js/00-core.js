@@ -69,6 +69,7 @@ const IC = {
   unlock: '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 7.500-2"/>',
   merge: '<path d="M6 3v6a6 6 0 0 0 6 6 6 6 0 0 0 6-6V3M12 15v6M9 18l3 3 3-3"/>',
   up: '<path d="M6 15l6-6 6 6"/>', down: '<path d="M6 9l6 6 6-6"/>', left: '<path d="M15 6l-6 6 6 6"/>', right: '<path d="M9 6l6 6-6 6"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
   close: '<path d="M6 6l12 12M18 6L6 18"/>', check: '<path d="M5 12.500l4.500 4.500L19 7"/>',
   play: '<path d="M7 4.500v15l12-7.500z" fill="currentColor"/>', pause: '<rect x="6" y="4.500" width="4" height="15" rx="1" fill="currentColor"/><rect x="14" y="4.500" width="4" height="15" rx="1" fill="currentColor"/>',
   prev: '<path d="M6 5v14M8 12l10-6.500v13z" fill="currentColor"/>', next: '<path d="M18 5v14M16 12L6 5.500v13z" fill="currentColor"/>',

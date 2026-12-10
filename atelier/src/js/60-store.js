@@ -7,12 +7,13 @@ const DB = {
   all(s) { return this.tx(s, 'readonly', st => st.getAll()); }, keys(s) { return this.tx(s, 'readonly', st => st.getAllKeys()); }
 };
 let _save = 0, saving = false;
-function scheduleSave() { if (!doc || !S.set.autosave) return; clearTimeout(_save); _save = setTimeout(saveDoc, 1800); }
+function scheduleSave() { if (!doc || !S.set.autosave) return; clearTimeout(_save); _save = setTimeout(saveDoc, 2500); }
+const userBusy = () => !!(stroke || In.ptr.size || Float.active || Float.prev || Anim.playing);
 async function saveDoc(force) {
-  if (!doc || saving) { if (saving) scheduleSave(); return; } if (stroke || Float.active || Float.prev) { scheduleSave(); return; }
+  if (!doc || saving) { if (saving) scheduleSave(); return; } if (!force && userBusy()) { scheduleSave(); return; }
   saving = true; const d = doc;
   try {
-    for (const l of d.layers) if (l.dirty || force) { const b = await canvasBlob(l.canvas); await DB.put('layers', d.id + '/' + l.id, b); l.dirty = false; }
+    for (const l of d.layers) if (l.dirty || force) { if (!force && userBusy()) { saving = false; scheduleSave(); return; } l.dirty = false; try { const b = await canvasBlob(l.canvas); await DB.put('layers', d.id + '/' + l.id, b); } catch (e) { l.dirty = true; throw e; } }
     const keys = (await DB.keys('layers')).filter(k => k.startsWith(d.id + '/')), live = new Set(d.layers.map(l => d.id + '/' + l.id));
     for (const k of keys) if (!live.has(k)) await DB.del('layers', k);
     const th = renderFlat(Math.round(d.w * Math.min(1, 360 / Math.max(d.w, d.h))), Math.round(d.h * Math.min(1, 360 / Math.max(d.w, d.h))), { noAnim: false });

@@ -33,11 +33,11 @@ function newDoc(w, h, name, opts = {}) {
 const curLayer = () => doc.layers.find(l => l.id === doc.cur) || doc.layers[0];
 const layerIdx = l => doc.layers.indexOf(l);
 function setupBuffers() {
-  V.full = mk(doc.w, doc.h); V.below = mk(doc.w, doc.h); V.activeComp = mk(doc.w, doc.h); V.comp = mk(doc.w, doc.h);
-  V.fullCtx = V.full.getContext('2d'); V.belowCtx = V.below.getContext('2d'); V.actCtx = V.activeComp.getContext('2d'); V.compCtx = V.comp.getContext('2d');
+  V.full = mk(doc.w, doc.h); V.below = mk(doc.w, doc.h); V.activeComp = mk(doc.w, doc.h); V.comp = null; V.above = null; V.ghostKey = '';
+  V.fullCtx = V.full.getContext('2d'); V.belowCtx = V.below.getContext('2d'); V.actCtx = V.activeComp.getContext('2d'); V.compCtx = null;
   sel.mask = null; sel.active = false; sel.bounds = null; sel.over = null;
 }
-function touch(l, silent) { if (l) { l.dirty = true; l.thumbDirty = true; } doc.modified = Date.now(); V.fullDirty = true; requestRender(); if (!silent) bus.emit('touch', l); }
+function touch(l, silent) { if (l) { l.dirty = true; l.thumbDirty = true; l.ver = (l.ver || 0) + 1; } doc.modified = Date.now(); V.fullDirty = true; requestRender(); if (!silent) bus.emit('touch', l); }
 
 /* frames (animation) */
 const frames = () => doc.layers.filter(l => l.role === 'frame');
@@ -85,8 +85,10 @@ function drawStack(ctx, o = {}) {
 function drawPaper(ctx) { if (doc.bg.visible) { ctx.fillStyle = doc.bg.color; ctx.fillRect(0, 0, doc.w, doc.h); } }
 function updateGhosts() {
   const f = frames(), a = doc.anim, cur = f.indexOf(curFrameLayer());
+  let key = a.on + '|' + a.onion + '|' + cur + '|' + a.onionPrev + '|' + a.onionNext + '|' + a.onionOp;
+  if (a.on && a.onion) for (let d = -a.onionPrev; d <= a.onionNext; d++) { const l = f[cur + d]; if (l && d) key += '|' + l.id + ':' + (l.ver || 0) + (l.visible ? '' : 'h'); }
+  if (key === V.ghostKey) return; V.ghostKey = key;
   f.forEach(l => l.ghost = null); if (!a.on || !a.onion) return;
-  for (let d = 1; d <= a.onionPrev + a.onionNext; d++) { /* nothing */ }
   const mkG = (l, col, alpha) => {
     if (!l || !l.visible) return;
     const c = tmpCanvas('gh' + f.indexOf(l), doc.w, doc.h), x = c.getContext('2d'); x.globalCompositeOperation = 'source-over'; x.clearRect(0, 0, doc.w, doc.h); x.drawImage(l.canvas, 0, 0);
@@ -129,24 +131,33 @@ function zoomAt(sx, sy, f) {
 }
 function requestRender() { V.need = true; }
 function resizeView() {
-  const r = $('#stage').getBoundingClientRect(); V.dpr = Math.min(window.devicePixelRatio || 1, 2.5); V.w = r.width; V.h = r.height;
+  const r = $('#stage').getBoundingClientRect(); V.rect = r; V.dpr = Math.min(window.devicePixelRatio || 1, 2); V.w = r.width; V.h = r.height;
   for (const c of [V.canvas, V.ui]) { c.width = Math.round(r.width * V.dpr); c.height = Math.round(r.height * V.dpr); c.style.width = r.width + 'px'; c.style.height = r.height + 'px'; }
   requestRender();
 }
 const renderHooks = []; // overlay painters (ctx in screen px)
+/* cheap soft paper shadow (a few translucent rects instead of a per-frame shadowBlur) */
+function drawPaperShadow(c) {
+  const s = 1 / V.scale; c.fillStyle = 'rgba(0,0,0,.13)';
+  for (let k = 1; k <= 4; k++) { const e = k * 4.5 * s; c.fillRect(-e, -e + 5 * s, doc.w + e * 2, doc.h + e * 2); }
+}
 function renderView() {
   if (!doc) return; const c = V.ctx, d = V.dpr;
-  c.setTransform(1, 0, 0, 1, 0, 0); c.clearRect(0, 0, V.canvas.width, V.canvas.height);
+  c.setTransform(1, 0, 0, 1, 0, 0); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over'; c.fillStyle = '#09090f'; c.fillRect(0, 0, V.canvas.width, V.canvas.height);
   const m = viewMatrix(); c.setTransform(m[0] * d, m[1] * d, m[2] * d, m[3] * d, m[4] * d, m[5] * d);
-  c.imageSmoothingEnabled = V.scale < 3; c.imageSmoothingQuality = 'medium';
-  // paper shadow
-  c.save(); c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = 26 * d; c.shadowOffsetY = 6 * d; c.fillStyle = '#000'; c.fillRect(0, 0, doc.w, doc.h); c.restore();
+  // while drawing / navigating use cheap bilinear sampling; a quality pass is drawn when idle
+  const busy = (stroke && stroke.live) || In.gest || (typeof Anim !== 'undefined' && Anim.playing);
+  c.imageSmoothingEnabled = V.scale < 3; c.imageSmoothingQuality = busy ? 'low' : 'medium';
+  V.hq = !busy;
+  drawPaperShadow(c);
   if (!doc.bg.visible) { drawChecker(c); }
-  const st = stroke && stroke.live && !stroke.direct ? stroke : null, fl = (Float.active || Float.prev) ? Float : null;
+  const st = stroke && stroke.live ? stroke : null, fl = (Float.active || Float.prev) ? Float : null;
   if (st && st.fast) {
-    c.drawImage(V.below, 0, 0); const l = st.layer; drawOne(c, l, V.activeComp); drawStack(c, { from: layerIdx(l) + 1 });
-  } else if (st || fl) {
+    const l = st.layer; c.drawImage(V.below, 0, 0); drawOne(c, l, st.direct ? l.canvas : V.activeComp);
+    if (st.above === 'cache') c.drawImage(V.above, 0, 0); else if (st.above !== 'none') drawStack(c, { from: layerIdx(l) + 1 });
+  } else if ((st && !st.direct) || fl) {
     const l = st ? st.layer : Float.layer; const repl = new Map(); repl.set(l, V.activeComp);
+    if (!V.comp) { V.comp = mk(doc.w, doc.h); V.compCtx = V.comp.getContext('2d'); }
     updateGhosts(); V.compCtx.clearRect(0, 0, doc.w, doc.h); drawPaper(V.compCtx); drawStack(V.compCtx, { repl }); c.drawImage(V.comp, 0, 0);
   } else { ensureFull(); c.drawImage(V.full, 0, 0); }
   c.setTransform(1, 0, 0, 1, 0, 0);
@@ -160,7 +171,11 @@ function drawChecker(c) {
   for (let y = 0; y * s < doc.h; y++) for (let x = 0; x * s < doc.w; x++) if ((x + y) & 1) c.fillRect(x * s, y * s, s, s);
   c.restore();
 }
-function loop() { if (V.need) { V.need = false; if (stroke && stroke.live) stroke.flush(); renderView(); } V.raf = requestAnimationFrame(loop); }
+function loop() {
+  if (V.need) { V.need = false; if (stroke && stroke.live) stroke.flush(); renderView(); }
+  else if (doc && V.hq === false && !(stroke && stroke.live) && !In.gest && !Anim.playing && $('#studio').classList.contains('on')) renderView(); // final high-quality pass after interaction
+  V.raf = requestAnimationFrame(loop);
+}
 
 /* ===== history ===== */
 const H = {
@@ -174,9 +189,9 @@ const H = {
   undo() { if (this.idx > 0) { Float.active && Float.cancel(); this.stack[--this.idx].undo(); afterHist(); } },
   redo() { if (this.idx < this.stack.length) { Float.active && Float.cancel(); this.stack[this.idx++].redo(); afterHist(); } }
 };
-function afterHist() { doc.layers.forEach(l => l.thumbDirty = true); V.fullDirty = true; requestRender(); bus.emit('hist'); bus.emit('layers'); scheduleSave(); }
+function afterHist() { V.ghostKey = ''; doc.layers.forEach(l => l.thumbDirty = true); V.fullDirty = true; requestRender(); bus.emit('hist'); bus.emit('layers'); scheduleSave(); }
 function grab(l, bb) { const c = mk(bb.w, bb.h); c.getContext('2d').drawImage(l.canvas, bb.x, bb.y, bb.w, bb.h, 0, 0, bb.w, bb.h); return c; }
-function putPatch(l, bb, src) { l.ctx.save(); l.ctx.globalCompositeOperation = 'source-over'; l.ctx.clearRect(bb.x, bb.y, bb.w, bb.h); l.ctx.drawImage(src, bb.x, bb.y); l.ctx.restore(); l.dirty = true; l.thumbDirty = true; }
+function putPatch(l, bb, src) { l.ver = (l.ver || 0) + 1; l.ctx.save(); l.ctx.globalCompositeOperation = 'source-over'; l.ctx.clearRect(bb.x, bb.y, bb.w, bb.h); l.ctx.drawImage(src, bb.x, bb.y); l.ctx.restore(); l.dirty = true; l.thumbDirty = true; }
 /* push an undoable pixel patch; `before` must be grabbed before modifying */
 function pushPatch(l, bb, before) {
   const after = grab(l, bb);
@@ -195,7 +210,7 @@ function addLayer(name, at) {
   cmd('add layer', () => { doc.layers.splice(doc.layers.indexOf(l), 1); doc.cur = prevCur; layersChanged(); }, () => { doc.layers.splice(i, 0, l); doc.cur = l.id; layersChanged(); });
   layersChanged(); return l;
 }
-function layersChanged() { V.fullDirty = true; requestRender(); bus.emit('layers'); scheduleSave(); }
+function layersChanged() { V.ghostKey = ''; V.fullDirty = true; requestRender(); bus.emit('layers'); scheduleSave(); }
 function deleteLayer(l) {
   if (doc.layers.length < 2) { toast('Need at least one layer'); return; }
   const i = layerIdx(l), prev = doc.cur; doc.layers.splice(i, 1); doc.cur = doc.layers[Math.max(0, i - 1)].id;

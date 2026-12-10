@@ -89,10 +89,12 @@ function tipCanvas(def) {
   return TIPS[key] = c;
 }
 const TINTS = {};
-function tinted(def, color) {
-  const k = def.id + '|' + (def.shape) + def.hard + def.grit + (def.n || 0) + color; let t = TINTS[k]; if (t) return t;
+/* cpu=true returns a software (CPU) canvas, used by grain strokes that are rasterised on a CPU buffer
+   so they never force a GPU→CPU readback while drawing */
+function tinted(def, color, cpu) {
+  const k = def.id + '|' + (def.shape) + def.hard + def.grit + (def.n || 0) + color + (cpu ? '|c' : ''); let t = TINTS[k]; if (t) return t;
   const keys = Object.keys(TINTS); if (keys.length > 160) delete TINTS[keys[0]];
-  const tip = tipCanvas(def); t = mk(TS, TS); const x = t.getContext('2d'); x.drawImage(tip, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, TS, TS); return TINTS[k] = t;
+  const tip = tipCanvas(def); t = cpu ? mkr(TS, TS) : mk(TS, TS); const x = cx(t); x.drawImage(tip, 0, 0); x.globalCompositeOperation = 'source-in'; x.fillStyle = color; x.fillRect(0, 0, TS, TS); return TINTS[k] = t;
 }
 
 /* ---------- brush library ---------- */
@@ -214,10 +216,15 @@ const curBrush = (tool = S.tool) => BRUSH[S.brush[tool === 'erase' ? 'erase' : t
 
 /* ---------- stroke engine ---------- */
 let stroke = null;
-const SB = { buf: null, gbuf: null, rt: null, doc: null }; // shared stroke buffers per document size
+const SB = { buf: null, gbuf: null, cbuf: null, rt: null, doc: null }; // shared stroke buffers per document size
 function ensureSB(grain) {
-  if (SB.doc !== doc || !SB.buf) { SB.doc = doc; SB.buf = mk(doc.w, doc.h); SB.gbuf = null; SB.rt = mk(doc.w, doc.h); SB.rt2 = mk(doc.w, doc.h); }
-  if (grain && !SB.gbuf) { SB.gbuf = mkr(doc.w, doc.h); SB.cbuf = mkr(doc.w, doc.h); }
+  if (SB.doc !== doc || !SB.buf || SB.buf.width !== doc.w || SB.buf.height !== doc.h) { SB.doc = doc; SB.buf = mk(doc.w, doc.h); SB.gbuf = null; SB.cbuf = null; SB.rt = null; }
+  if (grain && !SB.gbuf) { SB.gbuf = mk(doc.w, doc.h); SB.cbuf = mkr(doc.w, doc.h); }
+}
+/* small scratch canvas that grows to the largest region needed (instead of a full-size buffer) */
+function rtFor(w, h) {
+  if (!SB.rt || SB.rt.width < w || SB.rt.height < h) SB.rt = mk(Math.max(w, SB.rt ? SB.rt.width : 0, 256), Math.max(h, SB.rt ? SB.rt.height : 0, 256));
+  return SB.rt;
 }
 function pcurve(p) { return Math.pow(clamp(p, 0, 1), S.set.gamma); }
 class Stroke {
@@ -229,15 +236,20 @@ class Stroke {
     this.erase = this.tool === 'erase';
     if (this.preview) { this.W = o.w; this.Hh = o.h; this.buf = mk(this.W, this.Hh); this.bctx = this.buf.getContext('2d'); if (this.grain) { this.gb = mkr(this.W, this.Hh); this.gctx = this.gb.getContext('2d'); this.cb = mkr(this.W, this.Hh); } }
     else {
-      ensureSB(this.grain); this.buf = SB.buf; this.bctx = this.buf.getContext('2d'); this.W = doc.w; this.Hh = doc.h;
-      if (this.grain) { this.gb = SB.gbuf; this.gctx = this.gb.getContext('2d', { willReadFrequently: true }); this.cb = SB.cbuf; }
+      ensureSB(this.grain); this.W = doc.w; this.Hh = doc.h;
+      if (this.grain) { this.buf = SB.cbuf; this.bctx = cx(SB.cbuf); this.gb = SB.gbuf; this.gctx = this.gb.getContext('2d'); }
+      else { this.buf = SB.buf; this.bctx = this.buf.getContext('2d'); }
       const l = this.layer, i = layerIdx(l), nx = doc.layers[i + 1];
-      this.fast = !this.direct && !doc.anim.on && !l.clip && !(nx && nx.clip);
-      if (this.direct) { this.orig = grab(l, fullBB()); this.initPick(); }
-      else {
-        if (this.fast) { const c = V.belowCtx; c.clearRect(0, 0, doc.w, doc.h); drawPaper(c); drawStack(c, { to: i }); }
-        V.actCtx.globalCompositeOperation = 'source-over'; V.actCtx.clearRect(0, 0, doc.w, doc.h); V.actCtx.drawImage(l.canvas, 0, 0);
+      this.fast = !l.clip && !(nx && nx.clip);
+      if (this.fast) {
+        updateGhosts(); const c = V.belowCtx; c.clearRect(0, 0, doc.w, doc.h); drawPaper(c); drawStack(c, { to: i });
+        // layers above: pre-compose once when they are plain 'normal' layers, so each frame is just 3 draws
+        const up = doc.layers.slice(i + 1).filter(x => defaultShow(x) || x.ghost);
+        this.above = up.length ? (up.every(x => x.blend === 'source-over') ? 'cache' : 'live') : 'none';
+        if (this.above === 'cache') { if (!V.above || V.above.width !== doc.w || V.above.height !== doc.h) V.above = mk(doc.w, doc.h); const a = V.above.getContext('2d'); a.clearRect(0, 0, doc.w, doc.h); drawStack(a, { from: i + 1 }); }
       }
+      if (this.direct) { this.orig = grab(l, fullBB()); this.initPick(); }
+      else { V.actCtx.globalCompositeOperation = 'source-over'; V.actCtx.clearRect(0, 0, doc.w, doc.h); V.actCtx.drawImage(l.canvas, 0, 0); }
     }
     this.bctx.imageSmoothingEnabled = d.shape !== 'pixel';
     this.sx = null;
@@ -302,7 +314,7 @@ class Stroke {
     if (d.snap) { x = Math.round(x); y = Math.round(y); size = Math.max(1, Math.round(size)); }
     if (this.direct) return this.stampDirect(x, y, size, alpha);
     const T = (!this.preview && Guides.syms) ? Guides.syms(x, y, ang) : [{ x, y, a: ang, f: false }];
-    const tipc = this.erase ? tipCanvas(d) : tinted(d, this.color), c = this.bctx;
+    const tipc = this.tipc || (this.tipc = this.grain && !this.preview ? tinted(d, this.erase ? '#000' : this.color, true) : this.erase ? tipCanvas(d) : tinted(d, this.color)), c = this.bctx;
     for (const t of T) {
       const w = size, hh = size * asp, co = Math.cos(t.a), si = Math.sin(t.a);
       c.setTransform(co, si, -si * (t.f ? -1 : 1), co * (t.f ? -1 : 1), t.x, t.y); c.globalAlpha = clamp(alpha, 0, 1); c.drawImage(tipc, -w / 2, -hh / 2, w, hh);
@@ -325,7 +337,12 @@ class Stroke {
       if (!this.picked) { this.pkc.clearRect(0, 0, PS, PS); this.pkc.drawImage(l.canvas, px - s / 2, py - s / 2, s, s, 0, 0, PS, PS); this.picked = true; this.lastX = px; this.lastY = py; continue; }
       // deposit
       this.mkx.globalCompositeOperation = 'source-over'; this.mkx.clearRect(0, 0, PS, PS); this.mkx.drawImage(this.pk, 0, 0); this.mkx.globalCompositeOperation = 'destination-in'; this.mkx.drawImage(tip, 0, 0, PS, PS * d.asp > PS ? PS : PS);
-      c.globalAlpha = clamp(this.opacity * alpha * (this.tool === 'smudge' ? 1 : 1), 0, 1); c.globalCompositeOperation = l.alphaLock ? 'source-atop' : 'source-over'; c.drawImage(this.mkc, px - s / 2, py - s / 2, s, s); c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      // dst = lerp(dst, pickup, k·tip): remove k·tip of the old paint, then add the pickup (premultiplied) —
+      // a true mix, so smudging never builds up extra opacity or dark bands
+      const k = clamp(this.opacity * alpha, 0, 1); c.globalAlpha = k;
+      if (l.alphaLock) { c.globalCompositeOperation = 'source-atop'; c.drawImage(this.mkc, px - s / 2, py - s / 2, s, s); }
+      else { c.globalCompositeOperation = 'destination-out'; c.drawImage(tip, px - s / 2, py - s / 2, s, s); c.globalCompositeOperation = 'lighter'; c.drawImage(this.mkc, px - s / 2, py - s / 2, s, s); }
+      c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
       // pick up
       // pickup = keep*pickup + (1-keep)*sample  (premultiplied lerp, so transparency is picked up too)
       const keep = d.smear, t2 = this.pk2 || (this.pk2 = mk(PS, PS)), tx = t2.getContext('2d');
@@ -345,25 +362,21 @@ class Stroke {
   }
   grainPass(R) {
     if (!this.grain) return; const d = this.def.grain, tex = getTex(d.t), sc = Math.max(.15, d.s) * (this.def.grainScale || 1), dep = d.d;
-    const img = this.bctx.getImageData ? (this._rd || (this._rd = this.bufRead())).getImageData(R.x, R.y, R.w, R.h) : null; // pixels of buf region
+    const img = this.bctx.getImageData(R.x, R.y, R.w, R.h); // CPU buffer: no GPU readback
     const dt = img.data, W = R.w, Hh = R.h;
     for (let yy = 0; yy < Hh; yy++) { const ty = (((R.y + yy) / sc) | 0) & 255; for (let xx = 0; xx < W; xx++) { const i = (yy * W + xx) * 4 + 3, a = dt[i]; if (!a) continue; const g = tex[(ty << 8) + ((((R.x + xx) / sc) | 0) & 255)] / 255; const v = (a / 255) * (1 + dep * .3) - g * dep * .95; dt[i] = v <= 0 ? 0 : v >= 1 ? 255 : v * 255; } }
     this.gctx.putImageData(img, R.x, R.y);
-  }
-  bufRead() { // CPU mirror canvas for reading stamps
-    const c = this.cb, x = c.getContext('2d', { willReadFrequently: true }); this._cbx = x; const self = this;
-    return { getImageData(a, b, w, hh) { x.clearRect(a, b, w, hh); x.drawImage(self.buf, a, b, w, hh, a, b, w, hh); return x.getImageData(a, b, w, hh); } };
   }
   srcCanvas() { return this.grain ? this.gb : this.buf; }
   /* composes stroke over layer content in region R of target ctx (activeComp or layer) */
   composeRegion(ctx, R, fromLayer) {
     const l = this.layer;
     if (fromLayer) { ctx.globalCompositeOperation = 'source-over'; ctx.clearRect(R.x, R.y, R.w, R.h); ctx.drawImage(l.canvas, R.x, R.y, R.w, R.h, R.x, R.y, R.w, R.h); }
-    const rt = SB.rt.getContext('2d'); rt.globalCompositeOperation = 'source-over'; rt.clearRect(0, 0, R.w, R.h); rt.drawImage(this.srcCanvas(), R.x, R.y, R.w, R.h, 0, 0, R.w, R.h);
+    const rtc = rtFor(R.w, R.h), rt = rtc.getContext('2d'); rt.globalCompositeOperation = 'source-over'; rt.clearRect(0, 0, R.w, R.h); rt.drawImage(this.srcCanvas(), R.x, R.y, R.w, R.h, 0, 0, R.w, R.h);
     if (sel.active) { rt.globalCompositeOperation = 'destination-in'; rt.drawImage(sel.mask, R.x, R.y, R.w, R.h, 0, 0, R.w, R.h); rt.globalCompositeOperation = 'source-over'; }
     ctx.globalAlpha = this.opacity; ctx.globalCompositeOperation = this.erase ? 'destination-out' : (l.alphaLock ? 'source-atop' : (this.def.cm || 'source-over'));
     if (!this.erase && l.alphaLock && this.def.cm) ctx.globalCompositeOperation = 'source-atop';
-    ctx.drawImage(SB.rt, 0, 0, R.w, R.h, R.x, R.y, R.w, R.h); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(rtc, 0, 0, R.w, R.h, R.x, R.y, R.w, R.h); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
   }
   commit() {
     this.live = false; const l = this.layer; this.flush();

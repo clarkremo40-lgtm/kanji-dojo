@@ -1,21 +1,21 @@
 {
- "build": 1,
- "version": "1.0",
+ "build": 2,
+ "version": "1.1",
  "file": "app.html",
  "notes": [
-  "🎨 First release: 80+ brushes, layers, blend modes, clipping masks",
-  "🪣 ColorDrop fill, auto-fill flats, lasso fill, gradients",
-  "📐 Symmetry, perspective & isometric guides with assisted drawing",
-  "🖼️ Reference windows + tracing layers + line extraction",
-  "🎞️ Frame-by-frame animation with onion skin, GIF & video export",
-  "📚 Academy: anatomy, realistic hands, faces, shading, colour, animation"
+  "⚡ Much smoother drawing — no more lag, delay or freezing while you draw",
+  "🧭 App tour: learn every tool in one minute (replay it in Settings)",
+  "▶️ Watch & learn: live demos of animation, painting with layers, colouring and realistic shading",
+  "🎨 New app icon",
+  "🖌️ Smudge now blends cleanly without dark streaks",
+  "💾 Autosave never interrupts a stroke"
  ],
  "minNative": 1,
  "native": {
-  "build": 1,
-  "version": "1.0",
+  "build": 2,
+  "version": "1.1",
   "url": "https://github.com/clarkremo40-lgtm/kanji-dojo/raw/main/atelier/Atelier.apk",
   "direct": "https://raw.githubusercontent.com/clarkremo40-lgtm/kanji-dojo/main/atelier/Atelier.apk"
  },
- "size": 310199
+ "size": 353667
 }
